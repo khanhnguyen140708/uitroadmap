@@ -113,6 +113,11 @@
           <a href="https://portal.uit.edu.vn/chuong-trinh-dao-tao" target="_blank" rel="noopener noreferrer">
             portal.uit.edu.vn/chuong-trinh-dao-tao ↗
           </a>
+          <div style="margin-top: 6px;">
+            <a href="https://web.facebook.com/profile.php?id=61584813191752" target="_blank" rel="noopener noreferrer">Feedback (Facebook)</a>
+            <span class="gate-footer-sep">•</span>
+            <a href="https://github.com/khanhnguyen140708/uitroadmap" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+          </div>
         </div>
       </div>
     `;
