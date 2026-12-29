@@ -306,6 +306,30 @@ body {
   box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
 }
 
+.nav-tab-soon {
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+
+.nav-tab-soon:hover {
+  color: var(--text-secondary);
+  background: var(--bg-card-hover);
+}
+
+.nav-soon-badge {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 3px 6px;
+  border-radius: 999px;
+  color: var(--doing);
+  background: var(--doing-soft);
+  border: 1px solid color-mix(in srgb, var(--doing) 35%, transparent);
+}
+
 /* Curriculum Reference Page */
 .page-scroll {
   flex: 1;
@@ -2041,12 +2065,51 @@ body.is-board-resizing {
   background: var(--border-strong);
 }
 
-/* Responsive */
+/* Responsive: Tablet / iPad / Small Laptop */
+@media (max-width: 1180px) {
+  .topbar {
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    padding: 10px 16px;
+  }
+
+  .brand {
+    flex: 1 1 auto;
+  }
+
+  .topbar-actions {
+    gap: 6px;
+    justify-content: flex-end;
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .main-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
 @media (max-width: 980px) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
   .app-shell {
     height: auto;
     min-height: 100vh;
-    overflow: auto;
+    overflow: visible;
   }
 
   .workspace {
@@ -2058,11 +2121,34 @@ body.is-board-resizing {
     width: 100%;
     border-right: none;
     border-bottom: 1px solid var(--border);
-    max-height: 460px;
+    max-height: 400px;
+  }
+
+  .board-panel {
+    overflow: visible;
   }
 
   .semesters-grid {
     overflow: visible;
+    padding: 14px 16px 28px;
+  }
+
+  .semester-card {
+    width: calc(50% - 8px);
+    min-width: 260px;
+  }
+
+  .progress-wrapper {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .page-scroll {
+    padding: 16px 16px 40px;
+  }
+
+  .table-wrap {
+    -webkit-overflow-scrolling: touch;
   }
 }
 
@@ -2488,19 +2574,248 @@ body.is-gated {
 }
 
 @media (max-width: 640px) {
+  .topbar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .brand {
+    width: 100%;
+    gap: 10px;
+  }
+
+  .brand-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+  }
+
+  .brand-text h1 {
+    font-size: 15px;
+  }
+
+  .brand-text p {
+    font-size: 11.5px;
+    gap: 4px 6px;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .topbar-actions .btn {
+    height: 32px;
+    padding: 0 9px;
+    font-size: 11.5px;
+  }
+
+  .topbar-actions .btn-icon-only {
+    width: 32px;
+    padding: 0;
+  }
+
+  .auth-chip {
+    height: 32px;
+    font-size: 11.5px;
+    max-width: 100%;
+  }
+
+  .main-nav {
+    padding: 3px;
+    gap: 3px;
+  }
+
+  .nav-tab {
+    height: 32px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  .nav-soon-badge {
+    font-size: 9px;
+    padding: 2px 5px;
+  }
+
+  .page-scroll {
+    padding: 12px 12px 32px;
+  }
+
+  .container-narrow {
+    gap: 14px;
+  }
+
+  .hero-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .hero-card h2 {
+    font-size: 16px;
+  }
+
+  .hero-card p {
+    font-size: 12px;
+  }
+
+  .block-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .block-card {
+    padding: 10px;
+  }
+
+  .section-card-header {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .filter-bar {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .filter-bar input[type='search'] {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .filter-bar select,
+  .filter-bar .select {
+    flex: 1 1 130px;
+    min-width: 0;
+  }
+
+  .sub-tabs {
+    width: 100%;
+  }
+
+  .sub-tab {
+    flex: 1;
+    text-align: center;
+    padding: 0 8px;
+    font-size: 11.5px;
+  }
+
+  .data-table {
+    min-width: 640px;
+    font-size: 12px;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 8px 10px;
+  }
+
+  .roadmap-grid {
+    grid-template-columns: 1fr;
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .summary-bar {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .kpi-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 8px;
+  }
+
+  .kpi-card {
+    min-width: 0;
+    padding: 8px 10px;
+  }
+
+  .kpi-value strong {
+    font-size: 15px;
+  }
+
+  .board-toolbar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .legend {
+    gap: 8px 12px;
+    font-size: 11.5px;
+  }
+
+  .legend-tip {
+    display: none;
+  }
+
+  .board-toolbar-actions {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .board-lock-btn,
+  .board-reset-btn,
+  .sem-resize-handle {
+    display: none !important;
+  }
+
+  .catalog-panel {
+    max-height: 340px;
+  }
+
+  .semesters-grid {
+    padding: 12px 12px 24px;
+    gap: 12px;
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  .semester-card {
+    width: 100% !important;
+    min-width: 0;
+    height: auto !important;
+  }
+
+  .semester-dropzone {
+    max-height: none;
+  }
+
+  .modal-card {
+    width: 100%;
+    max-width: 100%;
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+
+  .app-gate-overlay {
+    padding: 12px;
+    align-items: flex-start;
+  }
+
   .gate-program-card {
     padding: 16px;
     max-height: 94vh;
   }
+
   .gate-program-head {
     flex-direction: column;
   }
+
   .gate-program-list {
     grid-template-columns: 1fr;
   }
+
   .app-footer {
     justify-content: center;
-    padding: 8px 14px;
+    padding: 8px 12px;
     text-align: center;
+    font-size: 11px;
+    gap: 6px;
   }
 }
