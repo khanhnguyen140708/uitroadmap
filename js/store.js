@@ -192,7 +192,7 @@
           return {
             programId: pid,
             actualSemesters: parsed.actualSemesters.length ? parsed.actualSemesters : [{ id: 'act_hk1', name: 'Học kỳ 1', items: [] }],
-            plannedSemesters: parsed.plannedSemesters.length ? parsed.plannedSemesters : [{ id: 'plan_hk1', name: 'Học kỳ dự kiến 1', items: [] }],
+            plannedSemesters: parsed.plannedSemesters,
             customCourses: Array.isArray(parsed.customCourses) ? parsed.customCourses : [],
             theme,
           };

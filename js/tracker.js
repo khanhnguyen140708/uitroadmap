@@ -6,6 +6,7 @@
   let collapsedCategories = new Set();
   let dragPayload = null;
   let quickTargetSemId = '';
+  let boardCtrl = null;
 
   const el = {
     catalogList: document.getElementById('catalogList'),
@@ -354,6 +355,7 @@
 
     el.semestersGrid.innerHTML = '';
     el.semestersGrid.appendChild(frag);
+    if (boardCtrl) boardCtrl.applyToBoard();
   }
 
   function renderSummary() {
@@ -475,6 +477,16 @@
     state = nextState;
     collapsedCategories = new Set();
     quickTargetSemId = state.actualSemesters[0]?.id || '';
+    if (!boardCtrl && window.UITBoard) {
+      boardCtrl = window.UITBoard.createBoard({
+        boardEl: el.semestersGrid,
+        toolbarActionsEl: document.getElementById('boardToolbarActions'),
+        pageKey: 'tracker',
+        getProgramId: () => state && state.programId,
+      });
+    } else if (boardCtrl) {
+      boardCtrl.setProgram();
+    }
     S.bindImportExport(state, renderAll);
     populateCategorySelect();
     renderAll();

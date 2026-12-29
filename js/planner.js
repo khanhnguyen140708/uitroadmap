@@ -6,6 +6,7 @@
   let collapsedCategories = new Set();
   let dragPayload = null;
   let quickTargetSemId = '';
+  let boardCtrl = null;
 
   const el = {
     catalogList: document.getElementById('catalogList'),
@@ -254,10 +255,6 @@
       });
 
       header.querySelector('[data-action="delete-sem"]').addEventListener('click', () => {
-        if (state.plannedSemesters.length <= 1) {
-          S.showToast('Cần giữ lại ít nhất 1 kỳ dự kiến.', 'warn');
-          return;
-        }
         if (sem.items.length > 0 && !confirm(`Xóa "${sem.name}" cùng ${sem.items.length} môn dự kiến?`)) return;
         state.plannedSemesters = state.plannedSemesters.filter((s) => s.id !== sem.id);
         S.saveState(state);
@@ -366,6 +363,7 @@
 
     el.semestersGrid.innerHTML = '';
     el.semestersGrid.appendChild(frag);
+    if (boardCtrl) boardCtrl.applyToBoard();
 
     if (overloadedNames.length > 0) {
       el.creditWarningGlobal.innerHTML = `<span style="color: var(--warn);">⚠ Vượt ${S.OVERLOAD_THRESHOLD} TC: ${overloadedNames.join(', ')}</span>`;
@@ -398,7 +396,12 @@
 
   function assignCourseToPlanned(code, targetSemId, insertIndex = -1) {
     const targetSem = state.plannedSemesters.find((s) => s.id === targetSemId);
-    if (!targetSem) return;
+    if (!targetSem) {
+      if (state.plannedSemesters.length === 0) {
+        S.showToast('Chưa có kỳ dự kiến nào. Nhấn "＋ Thêm kỳ dự kiến" để tạo mới.', 'warn');
+      }
+      return;
+    }
 
     const loc = S.findCourseLocation(state, code);
     if (loc && loc.bucket === 'actual') {
@@ -440,9 +443,6 @@
       items: sem.items.map((it) => ({ code: it.code, status: 'doing' })),
     });
     state.plannedSemesters = state.plannedSemesters.filter((s) => s.id !== sem.id);
-    if (state.plannedSemesters.length === 0) {
-      state.plannedSemesters.push({ id: `plan_${Date.now() + 1}`, name: 'Học kỳ dự kiến mới', items: [] });
-    }
     S.saveState(state);
     renderAll();
     S.showToast(`Đã chốt "${cleanName}" sang trang Học phần thực tế.`, 'success');
@@ -565,6 +565,16 @@
     state = nextState;
     collapsedCategories = new Set();
     quickTargetSemId = state.plannedSemesters[0]?.id || '';
+    if (!boardCtrl && window.UITBoard) {
+      boardCtrl = window.UITBoard.createBoard({
+        boardEl: el.semestersGrid,
+        toolbarActionsEl: document.getElementById('boardToolbarActions'),
+        pageKey: 'planner',
+        getProgramId: () => state && state.programId,
+      });
+    } else if (boardCtrl) {
+      boardCtrl.setProgram();
+    }
     S.bindImportExport(state, renderAll);
     populateCategorySelect();
     renderAll();
