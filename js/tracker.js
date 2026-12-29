@@ -193,11 +193,33 @@
   function renderSemesters() {
     const frag = document.createDocumentFragment();
 
+    const calendarTerms = S.getCalendarTerms(state.programId);
+
     for (const sem of state.actualSemesters) {
       const stats = S.calcSemesterStats(state, sem);
+      const termInfo = S.getSemesterTermState(state, sem);
       const card = document.createElement('section');
-      card.className = 'semester-card';
+      card.className = `semester-card${termInfo.state === 'active' ? ' is-term-active' : ''}`;
       card.dataset.semId = sem.id;
+
+      const termBadgeHtml = termInfo.term
+        ? (termInfo.state === 'active'
+          ? `<span class="term-live-badge" title="${S.formatDateVi(termInfo.term.startDate)} – ${S.formatDateVi(termInfo.term.endDate)}">● Đang học</span>`
+          : `<span class="term-date-meta" title="${S.formatDateVi(termInfo.term.startDate)} – ${S.formatDateVi(termInfo.term.endDate)}">${S.escapeHtml(termInfo.state === 'upcoming' ? 'Sắp tới' : 'Đã kết thúc')}</span>`)
+        : '';
+
+      const termSelectHtml = calendarTerms.length > 0
+        ? `
+          <div class="semester-term-row">
+            <select class="semester-term-select" aria-label="Gắn lịch học kỳ">
+              <option value="">${termInfo.termId && !sem.termId ? `Tự động: ${S.escapeHtml(termInfo.term.label)}` : 'Tự động theo tên kỳ'}</option>
+              ${calendarTerms.map((t) => `<option value="${S.escapeHtml(t.id)}"${sem.termId === t.id ? ' selected' : ''}>${S.escapeHtml(t.label)} (${S.formatDateVi(t.startDate).slice(0, 5)}–${S.formatDateVi(t.endDate).slice(0, 5)})</option>`).join('')}
+              <option value="none"${sem.termId === 'none' ? ' selected' : ''}>Không gắn lịch</option>
+            </select>
+            ${termBadgeHtml}
+          </div>
+        `
+        : '';
 
       const header = document.createElement('div');
       header.className = 'semester-header';
@@ -213,7 +235,19 @@
           <span class="lt-th-meta">LT: ${stats.lt} • TH: ${stats.th}</span>
           ${stats.separateCount > 0 ? `<span class="sem-separate-pill">+${stats.separateCount} GDTC/QP</span>` : ''}
         </div>
+        ${termSelectHtml}
       `;
+
+      const termSelect = header.querySelector('.semester-term-select');
+      if (termSelect) {
+        termSelect.addEventListener('change', () => {
+          const val = termSelect.value;
+          if (!val) delete sem.termId;
+          else sem.termId = val;
+          S.saveState(state);
+          renderSemesters();
+        });
+      }
 
       const titleInput = header.querySelector('.semester-title-input');
       titleInput.addEventListener('change', () => {
@@ -226,6 +260,7 @@
         S.saveState(state);
         populateTargetSelect();
         renderCatalog();
+        renderSemesters();
       });
 
       header.querySelector('[data-action="delete-sem"]').addEventListener('click', () => {
@@ -414,7 +449,7 @@
     if (!targetSem) return;
 
     const existing = findInActual(code);
-    let status = 'done';
+    let status = S.getDefaultStatusForSemester(state, targetSem);
     if (existing) {
       status = existing.item.status;
       const oldIdx = existing.sem.items.findIndex((x) => x.code === code);

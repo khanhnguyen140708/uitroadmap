@@ -522,14 +522,176 @@
     document.title = `${pageTitle} — ${meta.shortCode} | UIT Roadmap`;
   }
 
+  // Kế hoạch đào tạo đại học năm học 2026-2027 (nguồn: pdtdh_bieu_do_ke_hoach_dao_tao_nam_hoc_2026-2027-ver-5.jpg)
+  // Mỗi kỳ tính từ Thứ Hai tuần bắt đầu đến Chủ Nhật tuần kết thúc (bao gồm cả tuần D dự trữ/ôn tập & T thi cuối kỳ).
+  const ACADEMIC_CALENDAR_2026_2027 = {
+    cq_prev: [
+      { id: '2025-2026_HKH', label: 'HK hè 2025–2026', startDate: '2026-08-03', endDate: '2026-09-06' },
+      { id: '2026-2027_HK1', label: 'HK1 2026–2027', startDate: '2026-09-07', endDate: '2027-01-24' },
+      { id: '2026-2027_HK2', label: 'HK2 2026–2027', startDate: '2027-01-25', endDate: '2027-07-04' },
+      { id: '2026-2027_HKH', label: 'HK hè 2026–2027', startDate: '2027-07-12', endDate: '2027-08-29' },
+    ],
+    cq_2026: [
+      { id: '2026-2027_HK1', label: 'HK1 2026–2027', startDate: '2026-09-07', endDate: '2027-01-24' },
+      { id: '2026-2027_HK2', label: 'HK2 2026–2027', startDate: '2027-01-25', endDate: '2027-07-11' },
+      { id: '2026-2027_HKH', label: 'HK hè 2026–2027', startDate: '2027-07-12', endDate: '2027-09-05' },
+    ],
+    vb2_prev: [
+      { id: '2025-2026_HKH', label: 'HK hè 2025–2026', startDate: '2026-08-03', endDate: '2026-09-06' },
+      { id: '2026-2027_HK1', label: 'HK1 2026–2027', startDate: '2026-09-07', endDate: '2027-01-24' },
+      { id: '2026-2027_HK2', label: 'HK2 2026–2027', startDate: '2027-01-25', endDate: '2027-06-27' },
+    ],
+    vb2_2026: [
+      { id: '2026-2027_HK1', label: 'HK1 2026–2027', startDate: '2026-09-07', endDate: '2027-01-24' },
+      { id: '2026-2027_HK2', label: 'HK2 2026–2027', startDate: '2027-01-25', endDate: '2027-06-27' },
+    ],
+    lt_prev: [
+      { id: '2026-2027_HK1', label: 'HK1 2026–2027', startDate: '2026-09-07', endDate: '2027-01-24' },
+    ],
+    lt_2026: [
+      { id: '2026-2027_HK1', label: 'HK1 2026–2027', startDate: '2026-09-07', endDate: '2027-02-21' },
+      { id: '2026-2027_HK2', label: 'HK2 2026–2027', startDate: '2027-02-22', endDate: '2027-08-01' },
+    ],
+  };
+
+  function getProgramInfo(programId) {
+    const pid = programId || activeProgramId;
+    const list = Array.isArray(global.UIT_PROGRAMS_INDEX) ? global.UIT_PROGRAMS_INDEX : [];
+    return list.find((p) => p.id === pid) || null;
+  }
+
+  function getProgramEntryYear(programId) {
+    const info = getProgramInfo(programId);
+    const meta = global.CURRICULUM_META;
+    const cohortText = (info && info.cohort) || (meta && meta.cohort) || '';
+    const m = String(cohortText).match(/20\d{2}/);
+    return m ? Number(m[0]) : null;
+  }
+
+  function getProgramTrackKey(programId) {
+    const pid = String(programId || activeProgramId || '').toLowerCase();
+    const info = getProgramInfo(pid);
+    const group = info ? info.group : '';
+    const entryYear = getProgramEntryYear(pid);
+    const is2026 = entryYear !== null && entryYear >= 2026;
+
+    if (group === 'Hệ từ xa' || pid.includes('-tx')) return null;
+    if (group === 'VB2 & Liên thông' || pid.includes('-vb2') || pid.includes('-lt')) {
+      if (pid.includes('-lt')) return is2026 ? 'lt_2026' : 'lt_prev';
+      return is2026 ? 'vb2_2026' : 'vb2_prev';
+    }
+    if (entryYear === null) return 'cq_prev';
+    return is2026 ? 'cq_2026' : 'cq_prev';
+  }
+
+  function getCalendarTerms(programId) {
+    const key = getProgramTrackKey(programId);
+    return (key && ACADEMIC_CALENDAR_2026_2027[key]) || [];
+  }
+
+  function getTodayIso() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function formatDateVi(iso) {
+    if (!iso || typeof iso !== 'string') return '';
+    const parts = iso.split('-');
+    return parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : iso;
+  }
+
+  function getTermById(programId, termId) {
+    if (!termId) return null;
+    return getCalendarTerms(programId).find((t) => t.id === termId) || null;
+  }
+
+  function getActiveTerm(programId, todayIso) {
+    const today = todayIso || getTodayIso();
+    return getCalendarTerms(programId).find((t) => today >= t.startDate && today <= t.endDate) || null;
+  }
+
+  function inferTermIdForSemester(state, sem) {
+    if (!sem) return null;
+    if (sem.termId === 'none') return null;
+    if (sem.termId) return sem.termId;
+
+    const pid = (state && state.programId) || activeProgramId;
+    const terms = getCalendarTerms(pid);
+    if (!terms.length) return null;
+
+    const raw = normalizeVi(sem.name || '');
+    const yearMatch = raw.match(/(20\d{2})\s*[-–/]\s*(20\d{2})/);
+    if (yearMatch) {
+      const yRange = `${yearMatch[1]}-${yearMatch[2]}`;
+      if (/\bhe\b|\bhkh\b/.test(raw)) {
+        const hit = terms.find((t) => t.id === `${yRange}_HKH`);
+        if (hit) return hit.id;
+      } else if (/\bhk\s*2\b|\bhoc ky\s*2\b/.test(raw)) {
+        const hit = terms.find((t) => t.id === `${yRange}_HK2`);
+        if (hit) return hit.id;
+      } else if (/\bhk\s*1\b|\bhoc ky\s*1\b/.test(raw)) {
+        const hit = terms.find((t) => t.id === `${yRange}_HK1`);
+        if (hit) return hit.id;
+      }
+    }
+
+    const entryYear = getProgramEntryYear(pid);
+    const numMatch = raw.match(/^(?:hoc ky|hk)\s*(\d{1,2})\b/);
+    if (entryYear !== null && numMatch) {
+      const n = Number(numMatch[1]);
+      if (n >= 1 && n <= 16) {
+        const acadYear = entryYear + Math.floor((n - 1) / 2);
+        const semNum = ((n - 1) % 2) + 1;
+        const candidate = `${acadYear}-${acadYear + 1}_HK${semNum}`;
+        if (terms.some((t) => t.id === candidate)) return candidate;
+      }
+    }
+
+    return null;
+  }
+
+  function getSemesterTermState(state, sem, todayIso) {
+    const pid = (state && state.programId) || activeProgramId;
+    const termId = inferTermIdForSemester(state, sem);
+    const term = getTermById(pid, termId);
+    if (!term) return { termId: null, term: null, state: null, isManual: sem && sem.termId === 'none' };
+
+    const today = todayIso || getTodayIso();
+    let st = 'past';
+    if (today < term.startDate) st = 'upcoming';
+    else if (today <= term.endDate) st = 'active';
+    return { termId: term.id, term, state: st, isManual: Boolean(sem && sem.termId) };
+  }
+
+  function getDefaultStatusForSemester(state, sem, todayIso) {
+    const info = getSemesterTermState(state, sem, todayIso);
+    if (info.state === 'active' || info.state === 'upcoming') return 'doing';
+    return 'done';
+  }
+
   global.CE21Store = {
     STORAGE_KEY: LEGACY_CE21_KEY,
     OVERLOAD_THRESHOLD,
     STATUS_META,
     SUMMARY_BUCKETS: activeSummaryBuckets,
+    ACADEMIC_CALENDAR_2026_2027,
     getStorageKey,
     setActiveProgram,
     getActiveProgramId,
+    getProgramInfo,
+    getProgramEntryYear,
+    getProgramTrackKey,
+    getCalendarTerms,
+    getTodayIso,
+    formatDateVi,
+    getTermById,
+    getActiveTerm,
+    inferTermIdForSemester,
+    getSemesterTermState,
+    getDefaultStatusForSemester,
     getTotalRequired,
     getCreditUnit,
     getSavedTheme,
