@@ -82,12 +82,12 @@
       const t = localStorage.getItem(THEME_KEY);
       if (t === 'light' || t === 'dark') return t;
     } catch (_) {}
-    return 'dark';
+    return 'light';
   }
 
   function saveTheme(theme) {
     try {
-      localStorage.setItem(THEME_KEY, theme === 'light' ? 'light' : 'dark');
+      localStorage.setItem(THEME_KEY, theme === 'dark' ? 'dark' : 'light');
     } catch (_) {}
   }
 
@@ -127,6 +127,7 @@
         { id: 'plan_hk1', name: 'Học kỳ dự kiến 1', items: [] },
       ],
       customCourses: [],
+      englishCompleted: false,
       theme: getSavedTheme(),
     };
   }
@@ -171,7 +172,7 @@
         actualSemesters,
         plannedSemesters,
         customCourses: Array.isArray(parsed.customCourses) ? parsed.customCourses : [],
-        theme: parsed.theme === 'light' ? 'light' : 'dark',
+        theme: parsed.theme === 'dark' ? 'dark' : 'light',
       };
     } catch (_) {
       return null;
@@ -188,12 +189,13 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed.actualSemesters) && Array.isArray(parsed.plannedSemesters)) {
-          const theme = getSavedTheme() || (parsed.theme === 'light' ? 'light' : 'dark');
+          const theme = getSavedTheme() || (parsed.theme === 'dark' ? 'dark' : 'light');
           return {
             programId: pid,
             actualSemesters: parsed.actualSemesters.length ? parsed.actualSemesters : [{ id: 'act_hk1', name: 'Học kỳ 1', items: [] }],
             plannedSemesters: parsed.plannedSemesters,
             customCourses: Array.isArray(parsed.customCourses) ? parsed.customCourses : [],
+            englishCompleted: Boolean(parsed.englishCompleted),
             theme,
           };
         }
@@ -270,6 +272,14 @@
     return { tc, lt, th, separateCount, doneTC, doingTC, isOverload: tc > OVERLOAD_THRESHOLD };
   }
 
+  function isEnglishCourse(course) {
+    if (!course) return false;
+    const code = String(course.code || '').trim().toUpperCase();
+    if (/^ENG\d+$/i.test(code) || /^ENGL\d+$/i.test(code)) return true;
+    if (course.category === 'ngoai_ngu' && !/^ENGG/i.test(code)) return true;
+    return false;
+  }
+
   function calcOverallStats(state) {
     let doneCredits = 0;
     let doingCredits = 0;
@@ -293,16 +303,32 @@
       }
     }
 
+    const actualCodes = new Set();
+    const autoEn = Boolean(state.englishCompleted);
+
     for (const sem of state.actualSemesters) {
       for (const it of sem.items) {
         const c = getCourse(state, it.code);
         if (!c) continue;
-        if (it.status === 'done') doneCourses++;
+        actualCodes.add(c.code);
+        const isDone = it.status === 'done' || (autoEn && isEnglishCourse(c));
+        if (isDone) doneCourses++;
         else doingCourses++;
         if (c.separateCredits) continue;
         const cr = Number(c.credits) || 0;
-        if (it.status === 'done') doneCredits += cr;
+        if (isDone) doneCredits += cr;
         else doingCredits += cr;
+        addToBucket(bucketActual, c, cr);
+      }
+    }
+
+    if (autoEn) {
+      for (const c of getAllCourses(state)) {
+        if (!isEnglishCourse(c) || actualCodes.has(c.code)) continue;
+        doneCourses++;
+        if (c.separateCredits) continue;
+        const cr = Number(c.credits) || 0;
+        doneCredits += cr;
         addToBucket(bucketActual, c, cr);
       }
     }
@@ -334,9 +360,10 @@
 
   function applyTheme(state) {
     const theme = (state && state.theme) || getSavedTheme();
-    document.documentElement.setAttribute('data-theme', theme === 'light' ? 'light' : 'dark');
+    const normalized = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', normalized);
     const btn = document.getElementById('btnThemeToggle');
-    if (btn) btn.textContent = theme === 'light' ? '☾' : '☀';
+    if (btn) btn.textContent = normalized === 'light' ? '☾' : '☀';
   }
 
   function bindThemeToggle(state) {
@@ -427,6 +454,7 @@
               state.actualSemesters = data.actualSemesters;
               state.plannedSemesters = data.plannedSemesters;
               if (Array.isArray(data.customCourses)) state.customCourses = data.customCourses;
+              if (typeof data.englishCompleted === 'boolean') state.englishCompleted = data.englishCompleted;
             } else if (Array.isArray(data.semesters)) {
               const migrated = migrateFromV1(String(reader.result));
               if (!migrated) throw new Error('Invalid format');
@@ -448,11 +476,39 @@
     }
   }
 
+  const DEFAULT_UIT_LOGO = { src: 'assets/logos/uit.svg.png', alt: 'UIT', faculty: 'UIT' };
+
+  const FACULTY_LOGO_RULES = [
+    { match: /^(bcu-cs|cs|ai)/i, src: 'assets/logos/cs.png', alt: 'Khoa KHMT', faculty: 'CS' },
+    { match: /^se/i, src: 'assets/logos/se.jpg', alt: 'Khoa KTPM', faculty: 'SE' },
+    { match: /^(uon-ce|ce|ic)/i, src: 'assets/logos/ce.png', alt: 'Khoa KTMT', faculty: 'CE' },
+    { match: /^(it|ds)/i, src: 'assets/logos/ise.jpg', alt: 'Khoa KH&KTTT', faculty: 'ISE' },
+    { match: /^(is|tmdt)/i, src: 'assets/logos/is.png', alt: 'Khoa HTTT', faculty: 'IS' },
+    { match: /^(bcu-ns|nt|mmtt)/i, src: 'assets/logos/nc.png', alt: 'Khoa MMT&TT', faculty: 'NC' },
+  ];
+
+  function getFacultyLogo(programIdOrMeta) {
+    const rawId = typeof programIdOrMeta === 'string'
+      ? programIdOrMeta
+      : (programIdOrMeta && (programIdOrMeta.id || programIdOrMeta.shortCode)) || '';
+    const id = String(rawId).trim().toLowerCase();
+    for (const rule of FACULTY_LOGO_RULES) {
+      if (rule.match.test(id)) {
+        return { src: rule.src, alt: rule.alt, faculty: rule.faculty };
+      }
+    }
+    return DEFAULT_UIT_LOGO;
+  }
+
   function updateBrandUI() {
     const meta = global.CURRICULUM_META;
     if (!meta) return;
     const badge = document.querySelector('.brand-badge');
-    if (badge) badge.textContent = meta.shortCode || meta.id.toUpperCase();
+    if (badge) {
+      const logo = getFacultyLogo(meta);
+      badge.innerHTML = `<img class="brand-badge-img" src="${escapeHtml(logo.src)}" alt="${escapeHtml(logo.alt)}" />`;
+      badge.title = `${meta.shortCode || meta.id.toUpperCase()} — ${logo.alt}`;
+    }
     const titleEl = document.querySelector('.brand-text h1');
     if (titleEl) titleEl.textContent = 'UIT Roadmap';
     const subEl = document.querySelector('.brand-text p');
@@ -488,12 +544,14 @@
     saveState,
     saveStateLocal,
     findCourseLocation,
+    isEnglishCourse,
     calcSemesterStats,
     calcOverallStats,
     applyTheme,
     bindThemeToggle,
     syncNavLinks,
     bindImportExport,
+    getFacultyLogo,
     updateBrandUI,
     showToast,
   };

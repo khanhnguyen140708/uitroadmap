@@ -93,8 +93,13 @@
 
   function getStatusBadgeHtml(code) {
     const loc = S.findCourseLocation(state, code);
-    if (!loc) return '<span style="color: var(--text-muted); font-size: 11.5px;">Chưa xếp</span>';
-    const st = loc.item.status || (loc.bucket === 'planned' ? 'planned' : 'doing');
+    const course = S.getCourse(state, code);
+    const autoEnDone = Boolean(state.englishCompleted && S.isEnglishCourse(course));
+    if (!loc) {
+      if (autoEnDone) return '<span class="status-pill status-done">Đã học • Chuẩn TA</span>';
+      return '<span style="color: var(--text-muted); font-size: 11.5px;">Chưa xếp</span>';
+    }
+    const st = autoEnDone ? 'done' : (loc.item.status || (loc.bucket === 'planned' ? 'planned' : 'doing'));
     const label = S.STATUS_META[st] ? S.STATUS_META[st].label : st;
     return `<span class="status-pill status-${st}">${label} • ${S.escapeHtml(loc.sem.name)}</span>`;
   }
@@ -108,7 +113,8 @@
     const courses = S.getAllCourses(state).filter((c) => {
       if (catFilter !== 'all' && c.category !== catFilter) return false;
       const loc = S.findCourseLocation(state, c.code);
-      const st = loc ? (loc.item.status || (loc.bucket === 'planned' ? 'planned' : 'doing')) : 'none';
+      const autoEnDone = Boolean(state.englishCompleted && S.isEnglishCourse(c));
+      const st = autoEnDone ? 'done' : (loc ? (loc.item.status || (loc.bucket === 'planned' ? 'planned' : 'doing')) : 'none');
       if (statusFilter !== 'all' && st !== statusFilter) return false;
       if (!query) return true;
       const hay = S.normalizeVi(`${c.code} ${c.nameVi} ${c.nameEn || ''} ${c.orientation || ''}`);
@@ -126,6 +132,7 @@
     courses.forEach((c, idx) => {
       const cat = S.getCategory(c.category);
       const tr = document.createElement('tr');
+      tr.style.setProperty('--cat-color', cat.color);
       if (animate && idx < 12) tr.style.setProperty('--row-i', String(idx));
       const tcText = c.separateCredits ? 'Riêng' : c.credits;
       tr.innerHTML = `
@@ -169,8 +176,9 @@
           const c = S.getCourse(state, code);
           if (!c) return '';
           if (!c.separateCredits) totalTC += Number(c.credits) || 0;
+          const cat = S.getCategory(c.category);
           return `
-            <li>
+            <li style="--cat-color: ${cat.color}">
               <span class="rm-left">
                 <span class="course-code">${S.escapeHtml(c.code)}</span>
                 <span class="rm-name" title="${S.escapeHtml(c.nameVi)}">${S.escapeHtml(c.nameVi)}</span>

@@ -23,6 +23,8 @@
     kpiDoingCredits: document.getElementById('kpiDoingCredits'),
     kpiRemainCredits: document.getElementById('kpiRemainCredits'),
     kpiDoneCourses: document.getElementById('kpiDoneCourses'),
+    btnToggleEnglish: document.getElementById('btnToggleEnglish'),
+    kpiEnglishStatus: document.getElementById('kpiEnglishStatus'),
     progressText: document.getElementById('progressText'),
     progressBarDone: document.getElementById('progressBarDone'),
     progressBarDoing: document.getElementById('progressBarDoing'),
@@ -81,7 +83,8 @@
 
     const filtered = S.getAllCourses(state).filter((c) => {
       if (filterCat !== 'all' && c.category !== filterCat) return false;
-      if (hideAssigned && findInActual(c.code)) return false;
+      const autoEnDone = Boolean(state.englishCompleted && S.isEnglishCourse(c));
+      if (hideAssigned && (findInActual(c.code) || autoEnDone)) return false;
       if (!query) return true;
       return S.normalizeVi(`${c.code} ${c.nameVi} ${c.nameEn || ''} ${c.orientation || ''}`).includes(query);
     });
@@ -132,18 +135,22 @@
 
       items.forEach((course, itemIdx) => {
         const assigned = findInActual(course.code);
+        const autoEnDone = Boolean(state.englishCompleted && S.isEnglishCourse(course));
         const itemEl = document.createElement('div');
-        itemEl.className = `catalog-item${assigned ? ' is-assigned' : ''}`;
+        itemEl.className = `catalog-item${assigned || autoEnDone ? ' is-assigned' : ''}`;
         itemEl.draggable = true;
         itemEl.style.setProperty('--cat-color', cat.color);
         if (itemIdx < 12) itemEl.style.setProperty('--item-i', String(itemIdx));
         const creditText = course.separateCredits ? 'Tính riêng' : `${course.credits} TC`;
+        const tagHtml = assigned
+          ? `<span class="assigned-tag">${S.escapeHtml(assigned.sem.name)}</span>`
+          : (autoEnDone ? '<span class="assigned-tag">Chuẩn TA</span>' : '');
         itemEl.innerHTML = `
           <div class="item-main">
             <div class="item-top">
               <span class="course-code">${S.escapeHtml(course.code)}</span>
               <span class="course-credits${course.separateCredits ? ' is-separate' : ''}">${creditText}</span>
-              ${assigned ? `<span class="assigned-tag">${S.escapeHtml(assigned.sem.name)}</span>` : ''}
+              ${tagHtml}
             </div>
             <div class="course-name">${S.escapeHtml(course.nameVi)}</div>
           </div>
@@ -372,6 +379,13 @@
     el.kpiRemainCredits.textContent = remain;
     el.kpiDoneCourses.textContent = stats.doneCourses;
 
+    if (el.btnToggleEnglish && el.kpiEnglishStatus) {
+      const doneEn = Boolean(state.englishCompleted);
+      el.btnToggleEnglish.classList.toggle('is-done', doneEn);
+      el.btnToggleEnglish.setAttribute('aria-pressed', String(doneEn));
+      el.kpiEnglishStatus.textContent = doneEn ? '✓ Đã đạt' : 'Chưa đạt';
+    }
+
     el.progressText.textContent = `Tiến độ tích lũy: ${Math.round((stats.doneCredits / req) * 100)}% (${stats.doneCredits}/${req} ${unit})`;
     el.progressBarDone.style.width = `${pctDone}%`;
     el.progressBarDoing.style.width = `${pctDoing}%`;
@@ -472,6 +486,20 @@
     renderAll();
     S.showToast(`Đã thêm Học kỳ ${num}.`, 'success');
   });
+
+  if (el.btnToggleEnglish) {
+    el.btnToggleEnglish.addEventListener('click', () => {
+      state.englishCompleted = !Boolean(state.englishCompleted);
+      S.saveState(state);
+      renderAll();
+      S.showToast(
+        state.englishCompleted
+          ? 'Đã đạt chuẩn Tiếng Anh — tự động tính hoàn thành các học phần Tiếng Anh.'
+          : 'Đã bỏ đánh dấu chuẩn đầu ra Tiếng Anh.',
+        state.englishCompleted ? 'success' : 'info'
+      );
+    });
+  }
 
   function bootWithState(nextState) {
     state = nextState;

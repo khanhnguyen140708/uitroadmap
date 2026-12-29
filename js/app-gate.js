@@ -78,7 +78,9 @@
     el.innerHTML = `
       <div class="gate-card gate-auth-card">
         <div class="gate-brand-row">
-          <div class="brand-badge gate-badge">UIT</div>
+          <div class="brand-badge gate-badge">
+            <img class="brand-badge-img" src="assets/logos/uit.svg.png" alt="UIT" />
+          </div>
           <div>
             <h2>UIT Roadmap</h2>
             <p class="gate-sub">Theo dõi chương trình đào tạo &amp; lập kế hoạch học tập</p>
@@ -295,7 +297,16 @@
       });
     }
     const meta = global.CURRICULUM_META;
-    btn.textContent = meta ? `🎓 ${meta.shortCode}` : '🎓 Đổi CTĐT';
+    const S = global.CE21Store;
+    const esc = S && typeof S.escapeHtml === 'function' ? S.escapeHtml : (v) => String(v || '');
+    if (meta && S && typeof S.getFacultyLogo === 'function') {
+      const logo = S.getFacultyLogo(meta);
+      btn.innerHTML = `<img class="btn-switch-logo" src="${esc(logo.src)}" alt="${esc(logo.alt)}" /><span>${esc(meta.shortCode)}</span>`;
+    } else if (meta) {
+      btn.textContent = meta.shortCode;
+    } else {
+      btn.innerHTML = `<img class="btn-switch-logo" src="assets/logos/uit.svg.png" alt="UIT" /><span>Đổi CTĐT</span>`;
+    }
   }
 
   async function selectAndBootProgram(programId, isSwitch, options) {

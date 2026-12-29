@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<html lang="vi" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -24,7 +24,7 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-badge">CE21</div>
+        <div class="brand-badge"><img class="brand-badge-img" src="assets/logos/ce.png" alt="Khoa KTMT" /></div>
         <div class="brand-text">
           <h1>UIT Roadmap</h1>
           <p>Xếp học phần dự kiến • KTMT K21</p>
@@ -38,11 +38,10 @@
       </nav>
 
       <div class="topbar-actions">
-        <button class="btn btn-secondary" id="btnAddPlannedSem" title="Thêm học kỳ dự kiến mới">＋ Thêm kỳ dự kiến</button>
         <button class="btn btn-secondary" id="btnExport" title="Xuất dữ liệu ra file JSON">↓ Xuất JSON</button>
         <button class="btn btn-secondary" id="btnImport" title="Nhập dữ liệu từ file JSON">↑ Nhập</button>
         <input type="file" id="importFileInput" accept="application/json" hidden />
-        <button class="btn btn-icon-only" id="btnThemeToggle" title="Chuyển giao diện Sáng / Tối" aria-label="Đổi theme">☀</button>
+        <button class="btn btn-icon-only" id="btnThemeToggle" title="Chuyển giao diện Sáng / Tối" aria-label="Đổi theme">☾</button>
       </div>
     </header>
 
@@ -127,6 +126,7 @@
             <span class="legend-tip">• Kéo thả giữa các kỳ dự kiến • Nhấn "Chốt sang thực tế" khi đã đăng ký học phần</span>
           </div>
           <div class="board-toolbar-actions" id="boardToolbarActions">
+            <button type="button" class="btn btn-secondary" id="btnAddPlannedSem" title="Thêm học kỳ dự kiến mới" style="height: 28px; font-size: 12px;">＋ Thêm kỳ dự kiến</button>
             <div class="board-credit-check" id="creditWarningGlobal"></div>
           </div>
         </div>
@@ -226,7 +226,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script src="js/firebase-config.js?v=20261229b"></script>
   <script src="js/firebase-sync.js?v=20261229b"></script>
-  <script src="js/app-gate.js?v=20261229b"></script>
+  <script src="js/app-gate.js?v=20261229c"></script>
   <script src="js/board.js"></script>
   <script src="js/planner.js"></script>
 </body>

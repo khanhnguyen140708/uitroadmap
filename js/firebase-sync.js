@@ -75,6 +75,7 @@
       actualSemesters: Array.isArray(state.actualSemesters) ? state.actualSemesters : [],
       plannedSemesters: Array.isArray(state.plannedSemesters) ? state.plannedSemesters : [],
       customCourses: Array.isArray(state.customCourses) ? state.customCourses : [],
+      englishCompleted: Boolean(state.englishCompleted),
     });
   }
 
@@ -264,6 +265,7 @@
         actualSemesters: data.actualSemesters,
         plannedSemesters: data.plannedSemesters,
         customCourses: data.customCourses,
+        englishCompleted: Boolean(data.englishCompleted),
       };
     }
     return null;
@@ -285,6 +287,7 @@
       const actualSemesters = Array.isArray(state.actualSemesters) ? state.actualSemesters : [];
       const plannedSemesters = Array.isArray(state.plannedSemesters) ? state.plannedSemesters : [];
       const customCourses = Array.isArray(state.customCourses) ? state.customCourses : [];
+      const englishCompleted = Boolean(state.englishCompleted);
       const updatePayload = {
         selectedProgramId: pid,
         email: currentUser.email || '',
@@ -295,6 +298,7 @@
             actualSemesters,
             plannedSemesters,
             customCourses,
+            englishCompleted,
           },
         },
       };
@@ -303,6 +307,7 @@
         updatePayload.actualSemesters = actualSemesters;
         updatePayload.plannedSemesters = plannedSemesters;
         updatePayload.customCourses = customCourses;
+        updatePayload.englishCompleted = englishCompleted;
       }
       await docRef.set(updatePayload, { merge: true });
       lastSavedPayloadHash = payloadHash;
@@ -390,6 +395,12 @@
         if (remoteCustom) {
           if (JSON.stringify(activeState.customCourses || []) !== JSON.stringify(remoteCustom)) {
             activeState.customCourses = remoteCustom;
+            changed = true;
+          }
+        }
+        if (typeof progData.englishCompleted === 'boolean') {
+          if (Boolean(activeState.englishCompleted) !== progData.englishCompleted) {
+            activeState.englishCompleted = progData.englishCompleted;
             changed = true;
           }
         }
@@ -502,6 +513,9 @@
         }
         if (Array.isArray(cached.customCourses)) {
           activeState.customCourses = cached.customCourses;
+        }
+        if (typeof cached.englishCompleted === 'boolean') {
+          activeState.englishCompleted = cached.englishCompleted;
         }
         if (global.CE21Store) global.CE21Store.saveStateLocal(activeState);
         lastSavedPayloadHash = serializeProgramPayload(activeState, programId);
