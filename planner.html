@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dự kiến kỳ sau | UIT Roadmap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    (function () {
+      try {
+        var t = new URLSearchParams(location.search).get('theme') || localStorage.getItem('uit_planner_theme_v1');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">CE21</div>
+        <div class="brand-text">
+          <h1>UIT Roadmap</h1>
+          <p>Xếp học phần dự kiến • KTMT K21</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="index.html" class="nav-tab">Chương trình đào tạo</a>
+        <a href="tracker.html" class="nav-tab">Học phần thực tế</a>
+        <a href="planner.html" class="nav-tab is-active">Dự kiến kỳ sau</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn btn-secondary" id="btnAddPlannedSem" title="Thêm học kỳ dự kiến mới">＋ Thêm kỳ dự kiến</button>
+        <button class="btn btn-secondary" id="btnExport" title="Xuất dữ liệu ra file JSON">↓ Xuất JSON</button>
+        <button class="btn btn-secondary" id="btnImport" title="Nhập dữ liệu từ file JSON">↑ Nhập</button>
+        <input type="file" id="importFileInput" accept="application/json" hidden />
+        <button class="btn btn-icon-only" id="btnThemeToggle" title="Chuyển giao diện Sáng / Tối" aria-label="Đổi theme">☀</button>
+      </div>
+    </header>
+
+    <section class="summary-bar" aria-label="Tổng quan dự kiến">
+      <div class="kpi-group">
+        <div class="kpi-card">
+          <span class="kpi-label">Tổng TC dự kiến</span>
+          <div class="kpi-value">
+            <strong id="kpiPlannedCredits" style="color: var(--planned);">0</strong>
+            <span class="kpi-sub">TC</span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Số môn dự kiến</span>
+          <div class="kpi-value">
+            <strong id="kpiPlannedCourses">0</strong>
+            <span class="kpi-sub">môn</span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Đã tích lũy (thực tế)</span>
+          <div class="kpi-value">
+            <strong id="kpiActualDone">0</strong>
+            <span class="kpi-sub" id="kpiActualSub">/ 128 TC</span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Sau khi xong dự kiến</span>
+          <div class="kpi-value">
+            <strong id="kpiProjectedTotal">0</strong>
+            <span class="kpi-sub" id="kpiProjectedSub">/ 128 TC</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-wrapper">
+        <div class="progress-meta">
+          <span id="progressText">Tổng kết hợp (Thực tế + Dự kiến): 0 / 128 TC</span>
+          <span class="muted">Kéo thả học phần từ menu bên trái để xếp kỳ sau</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill done" id="progressBarDone" style="width: 0%"></div>
+          <div class="progress-fill doing" id="progressBarDoing" style="width: 0%"></div>
+          <div class="progress-fill planned" id="progressBarPlanned" style="width: 0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <aside class="catalog-panel" aria-label="Danh mục học phần kéo thả">
+        <div class="catalog-header">
+          <div class="catalog-title-row">
+            <h2>Menu học phần (kéo thả)</h2>
+            <span class="badge-count" id="catalogCount">0</span>
+          </div>
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input type="search" id="courseSearch" placeholder="Tìm mã hoặc tên môn (VD: CE103, giải tích)..." autocomplete="off" />
+          </div>
+          <div class="catalog-controls">
+            <select id="categoryFilter" class="select-compact" aria-label="Lọc nhóm kiến thức"></select>
+            <label class="toggle-chip" title="Ẩn các môn đã học, đang học hoặc đã xếp dự kiến">
+              <input type="checkbox" id="hideTakenToggle" checked />
+              <span>Chưa học</span>
+            </label>
+          </div>
+          <div class="quick-target-row">
+            <label for="quickTargetSelect">Thêm nhanh vào:</label>
+            <select id="quickTargetSelect" class="select-compact"></select>
+          </div>
+        </div>
+        <div class="catalog-body" id="catalogList"></div>
+        <div class="catalog-footer">
+          <button class="btn btn-primary btn-full" id="btnOpenCustomModal">＋ Thêm môn tự chọn tự do</button>
+        </div>
+      </aside>
+
+      <main class="board-panel planner-board" aria-label="Bảng học kỳ dự kiến">
+        <div class="board-toolbar">
+          <div class="legend">
+            <span class="legend-item"><i class="dot status-planned"></i>Học phần dự kiến</span>
+            <span class="legend-tip">• Kéo thả giữa các kỳ dự kiến • Nhấn "Chốt sang thực tế" khi đã đăng ký học phần</span>
+          </div>
+          <div class="board-credit-check" id="creditWarningGlobal"></div>
+        </div>
+        <div class="semesters-grid" id="semestersGrid"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: Add Custom Free Elective Course -->
+  <div class="modal-backdrop" id="customCourseModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="customModalTitle">
+      <div class="modal-header">
+        <h3 id="customModalTitle">Thêm môn tự chọn tự do</h3>
+        <button class="btn-icon-only" id="btnCloseCustomModal" aria-label="Đóng">✕</button>
+      </div>
+      <form id="customCourseForm" class="modal-body">
+        <div class="form-row">
+          <label for="customCode">Mã học phần</label>
+          <input type="text" id="customCode" placeholder="VD: SE104, AI201" required maxlength="20" />
+        </div>
+        <div class="form-row">
+          <label for="customNameVi">Tên học phần</label>
+          <input type="text" id="customNameVi" placeholder="VD: Nhập môn Công nghệ phần mềm" required />
+        </div>
+        <div class="form-grid-3">
+          <div class="form-row">
+            <label for="customCredits">Tổng TC</label>
+            <input type="number" id="customCredits" value="3" min="0" max="15" required />
+          </div>
+          <div class="form-row">
+            <label for="customLt">TC LT</label>
+            <input type="number" id="customLt" value="3" min="0" max="15" />
+          </div>
+          <div class="form-row">
+            <label for="customTh">TC TH</label>
+            <input type="number" id="customTh" value="0" min="0" max="15" />
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="customCategory">Phân loại</label>
+          <select id="customCategory">
+            <option value="khac">Môn học khác (Tự chọn tự do)</option>
+            <option value="tccn_iot">Tự chọn CN: Nhúng & IoT</option>
+            <option value="tccn_ai">Tự chọn CN: Robotics & AI</option>
+            <option value="tccn_chung">Tự chọn CN chung</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="customTargetSem">Xếp thẳng vào kỳ dự kiến</label>
+          <select id="customTargetSem"></select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="btnCancelCustomModal">Hủy</button>
+          <button type="submit" class="btn btn-primary">Thêm học phần</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/programs-index.js"></script>
+  <script src="js/program-loader.js"></script>
+  <script src="js/store.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js?v=20261229b"></script>
+  <script src="js/firebase-sync.js?v=20261229b"></script>
+  <script src="js/app-gate.js?v=20261229b"></script>
+  <script src="js/planner.js"></script>
+</body>
+</html>

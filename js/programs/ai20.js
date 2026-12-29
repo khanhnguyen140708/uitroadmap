@@ -1,0 +1,898 @@
+/* Auto-generated from https://portal.uit.edu.vn/chuong-trinh-dao-tao/cu-nhan-nganh-tri-tue-nhan-tao-khoa-20-2025 */
+window.UIT_REGISTER_PROGRAM("ai20", {
+  "meta": {
+    "id": "ai20",
+    "slug": "cu-nhan-nganh-tri-tue-nhan-tao-khoa-20-2025",
+    "programName": "Cử nhân ngành Trí tuệ nhân tạo",
+    "shortCode": "AI20",
+    "cohort": "Khoá 20 - 2025",
+    "group": "Chính quy",
+    "totalCreditsRequired": 128,
+    "sourceUrl": "https://portal.uit.edu.vn/chuong-trinh-dao-tao/cu-nhan-nganh-tri-tue-nhan-tao-khoa-20-2025",
+    "creditUnit": "TC",
+    "note": ""
+  },
+  "categories": [
+    {
+      "id": "llct",
+      "label": "Lý luận chính trị & Pháp luật",
+      "shortLabel": "LLCT & PL",
+      "group": "Đại cương",
+      "color": "#6366f1",
+      "requiredCredits": 19
+    },
+    {
+      "id": "toan_tin",
+      "label": "Toán – Tin học – KHTN",
+      "shortLabel": "Toán - Tin - KHTN",
+      "group": "Đại cương",
+      "color": "#0ea5e9",
+      "requiredCredits": 14
+    },
+    {
+      "id": "ngoai_ngu",
+      "label": "Ngoại ngữ",
+      "shortLabel": "Ngoại ngữ",
+      "group": "Đại cương",
+      "color": "#14b8a6",
+      "requiredCredits": 12
+    },
+    {
+      "id": "gdtc_gdqp",
+      "label": "GDTC – Giáo dục Quốc phòng",
+      "shortLabel": "GDTC / GDQP",
+      "group": "Đại cương",
+      "separate": true,
+      "color": "#64748b",
+      "requiredCredits": 0
+    },
+    {
+      "id": "csn",
+      "label": "Cơ sở ngành",
+      "shortLabel": "Cơ sở ngành",
+      "group": "Chuyên nghiệp",
+      "color": "#f59e0b",
+      "requiredCredits": 72
+    },
+    {
+      "id": "khac",
+      "label": "Môn học khác & Tự do",
+      "shortLabel": "Môn khác / Tự do",
+      "group": "Chuyên nghiệp",
+      "color": "#06b6d4",
+      "requiredCredits": 150
+    },
+    {
+      "id": "tot_nghiep",
+      "label": "Tốt nghiệp & Thực tập",
+      "shortLabel": "Tốt nghiệp",
+      "group": "Tốt nghiệp",
+      "color": "#ef4444",
+      "requiredCredits": 46
+    }
+  ],
+  "courses": [
+    {
+      "code": "SS003",
+      "nameVi": "Tư tưởng Hồ Chí Minh",
+      "category": "llct",
+      "credits": 2,
+      "lt": 2,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "SS006",
+      "nameVi": "Pháp luật đại cương",
+      "category": "llct",
+      "credits": 2,
+      "lt": 2,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "SS007",
+      "nameVi": "Triết học Mác – Lênin",
+      "category": "llct",
+      "credits": 3,
+      "lt": 3,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "SS008",
+      "nameVi": "Kinh tế chính trị Mác – Lênin",
+      "category": "llct",
+      "credits": 2,
+      "lt": 2,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "SS009",
+      "nameVi": "Chủ nghĩa xã hội khoa học",
+      "category": "llct",
+      "credits": 2,
+      "lt": 2,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "SS010",
+      "nameVi": "Lịch sử Đảng Cộng sản Việt Nam",
+      "category": "llct",
+      "credits": 2,
+      "lt": 2,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "MA003",
+      "nameVi": "Đại số tuyến tính",
+      "category": "toan_tin",
+      "credits": 3,
+      "lt": 3,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "MA004",
+      "nameVi": "Cấu trúc rời rạc",
+      "category": "toan_tin",
+      "credits": 4,
+      "lt": 4,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "MA005",
+      "nameVi": "Xác suất thống kê",
+      "category": "toan_tin",
+      "credits": 3,
+      "lt": 3,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "MA006",
+      "nameVi": "Giải tích",
+      "category": "toan_tin",
+      "credits": 4,
+      "lt": 4,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS115",
+      "nameVi": "Toán cho Khoa học máy tính",
+      "category": "llct",
+      "credits": 4,
+      "lt": 4,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "ENG01",
+      "nameVi": "Anh văn 1",
+      "category": "ngoai_ngu",
+      "credits": 4,
+      "lt": 4,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "ENG02",
+      "nameVi": "Anh văn 2",
+      "category": "ngoai_ngu",
+      "credits": 4,
+      "lt": 4,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "ENG03",
+      "nameVi": "Anh văn 3",
+      "category": "ngoai_ngu",
+      "credits": 4,
+      "lt": 4,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "PE231",
+      "nameVi": "Giáo dục thể chất 1",
+      "category": "gdtc_gdqp",
+      "credits": 0,
+      "lt": 0,
+      "th": 0,
+      "type": "Bắt buộc",
+      "separateCredits": true
+    },
+    {
+      "code": "PE232",
+      "nameVi": "Giáo dục thể chất 2",
+      "category": "gdtc_gdqp",
+      "credits": 0,
+      "lt": 0,
+      "th": 0,
+      "type": "Bắt buộc",
+      "separateCredits": true
+    },
+    {
+      "code": "ME001",
+      "nameVi": "Giáo dục quốc phòng",
+      "category": "gdtc_gdqp",
+      "credits": 0,
+      "lt": 0,
+      "th": 0,
+      "type": "Bắt buộc",
+      "separateCredits": true
+    },
+    {
+      "code": "SS004",
+      "nameVi": "Kỹ năng nghề nghiệp",
+      "category": "llct",
+      "credits": 2,
+      "lt": 2,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IT001",
+      "nameVi": "Nhập môn lập trình",
+      "category": "csn",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IT002",
+      "nameVi": "Lập trình hướng đối tượng",
+      "category": "csn",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "SE104",
+      "nameVi": "Nhập môn Công nghệ phần mềm",
+      "category": "csn",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS111",
+      "nameVi": "Nguyên lý và phương pháp lập trình",
+      "category": "csn",
+      "credits": 3,
+      "lt": 1,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS311",
+      "nameVi": "Kỹ thuật lập trình Trí tuệ nhân tạo",
+      "category": "csn",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS116",
+      "nameVi": "Lập trình Python cho Máy học",
+      "category": "csn",
+      "credits": 3,
+      "lt": 1,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IT003",
+      "nameVi": "Cấu trúc dữ liệu và giải thuật",
+      "category": "csn",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS112",
+      "nameVi": "Phân tích và thiết kế thuật toán",
+      "category": "csn",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IT012",
+      "nameVi": "Tổ chức và cấu trúc máy tính II",
+      "category": "csn",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IT007",
+      "nameVi": "Hệ điều hành",
+      "category": "csn",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IT005",
+      "nameVi": "Nhập môn mạng máy tính",
+      "category": "csn",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IT004",
+      "nameVi": "Cơ sở dữ liệu",
+      "category": "csn",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS106",
+      "nameVi": "Trí tuệ nhân tạo",
+      "category": "csn",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS114",
+      "nameVi": "Máy học",
+      "category": "csn",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "AI002",
+      "nameVi": "Tư duy Trí tuệ nhân tạo",
+      "category": "csn",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS221",
+      "nameVi": "Xử lý ngôn ngữ tự nhiên",
+      "category": "csn",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS231",
+      "nameVi": "Nhập môn Thị giác máy tính",
+      "category": "csn",
+      "credits": 3,
+      "lt": 1,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS214",
+      "nameVi": "Biểu diễn tri thức và suy luận",
+      "category": "csn",
+      "credits": 3,
+      "lt": 1,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS232",
+      "nameVi": "Tính toán đa phương tiện",
+      "category": "csn",
+      "credits": 3,
+      "lt": 1,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "AI001",
+      "nameVi": "Giới thiệu ngành Trí tuệ nhân tạo",
+      "category": "csn",
+      "credits": 1,
+      "lt": 1,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS211",
+      "nameVi": "Trí tuệ nhân tạo nâng cao",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS315",
+      "nameVi": "Máy học nâng cao",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS410",
+      "nameVi": "Mạng Neural và Thuật giải di truyền",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS431",
+      "nameVi": "Các kĩ thuật học sâu và ứng dụng",
+      "category": "khac",
+      "credits": 3,
+      "lt": 2,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS217",
+      "nameVi": "Các hệ cơ sở tri thức",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS316",
+      "nameVi": "Các hệ giải bài toán thông minh",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS312",
+      "nameVi": "Hệ thống đa tác tử",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS229",
+      "nameVi": "Ngữ nghĩa học tính toán",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS226",
+      "nameVi": "Ngôn ngữ học máy tính",
+      "category": "khac",
+      "credits": 4,
+      "lt": 4,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS222",
+      "nameVi": "Xử lý ngôn ngữ tự nhiên nâng cao",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS323",
+      "nameVi": "Các hệ thống hỏi-đáp",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS321",
+      "nameVi": "Ngôn ngữ học ngữ liệu",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS325",
+      "nameVi": "Dịch máy",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS331",
+      "nameVi": "Thị giác máy tính nâng cao",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS532",
+      "nameVi": "Thị giác máy tính trong tương tác người – máy",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS338",
+      "nameVi": "Nhận dạng",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS313",
+      "nameVi": "Khai thác dữ liệu và ứng dụng",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS336",
+      "nameVi": "Truy vấn thông tin đa phương tiện",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS337",
+      "nameVi": "Xử lý âm thanh và tiếng nói",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS535",
+      "nameVi": "Tổng hợp tiếng nói",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "AI301",
+      "nameVi": "Khởi nghiệp và sáng tạo",
+      "category": "khac",
+      "credits": 2,
+      "lt": 2,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "AI302",
+      "nameVi": "Kỹ thuật viết báo cáo và trình bày",
+      "category": "khac",
+      "credits": 2,
+      "lt": 2,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS317",
+      "nameVi": "Phát triển và vận hành hệ thống máy học",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "DS103",
+      "nameVi": "Thu thập và tiền xử lý dữ liệu",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "DS200",
+      "nameVi": "Phân tích dữ liệu lớn",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "DS201",
+      "nameVi": "Deep Learning trong khoa học dữ liệu",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CE340",
+      "nameVi": "Trí tuệ nhân tạo cho hệ thống nhúng",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CE344",
+      "nameVi": "Trí tuệ nhân tạo cho IoT",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IS211",
+      "nameVi": "Cơ sở dữ liệu phân tán",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IS403",
+      "nameVi": "Phân tích dữ liệu kinh doanh",
+      "category": "khac",
+      "credits": 3,
+      "lt": 3,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "SE113",
+      "nameVi": "Kiểm chứng phần mềm",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "SE357",
+      "nameVi": "Kỹ thuật phân tích yêu cầu",
+      "category": "khac",
+      "credits": 3,
+      "lt": 2,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "SE358",
+      "nameVi": "Quản lý dự án phát triển phần mềm",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "NT538",
+      "nameVi": "Giải thuật xử lý song song và phân bố",
+      "category": "khac",
+      "credits": 3,
+      "lt": 2,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "NT539",
+      "nameVi": "AI ứng dụng trong mạng và truyền thông",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS519",
+      "nameVi": "Phương pháp luận nghiên cứu khoa học",
+      "category": "khac",
+      "credits": 3,
+      "lt": 3,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS529",
+      "nameVi": "Các vấn đề nghiên cứu và ứng dụng trong khoa học máy tính",
+      "category": "khac",
+      "credits": 4,
+      "lt": 4,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS333",
+      "nameVi": "Đồ họa game",
+      "category": "khac",
+      "credits": 3,
+      "lt": 2,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS527",
+      "nameVi": "Thực tại ảo",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS523",
+      "nameVi": "Cấu trúc dữ liệu và giải thuật nâng cao",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "AI505",
+      "nameVi": "Khóa luận tốt nghiệp",
+      "category": "tot_nghiep",
+      "credits": 10,
+      "lt": 0,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "AI504",
+      "nameVi": "Đồ án tốt nghiệp tại doanh nghiệp",
+      "category": "tot_nghiep",
+      "credits": 10,
+      "lt": 0,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "AI503",
+      "nameVi": "Đồ án tốt nghiệp",
+      "category": "tot_nghiep",
+      "credits": 6,
+      "lt": 0,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS409",
+      "nameVi": "Hệ suy diễn mờ",
+      "category": "tot_nghiep",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS405",
+      "nameVi": "Logic mờ và ứng dụng",
+      "category": "tot_nghiep",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS406",
+      "nameVi": "Xử lý ảnh và ứng dụng",
+      "category": "tot_nghiep",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS419",
+      "nameVi": "Truy xuất thông tin",
+      "category": "tot_nghiep",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "CS412",
+      "nameVi": "Web ngữ nghĩa",
+      "category": "tot_nghiep",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    }
+  ],
+  "defaultSemesterPlan": [],
+  "summaryBuckets": [
+    {
+      "id": "llct",
+      "label": "LLCT & PL",
+      "req": 19,
+      "color": "#6366f1",
+      "filterVal": "llct"
+    },
+    {
+      "id": "toan_tin",
+      "label": "Toán - Tin - KHTN",
+      "req": 14,
+      "color": "#0ea5e9",
+      "filterVal": "toan_tin"
+    },
+    {
+      "id": "ngoai_ngu",
+      "label": "Ngoại ngữ",
+      "req": 12,
+      "color": "#14b8a6",
+      "filterVal": "ngoai_ngu"
+    },
+    {
+      "id": "csn",
+      "label": "Cơ sở ngành",
+      "req": 72,
+      "color": "#f59e0b",
+      "filterVal": "csn"
+    },
+    {
+      "id": "khac",
+      "label": "Môn khác / Tự do",
+      "req": 150,
+      "color": "#06b6d4",
+      "filterVal": "khac"
+    },
+    {
+      "id": "tot_nghiep",
+      "label": "Tốt nghiệp",
+      "req": 46,
+      "color": "#ef4444",
+      "filterVal": "tot_nghiep"
+    }
+  ]
+});

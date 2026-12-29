@@ -1,0 +1,19 @@
+# Firebase local cache
+.firebase/
+
+# Local scratch notes
+note.txt
+
+# Environment & secrets
+.env
+.env.*
+
+# Dependencies
+node_modules/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

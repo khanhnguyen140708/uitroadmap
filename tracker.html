@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Học phần thực tế | UIT Roadmap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    (function () {
+      try {
+        var t = new URLSearchParams(location.search).get('theme') || localStorage.getItem('uit_planner_theme_v1');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">CE21</div>
+        <div class="brand-text">
+          <h1>UIT Roadmap</h1>
+          <p>Theo dõi học phần thực tế • KTMT K21</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="index.html" class="nav-tab">Chương trình đào tạo</a>
+        <a href="tracker.html" class="nav-tab is-active">Học phần thực tế</a>
+        <a href="planner.html" class="nav-tab">Dự kiến kỳ sau</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn btn-secondary" id="btnAddSemester" title="Thêm học kỳ thực tế mới">＋ Thêm học kỳ</button>
+        <button class="btn btn-secondary" id="btnExport" title="Xuất dữ liệu ra file JSON">↓ Xuất JSON</button>
+        <button class="btn btn-secondary" id="btnImport" title="Nhập dữ liệu từ file JSON">↑ Nhập</button>
+        <input type="file" id="importFileInput" accept="application/json" hidden />
+        <button class="btn btn-icon-only" id="btnThemeToggle" title="Chuyển giao diện Sáng / Tối" aria-label="Đổi theme">☀</button>
+      </div>
+    </header>
+
+    <section class="summary-bar" aria-label="Tiến độ thực tế">
+      <div class="kpi-group">
+        <div class="kpi-card">
+          <span class="kpi-label">Đã tích lũy</span>
+          <div class="kpi-value">
+            <strong id="kpiDoneCredits" style="color: var(--done);">0</strong>
+            <span class="kpi-sub" id="kpiDoneSub">/ 128 TC</span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Đang học</span>
+          <div class="kpi-value">
+            <strong id="kpiDoingCredits" style="color: var(--doing);">0</strong>
+            <span class="kpi-sub">TC</span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Còn thiếu</span>
+          <div class="kpi-value">
+            <strong id="kpiRemainCredits">128</strong>
+            <span class="kpi-sub">TC</span>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Số môn đã qua</span>
+          <div class="kpi-value">
+            <strong id="kpiDoneCourses">0</strong>
+            <span class="kpi-sub">môn</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-wrapper">
+        <div class="progress-meta">
+          <span id="progressText">Tiến độ thực tế: 0%</span>
+          <span class="muted">Chỉ tính các học phần đã hoàn thành & đang học</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill done" id="progressBarDone" style="width: 0%"></div>
+          <div class="progress-fill doing" id="progressBarDoing" style="width: 0%"></div>
+        </div>
+        <div class="category-pills" id="categoryProgressPills"></div>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <aside class="catalog-panel" aria-label="Danh mục học phần">
+        <div class="catalog-header">
+          <div class="catalog-title-row">
+            <h2>Thêm học phần đã/đang học</h2>
+            <span class="badge-count" id="catalogCount">0</span>
+          </div>
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input type="search" id="courseSearch" placeholder="Tìm mã hoặc tên môn..." autocomplete="off" />
+          </div>
+          <div class="catalog-controls">
+            <select id="categoryFilter" class="select-compact" aria-label="Lọc nhóm kiến thức"></select>
+            <label class="toggle-chip" title="Ẩn các môn đã có trong học phần thực tế">
+              <input type="checkbox" id="hideAssignedToggle" />
+              <span>Chưa học</span>
+            </label>
+          </div>
+          <div class="quick-target-row">
+            <label for="quickTargetSelect">Thêm nhanh vào:</label>
+            <select id="quickTargetSelect" class="select-compact"></select>
+          </div>
+        </div>
+        <div class="catalog-body" id="catalogList"></div>
+      </aside>
+
+      <main class="board-panel" aria-label="Các học kỳ thực tế">
+        <div class="board-toolbar">
+          <div class="legend">
+            <span class="legend-item"><i class="dot status-done"></i>Đã học</span>
+            <span class="legend-item"><i class="dot status-doing"></i>Đang học</span>
+            <span class="legend-tip">• Kéo thả môn học giữa các kỳ • Nhấn trạng thái trên thẻ để chuyển</span>
+          </div>
+          <a href="planner.html" class="btn btn-secondary" style="height: 28px; font-size: 12px;">Sang trang Dự kiến →</a>
+        </div>
+        <div class="semesters-grid" id="semestersGrid"></div>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/programs-index.js"></script>
+  <script src="js/program-loader.js"></script>
+  <script src="js/store.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js?v=20261229b"></script>
+  <script src="js/firebase-sync.js?v=20261229b"></script>
+  <script src="js/app-gate.js?v=20261229b"></script>
+  <script src="js/tracker.js"></script>
+</body>
+</html>

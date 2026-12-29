@@ -1,0 +1,529 @@
+/* Auto-generated from https://portal.uit.edu.vn/chuong-trinh-dao-tao/cu-nhan-van-bang-dai-hoc-thu-2-nganh-cong-nghe-thong-tin-khoa-17-2022 */
+window.UIT_REGISTER_PROGRAM("it17-vb2", {
+  "meta": {
+    "id": "it17-vb2",
+    "slug": "cu-nhan-van-bang-dai-hoc-thu-2-nganh-cong-nghe-thong-tin-khoa-17-2022",
+    "programName": "Cử nhân Văn bằng đại học thứ 2 ngành Công nghệ thông tin",
+    "shortCode": "IT17-VB2",
+    "cohort": "Khoá 17 - 2022",
+    "group": "VB2 & Liên thông",
+    "totalCreditsRequired": 74,
+    "sourceUrl": "https://portal.uit.edu.vn/chuong-trinh-dao-tao/cu-nhan-van-bang-dai-hoc-thu-2-nganh-cong-nghe-thong-tin-khoa-17-2022",
+    "creditUnit": "TC",
+    "note": ""
+  },
+  "categories": [
+    {
+      "id": "toan_tin",
+      "label": "Toán – Tin học – KHTN",
+      "shortLabel": "Toán - Tin - KHTN",
+      "group": "Đại cương",
+      "color": "#0ea5e9",
+      "requiredCredits": 8
+    },
+    {
+      "id": "csn",
+      "label": "Cơ sở ngành",
+      "shortLabel": "Cơ sở ngành",
+      "group": "Chuyên nghiệp",
+      "color": "#f59e0b",
+      "requiredCredits": 35
+    },
+    {
+      "id": "chuyen_nganh",
+      "label": "Chuyên ngành bắt buộc",
+      "shortLabel": "CN bắt buộc",
+      "group": "Chuyên nghiệp",
+      "color": "#f97316",
+      "requiredCredits": 96
+    },
+    {
+      "id": "khac",
+      "label": "Môn học khác & Tự do",
+      "shortLabel": "Môn khác / Tự do",
+      "group": "Chuyên nghiệp",
+      "color": "#06b6d4",
+      "requiredCredits": 5
+    },
+    {
+      "id": "tot_nghiep",
+      "label": "Tốt nghiệp & Thực tập",
+      "shortLabel": "Tốt nghiệp",
+      "group": "Tốt nghiệp",
+      "color": "#ef4444",
+      "requiredCredits": 29
+    }
+  ],
+  "courses": [
+    {
+      "code": "IT001",
+      "nameVi": "Nhập môn Lập trình",
+      "category": "toan_tin",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "MA004",
+      "nameVi": "Cấu trúc rời rạc",
+      "category": "toan_tin",
+      "credits": 4,
+      "lt": 4,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IT002",
+      "nameVi": "Lập trình hướng đối tượng",
+      "category": "csn",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IT003",
+      "nameVi": "Cấu trúc dữ liệu và giải thuật",
+      "category": "csn",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IT004",
+      "nameVi": "Cơ sở dữ liệu",
+      "category": "csn",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IT005",
+      "nameVi": "Nhập môn mạng máy tính",
+      "category": "csn",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IT012",
+      "nameVi": "Tổ chức và cấu trúc máy tính II",
+      "category": "khac",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IE005",
+      "nameVi": "Giới thiệu ngành Công nghệ Thông tin",
+      "category": "khac",
+      "credits": 1,
+      "lt": 1,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IE101",
+      "nameVi": "Cơ sở hạ tầng công nghệ thông tin",
+      "category": "csn",
+      "credits": 3,
+      "lt": 2,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IE103",
+      "nameVi": "Quản lý thông tin",
+      "category": "csn",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IE104",
+      "nameVi": "Internet và công nghệ Web",
+      "category": "csn",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IE105",
+      "nameVi": "Nhập môn bảo đảm và an ninh thông tin",
+      "category": "csn",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IE106",
+      "nameVi": "Thiết kế giao diện người dùng",
+      "category": "csn",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IE201",
+      "nameVi": "Xử lý dữ liệu thống kê",
+      "category": "chuyen_nganh",
+      "credits": 3,
+      "lt": 3,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IE212",
+      "nameVi": "Công nghệ Dữ liệu lớn",
+      "category": "chuyen_nganh",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IS217",
+      "nameVi": "Kho dữ liệu và OLAP",
+      "category": "chuyen_nganh",
+      "credits": 3,
+      "lt": 3,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IS254",
+      "nameVi": "Hệ hỗ trợ ra quyết định",
+      "category": "chuyen_nganh",
+      "credits": 3,
+      "lt": 3,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IE221",
+      "nameVi": "Kỹ thuật lập trình Python",
+      "category": "chuyen_nganh",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IE224",
+      "nameVi": "Phân tích dữ liệu",
+      "category": "chuyen_nganh",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IE309",
+      "nameVi": "Thực tập doanh nghiệp",
+      "category": "tot_nghiep",
+      "credits": 2,
+      "lt": 2,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IE202",
+      "nameVi": "Quản trị doanh nghiệp",
+      "category": "chuyen_nganh",
+      "credits": 3,
+      "lt": 3,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IE203",
+      "nameVi": "Hệ thống quản trị qui trình nghiệp vụ",
+      "category": "chuyen_nganh",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IS208",
+      "nameVi": "Quản lý dự án công nghệ thông tin",
+      "category": "chuyen_nganh",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IS336",
+      "nameVi": "Hoạch định nguồn lực doanh nghiệp",
+      "category": "chuyen_nganh",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IE301",
+      "nameVi": "Quản trị quan hệ khách hàng",
+      "category": "chuyen_nganh",
+      "credits": 3,
+      "lt": 3,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IE302",
+      "nameVi": "Kiến trúc và tích hợp hệ thống",
+      "category": "chuyen_nganh",
+      "credits": 3,
+      "lt": 3,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IE102",
+      "nameVi": "Các công nghệ nền",
+      "category": "chuyen_nganh",
+      "credits": 3,
+      "lt": 2,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IE204",
+      "nameVi": "Tối ưu hóa công cụ tìm kiếm (SEO)",
+      "category": "chuyen_nganh",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IE213",
+      "nameVi": "Kỹ thuật phát triển hệ thống Web",
+      "category": "chuyen_nganh",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IS353",
+      "nameVi": "Mạng xã hội",
+      "category": "chuyen_nganh",
+      "credits": 3,
+      "lt": 3,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IS334",
+      "nameVi": "Thương mại điện tử",
+      "category": "chuyen_nganh",
+      "credits": 3,
+      "lt": 3,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IE303",
+      "nameVi": "Công nghệ Java",
+      "category": "chuyen_nganh",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IE307",
+      "nameVi": "Công nghệ lập trình đa nền tảng cho ứng dụng di động",
+      "category": "chuyen_nganh",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IS251",
+      "nameVi": "Nhập môn hệ thống thông tin địa lý",
+      "category": "chuyen_nganh",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IS352",
+      "nameVi": "Hệ cơ sở dữ liệu không gian",
+      "category": "chuyen_nganh",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IS351",
+      "nameVi": "Phân tích không gian",
+      "category": "chuyen_nganh",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IE205",
+      "nameVi": "Xử lý ảnh vệ tinh",
+      "category": "chuyen_nganh",
+      "credits": 3,
+      "lt": 3,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IE304",
+      "nameVi": "Hệ thống định vị toàn cầu",
+      "category": "chuyen_nganh",
+      "credits": 3,
+      "lt": 3,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IE305",
+      "nameVi": "Tin học môi trường",
+      "category": "chuyen_nganh",
+      "credits": 2,
+      "lt": 2,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "NT213",
+      "nameVi": "Bảo mật web và ứng dụng",
+      "category": "chuyen_nganh",
+      "credits": 3,
+      "lt": 2,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "SE108",
+      "nameVi": "Kiểm chứng phần mềm",
+      "category": "chuyen_nganh",
+      "credits": 3,
+      "lt": 2,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "SE401",
+      "nameVi": "Mẫu thiết kế",
+      "category": "chuyen_nganh",
+      "credits": 3,
+      "lt": 0,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IE505",
+      "nameVi": "Khóa luận tốt nghiệp",
+      "category": "tot_nghiep",
+      "credits": 10,
+      "lt": 10,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IE401",
+      "nameVi": "Tin-Sinh học",
+      "category": "tot_nghiep",
+      "credits": 3,
+      "lt": 3,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IE402",
+      "nameVi": "Hệ thống thông tin địa lý 3 chiều",
+      "category": "tot_nghiep",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IE403",
+      "nameVi": "Khai thác dữ liệu truyền thông xã hội",
+      "category": "tot_nghiep",
+      "credits": 3,
+      "lt": 3,
+      "th": 0,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IE405",
+      "nameVi": "Công nghệ phân tích dữ liệu lớn",
+      "category": "tot_nghiep",
+      "credits": 4,
+      "lt": 3,
+      "th": 1,
+      "type": "Bắt buộc"
+    },
+    {
+      "code": "IE406",
+      "nameVi": "Nhập môn ẩn thông tin và ứng dụng",
+      "category": "tot_nghiep",
+      "credits": 3,
+      "lt": 3,
+      "th": 0,
+      "type": "Bắt buộc"
+    }
+  ],
+  "defaultSemesterPlan": [],
+  "summaryBuckets": [
+    {
+      "id": "toan_tin",
+      "label": "Toán - Tin - KHTN",
+      "req": 8,
+      "color": "#0ea5e9",
+      "filterVal": "toan_tin"
+    },
+    {
+      "id": "csn",
+      "label": "Cơ sở ngành",
+      "req": 35,
+      "color": "#f59e0b",
+      "filterVal": "csn"
+    },
+    {
+      "id": "chuyen_nganh",
+      "label": "CN bắt buộc",
+      "req": 96,
+      "color": "#f97316",
+      "filterVal": "chuyen_nganh"
+    },
+    {
+      "id": "khac",
+      "label": "Môn khác / Tự do",
+      "req": 5,
+      "color": "#06b6d4",
+      "filterVal": "khac"
+    },
+    {
+      "id": "tot_nghiep",
+      "label": "Tốt nghiệp",
+      "req": 29,
+      "color": "#ef4444",
+      "filterVal": "tot_nghiep"
+    }
+  ]
+});

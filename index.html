@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chương trình Đào tạo | UIT Roadmap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    (function () {
+      try {
+        var t = new URLSearchParams(location.search).get('theme') || localStorage.getItem('uit_planner_theme_v1');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">CE21</div>
+        <div class="brand-text">
+          <h1>UIT Roadmap</h1>
+          <p>
+            Kỹ thuật Máy tính • Khoá 21 (2026)
+            <a
+              class="source-link"
+              href="https://portal.uit.edu.vn/chuong-trinh-dao-tao/cu-nhan-nganh-ky-thuat-may-tinh-khoa-21-2026"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Portal UIT ↗
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="index.html" class="nav-tab is-active">Chương trình đào tạo</a>
+        <a href="tracker.html" class="nav-tab">Học phần thực tế</a>
+        <a href="planner.html" class="nav-tab">Dự kiến kỳ sau</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn btn-secondary" id="btnExport" title="Xuất dữ liệu ra file JSON">↓ Xuất JSON</button>
+        <button class="btn btn-secondary" id="btnImport" title="Nhập dữ liệu từ file JSON">↑ Nhập</button>
+        <input type="file" id="importFileInput" accept="application/json" hidden />
+        <button class="btn btn-icon-only" id="btnThemeToggle" title="Chuyển giao diện Sáng / Tối" aria-label="Đổi theme">☀</button>
+      </div>
+    </header>
+
+    <main class="page-scroll">
+      <div class="container-narrow">
+        <section class="hero-card">
+          <div>
+            <h2 id="heroProgramTitle">Chương trình đào tạo</h2>
+            <p id="heroProgramSub">Tổng số tín chỉ tích lũy tối thiểu toàn khóa: <strong>— TC</strong> (không tính GDTC và GDQP).</p>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a href="tracker.html" class="btn btn-secondary">Xem học phần thực tế →</a>
+            <a href="planner.html" class="btn btn-primary">Xếp dự kiến kỳ sau →</a>
+          </div>
+        </section>
+
+        <!-- Knowledge Blocks Grid -->
+        <section class="block-grid" id="blockGrid" aria-label="Khối kiến thức"></section>
+
+        <!-- Main Curriculum Table / Roadmap Card -->
+        <section class="section-card">
+          <div class="section-card-header">
+            <div class="sub-tabs" role="tablist">
+              <button type="button" class="sub-tab is-active" id="tabList" role="tab">Danh sách học phần</button>
+              <button type="button" class="sub-tab" id="tabRoadmap" role="tab">Lộ trình chuẩn 8 học kỳ</button>
+            </div>
+
+            <div class="filter-bar" id="tableFilterBar">
+              <input
+                type="search"
+                id="searchInput"
+                placeholder="Tìm mã hoặc tên môn..."
+                autocomplete="off"
+              />
+              <select id="catSelect" class="select-compact" aria-label="Lọc nhóm kiến thức">
+                <option value="all">Tất cả nhóm kiến thức</option>
+              </select>
+              <select id="statusSelect" class="select-compact" aria-label="Lọc trạng thái">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="done">Đã học</option>
+                <option value="doing">Đang học</option>
+                <option value="planned">Đang dự kiến</option>
+                <option value="none">Chưa xếp</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="viewList" class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 110px;">Mã MH</th>
+                  <th>Tên học phần</th>
+                  <th style="width: 190px;">Khối kiến thức</th>
+                  <th style="width: 120px;">Loại</th>
+                  <th class="num" style="width: 60px;">TC</th>
+                  <th class="num" style="width: 60px;">LT</th>
+                  <th class="num" style="width: 60px;">TH</th>
+                  <th style="width: 140px;">Trạng thái hiện tại</th>
+                </tr>
+              </thead>
+              <tbody id="courseTableBody"></tbody>
+            </table>
+          </div>
+
+          <div id="viewRoadmap" class="roadmap-grid" hidden></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="js/programs-index.js"></script>
+  <script src="js/program-loader.js"></script>
+  <script src="js/store.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js?v=20261229b"></script>
+  <script src="js/firebase-sync.js?v=20261229b"></script>
+  <script src="js/app-gate.js?v=20261229b"></script>
+  <script src="js/curriculum.js"></script>
+</body>
+</html>

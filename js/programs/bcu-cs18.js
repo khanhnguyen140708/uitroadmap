@@ -1,0 +1,66 @@
+/* Auto-generated from https://portal.uit.edu.vn/chuong-trinh-dao-tao/cu-nhan-nganh-khoa-hoc-may-tinh-chuong-trinh-lien-ket-voi-dh-birmingham-city-khoa-18-2023 */
+window.UIT_REGISTER_PROGRAM("bcu-cs18", {
+  "meta": {
+    "id": "bcu-cs18",
+    "slug": "cu-nhan-nganh-khoa-hoc-may-tinh-chuong-trinh-lien-ket-voi-dh-birmingham-city-khoa-18-2023",
+    "programName": "Cử nhân ngành Khoa học máy tính (Chương trình liên kết với ĐH Birmingham City)",
+    "shortCode": "BCU-CS18",
+    "cohort": "Khoá 18 - 2023",
+    "group": "Liên kết quốc tế",
+    "totalCreditsRequired": 360,
+    "sourceUrl": "https://portal.uit.edu.vn/chuong-trinh-dao-tao/cu-nhan-nganh-khoa-hoc-may-tinh-chuong-trinh-lien-ket-voi-dh-birmingham-city-khoa-18-2023",
+    "creditUnit": "CATS",
+    "note": ""
+  },
+  "categories": [
+    {
+      "id": "csn",
+      "label": "Cơ sở ngành",
+      "shortLabel": "Cơ sở ngành",
+      "group": "Chuyên nghiệp",
+      "color": "#f59e0b",
+      "requiredCredits": 0
+    },
+    {
+      "id": "khac",
+      "label": "Môn học khác & Tự do",
+      "shortLabel": "Môn khác / Tự do",
+      "group": "Chuyên nghiệp",
+      "color": "#06b6d4",
+      "requiredCredits": 0
+    },
+    {
+      "id": "tot_nghiep",
+      "label": "Tốt nghiệp & Thực tập",
+      "shortLabel": "Tốt nghiệp",
+      "group": "Tốt nghiệp",
+      "color": "#ef4444",
+      "requiredCredits": 0
+    }
+  ],
+  "courses": [],
+  "defaultSemesterPlan": [],
+  "summaryBuckets": [
+    {
+      "id": "csn",
+      "label": "Cơ sở ngành",
+      "req": 0,
+      "color": "#f59e0b",
+      "filterVal": "csn"
+    },
+    {
+      "id": "khac",
+      "label": "Môn khác / Tự do",
+      "req": 0,
+      "color": "#06b6d4",
+      "filterVal": "khac"
+    },
+    {
+      "id": "tot_nghiep",
+      "label": "Tốt nghiệp",
+      "req": 0,
+      "color": "#ef4444",
+      "filterVal": "tot_nghiep"
+    }
+  ]
+});
