@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /local/
+
+Sitemap: https://uit-roadmap.web.app/sitemap.xml
