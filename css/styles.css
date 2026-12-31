@@ -1739,6 +1739,8 @@ body {
 .board-toolbar-actions {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
+  margin-left: auto;
   gap: 8px;
   flex-wrap: wrap;
 }
@@ -1749,6 +1751,10 @@ body {
   padding: 0 10px;
   font-size: 12px;
   gap: 5px;
+}
+
+.board-reset-btn[hidden] {
+  display: none !important;
 }
 
 .board-lock-btn.is-unlocked {
