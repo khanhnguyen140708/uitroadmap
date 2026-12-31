@@ -758,7 +758,79 @@ window.UIT_REGISTER_PROGRAM("ai17", {
       "type": "Bắt buộc"
     }
   ],
-  "defaultSemesterPlan": [],
+  "defaultSemesterPlan": [
+    {
+      "id": "hk1",
+      "name": "Học kỳ 1",
+      "tag": "planned",
+      "courses": [
+        "IT001",
+        "MA006",
+        "MA003",
+        "AI001",
+        "ENG01",
+        "SS004",
+        "ME001"
+      ]
+    },
+    {
+      "id": "hk2",
+      "name": "Học kỳ 2",
+      "tag": "planned",
+      "courses": [
+        "IT002",
+        "IT003",
+        "IT012",
+        "MA004",
+        "MA005",
+        "ENG02"
+      ]
+    },
+    {
+      "id": "hk3",
+      "name": "Học kỳ 3",
+      "tag": "planned",
+      "courses": [
+        "IT004",
+        "IT005",
+        "IT007",
+        "ENG03",
+        "CS115"
+      ]
+    },
+    {
+      "id": "hk4",
+      "name": "Học kỳ 4",
+      "tag": "planned",
+      "courses": [
+        "CS112",
+        "SE104",
+        "CS106",
+        "CS114",
+        "SS007",
+        "SS008"
+      ]
+    },
+    {
+      "id": "hk5",
+      "name": "Học kỳ 5",
+      "tag": "planned",
+      "courses": [
+        "CS116",
+        "SS009",
+        "SS010"
+      ]
+    },
+    {
+      "id": "hk6",
+      "name": "Học kỳ 6",
+      "tag": "planned",
+      "courses": [
+        "SS003",
+        "SS006"
+      ]
+    }
+  ],
   "summaryBuckets": [
     {
       "id": "llct",

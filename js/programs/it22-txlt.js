@@ -463,7 +463,47 @@ window.UIT_REGISTER_PROGRAM("it22-txlt", {
       "type": "Bắt buộc"
     }
   ],
-  "defaultSemesterPlan": [],
+  "defaultSemesterPlan": [
+    {
+      "id": "hk1",
+      "name": "Học kỳ 1",
+      "tag": "planned",
+      "courses": [
+        "IT001",
+        "IT004",
+        "IT005",
+        "IE103",
+        "ME001"
+      ]
+    },
+    {
+      "id": "hk2",
+      "name": "Học kỳ 2",
+      "tag": "planned",
+      "courses": [
+        "IT002",
+        "IT003",
+        "IE104",
+        "MA004"
+      ]
+    },
+    {
+      "id": "hk3",
+      "name": "Học kỳ 3",
+      "tag": "planned",
+      "courses": [
+        "IE105"
+      ]
+    },
+    {
+      "id": "hk4",
+      "name": "Học kỳ 4",
+      "tag": "planned",
+      "courses": [
+        "IE505"
+      ]
+    }
+  ],
   "summaryBuckets": [
     {
       "id": "toan_tin",

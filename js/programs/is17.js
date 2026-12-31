@@ -570,7 +570,93 @@ window.UIT_REGISTER_PROGRAM("is17", {
       "type": "Bắt buộc"
     }
   ],
-  "defaultSemesterPlan": [],
+  "defaultSemesterPlan": [
+    {
+      "id": "hk1",
+      "name": "Học kỳ 1",
+      "tag": "planned",
+      "courses": [
+        "IT001",
+        "MA006",
+        "MA003",
+        "IT010",
+        "IS005",
+        "ENG01",
+        "PE012",
+        "ME001"
+      ]
+    },
+    {
+      "id": "hk2",
+      "name": "Học kỳ 2",
+      "tag": "planned",
+      "courses": [
+        "IT002",
+        "IT003",
+        "MA004",
+        "MA005",
+        "ENG02"
+      ]
+    },
+    {
+      "id": "hk3",
+      "name": "Học kỳ 3",
+      "tag": "planned",
+      "courses": [
+        "IT004",
+        "IT005",
+        "SS007",
+        "SS008",
+        "ENG03",
+        "SS006",
+        "SS004"
+      ]
+    },
+    {
+      "id": "hk4",
+      "name": "Học kỳ 4",
+      "tag": "planned",
+      "courses": [
+        "IS201",
+        "IS210",
+        "IS208",
+        "IS216",
+        "IT007"
+      ]
+    },
+    {
+      "id": "hk5",
+      "name": "Học kỳ 5",
+      "tag": "planned",
+      "courses": [
+        "SS010",
+        "IS403",
+        "IS217",
+        "IS207",
+        "IS336"
+      ]
+    },
+    {
+      "id": "hk6",
+      "name": "Học kỳ 6",
+      "tag": "planned",
+      "courses": [
+        "SS003",
+        "IS252",
+        "IS211",
+        "IS405"
+      ]
+    },
+    {
+      "id": "hk7",
+      "name": "Học kỳ 7",
+      "tag": "planned",
+      "courses": [
+        "SS009",
+        "NT118"
+      ]
+    }
+  ],
   "summaryBuckets": [
     {
       "id": "llct",

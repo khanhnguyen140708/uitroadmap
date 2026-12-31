@@ -811,7 +811,52 @@ window.UIT_REGISTER_PROGRAM("ai24-txvb2", {
       "type": "Bắt buộc"
     }
   ],
-  "defaultSemesterPlan": [],
+  "defaultSemesterPlan": [
+    {
+      "id": "hk1",
+      "name": "Học kỳ 1",
+      "tag": "planned",
+      "courses": [
+        "IT001",
+        "CS115",
+        "IT004",
+        "IT005",
+        "AI001"
+      ]
+    },
+    {
+      "id": "hk2",
+      "name": "Học kỳ 2",
+      "tag": "planned",
+      "courses": [
+        "IT002",
+        "IT003",
+        "AI002",
+        "SE104"
+      ]
+    },
+    {
+      "id": "hk3",
+      "name": "Học kỳ 3",
+      "tag": "planned",
+      "courses": [
+        "CS112",
+        "CS114",
+        "CS106",
+        "CS116"
+      ]
+    },
+    {
+      "id": "hk5",
+      "name": "Học kỳ 5",
+      "tag": "planned",
+      "courses": [
+        "AI505",
+        "AI504",
+        "AI503"
+      ]
+    }
+  ],
   "summaryBuckets": [
     {
       "id": "llct",

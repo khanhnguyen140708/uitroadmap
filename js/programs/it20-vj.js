@@ -759,7 +759,104 @@ window.UIT_REGISTER_PROGRAM("it20-vj", {
       "type": "Bắt buộc"
     }
   ],
-  "defaultSemesterPlan": [],
+  "defaultSemesterPlan": [
+    {
+      "id": "hk1",
+      "name": "Học kỳ 1",
+      "tag": "planned",
+      "courses": [
+        "IT001",
+        "MA006",
+        "MA003",
+        "IE005",
+        "SS003",
+        "JAN01",
+        "ME001"
+      ]
+    },
+    {
+      "id": "hk2",
+      "name": "Học kỳ 2",
+      "tag": "planned",
+      "courses": [
+        "IT002",
+        "IT003",
+        "SS007",
+        "MA005",
+        "JAN02"
+      ]
+    },
+    {
+      "id": "hk3",
+      "name": "Học kỳ 3",
+      "tag": "planned",
+      "courses": [
+        "IT004",
+        "IT005",
+        "IT012",
+        "MA004",
+        "JAN03"
+      ]
+    },
+    {
+      "id": "hk4",
+      "name": "Học kỳ 4",
+      "tag": "planned",
+      "courses": [
+        "IE101",
+        "SS010",
+        "IT007",
+        "IE103",
+        "SS008",
+        "JAN04"
+      ]
+    },
+    {
+      "id": "hk5",
+      "name": "Học kỳ 5",
+      "tag": "planned",
+      "courses": [
+        "SS006",
+        "IE104",
+        "IE105",
+        "JAN05",
+        "PE231"
+      ]
+    },
+    {
+      "id": "hk6",
+      "name": "Học kỳ 6",
+      "tag": "planned",
+      "courses": [
+        "IE106",
+        "SS004",
+        "JAN06",
+        "PE232"
+      ]
+    },
+    {
+      "id": "hk7",
+      "name": "Học kỳ 7",
+      "tag": "planned",
+      "courses": [
+        "CU001",
+        "SS009",
+        "JAN07",
+        "IE400"
+      ]
+    },
+    {
+      "id": "hk8",
+      "name": "Học kỳ 8",
+      "tag": "planned",
+      "courses": [
+        "JAN08",
+        "IE505",
+        "IE501",
+        "IE502"
+      ]
+    }
+  ],
   "summaryBuckets": [
     {
       "id": "llct",

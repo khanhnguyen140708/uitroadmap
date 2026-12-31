@@ -497,7 +497,39 @@ window.UIT_REGISTER_PROGRAM("it18-lt", {
       "type": "Bắt buộc"
     }
   ],
-  "defaultSemesterPlan": [],
+  "defaultSemesterPlan": [
+    {
+      "id": "hk1",
+      "name": "Học kỳ 1",
+      "tag": "planned",
+      "courses": [
+        "IE005",
+        "IE101",
+        "IE103",
+        "MA003",
+        "IT007"
+      ]
+    },
+    {
+      "id": "hk2",
+      "name": "Học kỳ 2",
+      "tag": "planned",
+      "courses": [
+        "IT003",
+        "MA004",
+        "IE105",
+        "MA005"
+      ]
+    },
+    {
+      "id": "hk4",
+      "name": "Học kỳ 4",
+      "tag": "planned",
+      "courses": [
+        "IE505"
+      ]
+    }
+  ],
   "summaryBuckets": [
     {
       "id": "toan_tin",

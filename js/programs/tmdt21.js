@@ -480,7 +480,90 @@ window.UIT_REGISTER_PROGRAM("tmdt21", {
       "type": "Thay thế KLTN"
     }
   ],
-  "defaultSemesterPlan": [],
+  "defaultSemesterPlan": [
+    {
+      "id": "hk1",
+      "name": "Học kỳ 1",
+      "tag": "planned",
+      "courses": [
+        "IT001",
+        "MA006",
+        "MA003",
+        "EC005",
+        "ME001"
+      ]
+    },
+    {
+      "id": "hk2",
+      "name": "Học kỳ 2",
+      "tag": "planned",
+      "courses": [
+        "IT002",
+        "IT003",
+        "MA004",
+        "MA005"
+      ]
+    },
+    {
+      "id": "hk3",
+      "name": "Học kỳ 3",
+      "tag": "planned",
+      "courses": [
+        "IT004",
+        "IT005",
+        "IS334",
+        "SS004",
+        "EC001"
+      ]
+    },
+    {
+      "id": "hk4",
+      "name": "Học kỳ 4",
+      "tag": "planned",
+      "courses": [
+        "EC101",
+        "IS207",
+        "EC208",
+        "EC201"
+      ]
+    },
+    {
+      "id": "hk5",
+      "name": "Học kỳ 5",
+      "tag": "planned",
+      "courses": [
+        "PE231",
+        "EC312",
+        "EC204",
+        "EC213",
+        "SS003",
+        "SS006"
+      ]
+    },
+    {
+      "id": "hk6",
+      "name": "Học kỳ 6",
+      "tag": "planned",
+      "courses": [
+        "PE232",
+        "IS336",
+        "EC335",
+        "EC229",
+        "SS007"
+      ]
+    },
+    {
+      "id": "hk7",
+      "name": "Học kỳ 7",
+      "tag": "planned",
+      "courses": [
+        "EC337",
+        "SS008",
+        "SS010",
+        "SS009"
+      ]
+    }
+  ],
   "summaryBuckets": [
     {
       "id": "llct",

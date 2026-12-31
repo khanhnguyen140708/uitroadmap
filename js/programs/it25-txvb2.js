@@ -489,7 +489,60 @@ window.UIT_REGISTER_PROGRAM("it25-txvb2", {
       "type": "Bắt buộc"
     }
   ],
-  "defaultSemesterPlan": [],
+  "defaultSemesterPlan": [
+    {
+      "id": "hk1",
+      "name": "Học kỳ 1",
+      "tag": "planned",
+      "courses": [
+        "IT001",
+        "IE005",
+        "IT004",
+        "IT005",
+        "IE101"
+      ]
+    },
+    {
+      "id": "hk2",
+      "name": "Học kỳ 2",
+      "tag": "planned",
+      "courses": [
+        "IT002",
+        "IT003",
+        "IT012",
+        "MA004"
+      ]
+    },
+    {
+      "id": "hk3",
+      "name": "Học kỳ 3",
+      "tag": "planned",
+      "courses": [
+        "IE103",
+        "IE104",
+        "IE106"
+      ]
+    },
+    {
+      "id": "hk4",
+      "name": "Học kỳ 4",
+      "tag": "planned",
+      "courses": [
+        "IE105",
+        "IE400"
+      ]
+    },
+    {
+      "id": "hk5",
+      "name": "Học kỳ 5",
+      "tag": "planned",
+      "courses": [
+        "IE505",
+        "IE501",
+        "IE502"
+      ]
+    }
+  ],
   "summaryBuckets": [
     {
       "id": "toan_tin",
