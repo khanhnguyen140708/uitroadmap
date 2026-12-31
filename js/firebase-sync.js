@@ -138,6 +138,142 @@
     el.classList.add(dotClass);
   }
 
+  const GUEST_PROFILE_KEY = 'uit_guest_profile_v2';
+
+  const GUEST_ANIMALS = [
+    { id: 'cat', name: 'Cat', color: '#f59e0b', ear: '#d97706', belly: '#fef3c7' },
+    { id: 'dog', name: 'Dog', color: '#c08457', ear: '#8d5b34', belly: '#fde68a' },
+    { id: 'fox', name: 'Fox', color: '#ea580c', ear: '#9a3412', belly: '#ffedd5' },
+    { id: 'panda', name: 'Panda', color: '#f8fafc', ear: '#1e293b', belly: '#e2e8f0' },
+    { id: 'rabbit', name: 'Bunny', color: '#e2e8f0', ear: '#f472b6', belly: '#ffffff' },
+    { id: 'penguin', name: 'Penguin', color: '#334155', ear: '#0f172a', belly: '#f1f5f9' },
+    { id: 'capybara', name: 'Capybara', color: '#b47b4e', ear: '#7c4d25', belly: '#ead2b5' },
+    { id: 'bear', name: 'Bear', color: '#9a6340', ear: '#6b3f22', belly: '#e7c5a5' },
+  ];
+
+  const GUEST_TRAITS = [
+    'Cool', 'Hoodie', 'Dreamy', 'Mystery', 'Classy',
+    'Chill', 'Minimal', 'Cute', 'Nerdy', 'Dapper',
+    'Cozy', 'Retro', 'Streetwear', 'Calm', 'Playful',
+    'NightOwl', 'Bold', 'Sunny', 'Sharp', 'Velvet',
+  ];
+
+  const GUEST_BGS = [
+    '#dbeafe', '#fce7f3', '#dcfce7', '#fef3c7',
+    '#ede9fe', '#e0f2fe', '#ffedd5', '#f1f5f9',
+  ];
+
+  const GUEST_SHIRTS = [
+    { id: 'hoodie', color: '#3b82f6', accent: '#1d4ed8' },
+    { id: 'tee', color: '#10b981', accent: '#047857' },
+    { id: 'sweater', color: '#8b5cf6', accent: '#6d28d9' },
+    { id: 'vest', color: '#1e293b', accent: '#f8fafc' },
+    { id: 'jacket', color: '#ef4444', accent: '#b91c1c' },
+    { id: 'shirt', color: '#0ea5e9', accent: '#e0f2fe' },
+  ];
+
+  const GUEST_HATS = ['cap', 'beanie', 'crown', 'headphones', 'glasses', 'none'];
+
+  function pickRandom(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  function createGuestProfile() {
+    const animal = pickRandom(GUEST_ANIMALS);
+    const trait = pickRandom(GUEST_TRAITS);
+    const num = Math.floor(10 + Math.random() * 90);
+    const hat = pickRandom(GUEST_HATS);
+    const shirt = pickRandom(GUEST_SHIRTS);
+    const bg = pickRandom(GUEST_BGS);
+    const profile = {
+      name: `${animal.name} ${trait} ${num}`,
+      shortName: `${animal.name} #${num}`,
+      animalId: animal.id,
+      hat,
+      shirtId: shirt.id,
+      bg,
+    };
+    try {
+      localStorage.setItem(GUEST_PROFILE_KEY, JSON.stringify(profile));
+    } catch (_) {}
+    return profile;
+  }
+
+  function getGuestProfile() {
+    try {
+      const raw = localStorage.getItem(GUEST_PROFILE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.name && parsed.animalId) return parsed;
+      }
+    } catch (_) {}
+    return createGuestProfile();
+  }
+
+  function buildGuestAvatarSvg(profile) {
+    const animal = GUEST_ANIMALS.find((a) => a.id === profile.animalId) || GUEST_ANIMALS[0];
+    const shirt = GUEST_SHIRTS.find((s) => s.id === profile.shirtId) || GUEST_SHIRTS[0];
+    const bg = profile.bg || '#dbeafe';
+    const hat = profile.hat || 'none';
+
+    let ears = '';
+    if (animal.id === 'rabbit') {
+      ears = `<ellipse cx="22" cy="14" rx="5.5" ry="12" fill="${animal.color}" stroke="#cbd5e1" stroke-width="1"/><ellipse cx="22" cy="15" rx="2.8" ry="8" fill="${animal.ear}"/><ellipse cx="42" cy="14" rx="5.5" ry="12" fill="${animal.color}" stroke="#cbd5e1" stroke-width="1"/><ellipse cx="42" cy="15" rx="2.8" ry="8" fill="${animal.ear}"/>`;
+    } else if (animal.id === 'cat' || animal.id === 'fox') {
+      ears = `<polygon points="15,28 19,12 29,22" fill="${animal.color}"/><polygon points="18,26 20,16 26,22" fill="${animal.ear}"/><polygon points="49,28 45,12 35,22" fill="${animal.color}"/><polygon points="46,26 44,16 38,22" fill="${animal.ear}"/>`;
+    } else if (animal.id === 'dog') {
+      ears = `<ellipse cx="14" cy="34" rx="5.5" ry="11" transform="rotate(14 14 34)" fill="${animal.ear}"/><ellipse cx="50" cy="34" rx="5.5" ry="11" transform="rotate(-14 50 34)" fill="${animal.ear}"/>`;
+    } else if (animal.id === 'penguin') {
+      ears = '';
+    } else {
+      ears = `<circle cx="19" cy="19" r="6.5" fill="${animal.ear}"/><circle cx="45" cy="19" r="6.5" fill="${animal.ear}"/>`;
+    }
+
+    const eyePatches =
+      animal.id === 'panda'
+        ? `<ellipse cx="25" cy="31" rx="5" ry="4.2" transform="rotate(-12 25 31)" fill="#1e293b"/><ellipse cx="39" cy="31" rx="5" ry="4.2" transform="rotate(12 39 31)" fill="#1e293b"/>`
+        : '';
+
+    const muzzle =
+      animal.id === 'penguin'
+        ? `<polygon points="28,35 36,35 32,40.5" fill="#f59e0b"/>`
+        : `<ellipse cx="32" cy="38.5" rx="8" ry="5.5" fill="${animal.belly}"/><ellipse cx="32" cy="36.2" rx="2.6" ry="1.8" fill="#1e293b"/><path d="M29 39.2q3 2.6 6 0" stroke="#1e293b" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+
+    const bodyPatch =
+      shirt.id === 'vest'
+        ? `<path d="M12 64c1-13 9-19 20-19s19 6 20 19Z" fill="${shirt.color}"/><polygon points="26,45 32,57 38,45" fill="${shirt.accent}"/><polygon points="30.5,47 32,59 33.5,47" fill="#ef4444"/>`
+        : shirt.id === 'hoodie'
+        ? `<path d="M12 64c1-13 9-19 20-19s19 6 20 19Z" fill="${shirt.color}"/><path d="M24 46q8 7 16 0" stroke="${shirt.accent}" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M28 50v8M36 50v8" stroke="#f8fafc" stroke-width="1.5" stroke-linecap="round"/>`
+        : shirt.id === 'shirt'
+        ? `<path d="M12 64c1-13 9-19 20-19s19 6 20 19Z" fill="${shirt.color}"/><polygon points="25,45 32,51 28,53" fill="${shirt.accent}"/><polygon points="39,45 32,51 36,53" fill="${shirt.accent}"/><circle cx="32" cy="56" r="1.2" fill="${shirt.accent}"/>`
+        : `<path d="M12 64c1-13 9-19 20-19s19 6 20 19Z" fill="${shirt.color}"/><path d="M25 46q7 4 14 0" stroke="${shirt.accent}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+
+    let hatSvg = '';
+    if (hat === 'cap') {
+      hatSvg = `<path d="M17 24c1-10 29-10 30 0Z" fill="#ef4444"/><path d="M16 23h34c2 0 3 2.5 1 3.5H17c-1.5-.8-2-2.8-1-3.5Z" fill="#b91c1c"/>`;
+    } else if (hat === 'beanie') {
+      hatSvg = `<path d="M17 25c1-12 29-12 30 0Z" fill="#6366f1"/><rect x="16" y="21.5" width="32" height="5" rx="2.5" fill="#4338ca"/><circle cx="32" cy="11" r="3.4" fill="#a5b4fc"/>`;
+    } else if (hat === 'crown') {
+      hatSvg = `<polygon points="21,21 20,10 27,15 32,8 37,15 44,10 43,21" fill="#facc15" stroke="#ca8a04" stroke-width="1" stroke-linejoin="round"/>`;
+    } else if (hat === 'headphones') {
+      hatSvg = `<path d="M15 31c0-13 34-13 34 0" stroke="#0f172a" stroke-width="3.2" fill="none" stroke-linecap="round"/><rect x="11" y="26" width="6.5" height="12" rx="3" fill="#334155"/><rect x="46.5" y="26" width="6.5" height="12" rx="3" fill="#334155"/><rect x="12.5" y="28.5" width="2" height="7" rx="1" fill="#38bdf8"/><rect x="49.5" y="28.5" width="2" height="7" rx="1" fill="#38bdf8"/>`;
+    } else if (hat === 'glasses') {
+      hatSvg = `<rect x="19" y="27" width="11" height="7.5" rx="3" fill="rgba(15,23,42,0.75)" stroke="#0f172a" stroke-width="1.4"/><rect x="34" y="27" width="11" height="7.5" rx="3" fill="rgba(15,23,42,0.75)" stroke="#0f172a" stroke-width="1.4"/><path d="M30 30.5h4" stroke="#0f172a" stroke-width="1.6"/>`;
+    }
+
+    const eyeColor = animal.id === 'panda' ? '#f8fafc' : '#0f172a';
+    const eyes = hat === 'glasses'
+      ? ''
+      : `<circle cx="25" cy="31" r="2.2" fill="${eyeColor}"/><circle cx="39" cy="31" r="2.2" fill="${eyeColor}"/>`;
+
+    const face =
+      animal.id === 'penguin'
+        ? `<circle cx="32" cy="31" r="16" fill="${animal.color}"/><ellipse cx="32" cy="34" rx="11.5" ry="11.5" fill="${animal.belly}"/>`
+        : `<circle cx="32" cy="32" r="16.5" fill="${animal.color}" stroke="${animal.id === 'panda' || animal.id === 'rabbit' ? '#cbd5e1' : 'none'}" stroke-width="1"/>`;
+
+    return `<svg viewBox="0 0 64 64" width="100%" height="100%" role="img" aria-label="${profile.name}" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" fill="${bg}"/>${bodyPatch}${ears}${face}${eyePatches}${eyes}${muzzle}${hatSvg}</svg>`;
+  }
+
   function renderAuthUI() {
     const slot = ensureAuthSlot();
     if (!slot) return;
@@ -156,19 +292,33 @@
       '<svg viewBox="0 0 20 20" fill="none"><path d="M11.5 3.5H15a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-3.5M8.5 13.5 12 10m0 0L8.5 6.5M12 10H3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     const SIGN_OUT_ICON =
       '<svg viewBox="0 0 20 20" fill="none"><path d="M8.5 3.5H5A1.5 1.5 0 0 0 3.5 5v10A1.5 1.5 0 0 0 5 16.5h3.5M13 13.5l3.5-3.5m0 0L13 6.5m3.5 3.5H8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const REROLL_ICON =
+      '<svg viewBox="0 0 20 20" fill="none"><path d="M16 10a6 6 0 1 1-1.8-4.3M16 4v3.5h-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
     if (!isConfigured()) {
+      const guest = getGuestProfile();
+      const guestSvg = buildGuestAvatarSvg(guest);
+      if (triggerAvatar) triggerAvatar.innerHTML = guestSvg;
+      if (cardAvatar) cardAvatar.innerHTML = guestSvg;
+      if (triggerName) triggerName.textContent = guest.shortName;
+      if (cardName) cardName.textContent = guest.name;
       setDotClass(triggerDot, 'is-offline');
       setDotClass(cardDot, 'is-offline');
-      if (triggerName) triggerName.textContent = 'Local';
-      if (cardName) cardName.textContent = 'Chế độ Local';
-      if (cardStatusText) cardStatusText.textContent = getSyncLabel();
+      if (cardStatusText) cardStatusText.textContent = 'Chế độ Local';
       slot.innerHTML = `
+        <button type="button" class="profile-menu-item" id="btnRerollGuest" role="menuitem" title="Đổi avatar &amp; tên ẩn danh khác">
+          <span class="profile-menu-icon" aria-hidden="true">${REROLL_ICON}</span>
+          <span class="profile-menu-label">Đổi danh tính ẩn danh</span>
+        </button>
         <button type="button" class="profile-menu-item" id="btnFirebaseSetupInfo" role="menuitem" title="${esc(getSyncTitle())}">
           <span class="profile-menu-icon" aria-hidden="true">${SIGN_IN_ICON}</span>
           <span class="profile-menu-label">Cấu hình đồng bộ</span>
         </button>
       `;
+      slot.querySelector('#btnRerollGuest').addEventListener('click', () => {
+        createGuestProfile();
+        renderAuthUI();
+      });
       slot.querySelector('#btnFirebaseSetupInfo').addEventListener('click', () => {
         if (S) {
           S.showToast('Chưa điền Firebase config trong js/firebase-config.js (đang lưu localStorage).', 'warn');
@@ -179,21 +329,30 @@
 
     const displayUser = currentUser || (syncState !== 'signed_out' ? getCachedAuthHint() : null);
     if (!displayUser) {
-      const guestHtml = '<img src="assets/logos/uit.svg.png" alt="UIT" />';
-      if (triggerAvatar) triggerAvatar.innerHTML = guestHtml;
-      if (cardAvatar) cardAvatar.innerHTML = guestHtml;
-      if (triggerName) triggerName.textContent = 'Khách';
-      if (cardName) cardName.textContent = 'Chế độ khách';
+      const guest = getGuestProfile();
+      const guestSvg = buildGuestAvatarSvg(guest);
+      if (triggerAvatar) triggerAvatar.innerHTML = guestSvg;
+      if (cardAvatar) cardAvatar.innerHTML = guestSvg;
+      if (triggerName) triggerName.textContent = guest.shortName;
+      if (cardName) cardName.textContent = guest.name;
       setDotClass(triggerDot, 'is-offline');
       setDotClass(cardDot, 'is-offline');
-      if (cardStatusText) cardStatusText.textContent = 'Lưu trên trình duyệt';
+      if (cardStatusText) cardStatusText.textContent = 'Khách • Lưu trên trình duyệt';
 
       slot.innerHTML = `
+        <button type="button" class="profile-menu-item" id="btnRerollGuest" role="menuitem" title="Đổi avatar &amp; tên ẩn danh khác">
+          <span class="profile-menu-icon" aria-hidden="true">${REROLL_ICON}</span>
+          <span class="profile-menu-label">Đổi danh tính ẩn danh</span>
+        </button>
         <button type="button" class="profile-menu-item is-primary" id="btnGoogleSignIn" role="menuitem" title="${esc(getSyncTitle())}">
           <span class="profile-menu-icon" aria-hidden="true">${SIGN_IN_ICON}</span>
           <span class="profile-menu-label">Đăng nhập Google</span>
         </button>
       `;
+      slot.querySelector('#btnRerollGuest').addEventListener('click', () => {
+        createGuestProfile();
+        renderAuthUI();
+      });
       slot.querySelector('#btnGoogleSignIn').addEventListener('click', signInWithGoogle);
       return;
     }
@@ -615,6 +774,13 @@
       if (user) attachDocListener(user.uid);
     });
   }
+
+  // Sync guest identity live across all open tabs on the same origin
+  global.addEventListener('storage', (e) => {
+    if (e.key === GUEST_PROFILE_KEY && !currentUser) {
+      renderAuthUI();
+    }
+  });
 
   global.CE21Firebase = {
     isConfigured,
