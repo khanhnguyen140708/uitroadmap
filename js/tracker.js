@@ -9,14 +9,14 @@
   let boardCtrl = null;
 
   const el = {
-    catalogList: document.getElementById('catalogList'),
-    catalogCount: document.getElementById('catalogCount'),
-    catalogPanel: document.querySelector('.catalog-panel'),
-    courseSearch: document.getElementById('courseSearch'),
-    categoryFilter: document.getElementById('categoryFilter'),
+    catalogList: document.getElementById('trkCatalogList'),
+    catalogCount: document.getElementById('trkCatalogCount'),
+    catalogPanel: document.getElementById('trkCatalogPanel'),
+    courseSearch: document.getElementById('trkCourseSearch'),
+    categoryFilter: document.getElementById('trkCategoryFilter'),
     hideAssignedToggle: document.getElementById('hideAssignedToggle'),
-    quickTargetSelect: document.getElementById('quickTargetSelect'),
-    semestersGrid: document.getElementById('semestersGrid'),
+    quickTargetSelect: document.getElementById('trkQuickTargetSelect'),
+    semestersGrid: document.getElementById('trkSemestersGrid'),
     categoryProgressPills: document.getElementById('categoryProgressPills'),
     kpiDoneCredits: document.getElementById('kpiDoneCredits'),
     kpiDoneSub: document.getElementById('kpiDoneSub'),
@@ -25,9 +25,9 @@
     kpiDoneCourses: document.getElementById('kpiDoneCourses'),
     btnToggleEnglish: document.getElementById('btnToggleEnglish'),
     kpiEnglishStatus: document.getElementById('kpiEnglishStatus'),
-    progressText: document.getElementById('progressText'),
-    progressBarDone: document.getElementById('progressBarDone'),
-    progressBarDoing: document.getElementById('progressBarDoing'),
+    progressText: document.getElementById('trkProgressText'),
+    progressBarDone: document.getElementById('trkProgressBarDone'),
+    progressBarDoing: document.getElementById('trkProgressBarDoing'),
     btnAddSemester: document.getElementById('btnAddSemester'),
   };
 
@@ -472,7 +472,7 @@
   }
 
   function clearDropHighlights() {
-    document.querySelectorAll('.drop-active').forEach((n) => n.classList.remove('drop-active'));
+    document.querySelectorAll('#view-tracker .drop-active').forEach((n) => n.classList.remove('drop-active'));
     el.catalogPanel.classList.remove('drop-remove-active');
   }
 
@@ -543,20 +543,22 @@
     if (!boardCtrl && window.UITBoard) {
       boardCtrl = window.UITBoard.createBoard({
         boardEl: el.semestersGrid,
-        toolbarActionsEl: document.getElementById('boardToolbarActions'),
+        toolbarActionsEl: document.getElementById('trkBoardToolbarActions'),
         pageKey: 'tracker',
         getProgramId: () => state && state.programId,
       });
     } else if (boardCtrl) {
       boardCtrl.setProgram();
     }
-    S.bindImportExport(state, renderAll);
     populateCategorySelect();
     renderAll();
-    if (window.CE21Firebase) {
-      window.CE21Firebase.bindProgramSync(state.programId, state, renderAll);
-    }
   }
 
-  window.UITGate.start(bootWithState, bootWithState);
+  window.UITViews = window.UITViews || {};
+  window.UITViews.tracker = {
+    init: bootWithState,
+    onProgramChange: bootWithState,
+    render: renderAll,
+    onShow: renderAll,
+  };
 })();

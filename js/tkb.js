@@ -998,15 +998,34 @@
   el.btnCopyCodes.addEventListener('click', copySelectedCodes);
   el.btnClear.addEventListener('click', clearSelected);
 
+  let dataLoaded = false;
+
   function bootWithState(nextState) {
     appState = nextState;
     selectedMaLops = loadSelectedClasses();
-    S.bindImportExport(appState, renderAll);
-    if (window.CE21Firebase) {
-      window.CE21Firebase.bindProgramSync(appState.programId, appState, renderAll);
+    if (!dataLoaded) {
+      dataLoaded = true;
+      loadTkbData();
+    } else {
+      renderAll();
     }
-    loadTkbData();
   }
 
-  window.UITGate.start(bootWithState, bootWithState);
+  function onShowView() {
+    if (!appState) return;
+    if (!dataLoaded) {
+      dataLoaded = true;
+      loadTkbData();
+    } else {
+      renderAll();
+    }
+  }
+
+  window.UITViews = window.UITViews || {};
+  window.UITViews.tkb = {
+    init: bootWithState,
+    onProgramChange: bootWithState,
+    render: renderAll,
+    onShow: onShowView,
+  };
 })();

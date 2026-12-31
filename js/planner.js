@@ -9,14 +9,14 @@
   let boardCtrl = null;
 
   const el = {
-    catalogList: document.getElementById('catalogList'),
-    catalogCount: document.getElementById('catalogCount'),
-    catalogPanel: document.querySelector('.catalog-panel'),
-    courseSearch: document.getElementById('courseSearch'),
-    categoryFilter: document.getElementById('categoryFilter'),
+    catalogList: document.getElementById('plnCatalogList'),
+    catalogCount: document.getElementById('plnCatalogCount'),
+    catalogPanel: document.getElementById('plnCatalogPanel'),
+    courseSearch: document.getElementById('plnCourseSearch'),
+    categoryFilter: document.getElementById('plnCategoryFilter'),
     hideTakenToggle: document.getElementById('hideTakenToggle'),
-    quickTargetSelect: document.getElementById('quickTargetSelect'),
-    semestersGrid: document.getElementById('semestersGrid'),
+    quickTargetSelect: document.getElementById('plnQuickTargetSelect'),
+    semestersGrid: document.getElementById('plnSemestersGrid'),
     creditWarningGlobal: document.getElementById('creditWarningGlobal'),
 
     kpiPlannedCredits: document.getElementById('kpiPlannedCredits'),
@@ -25,9 +25,9 @@
     kpiActualSub: document.getElementById('kpiActualSub'),
     kpiProjectedTotal: document.getElementById('kpiProjectedTotal'),
     kpiProjectedSub: document.getElementById('kpiProjectedSub'),
-    progressText: document.getElementById('progressText'),
-    progressBarDone: document.getElementById('progressBarDone'),
-    progressBarDoing: document.getElementById('progressBarDoing'),
+    progressText: document.getElementById('plnProgressText'),
+    progressBarDone: document.getElementById('plnProgressBarDone'),
+    progressBarDoing: document.getElementById('plnProgressBarDoing'),
     progressBarPlanned: document.getElementById('progressBarPlanned'),
 
     btnAddPlannedSem: document.getElementById('btnAddPlannedSem'),
@@ -449,7 +449,7 @@
   }
 
   function clearDropHighlights() {
-    document.querySelectorAll('.drop-active').forEach((n) => n.classList.remove('drop-active'));
+    document.querySelectorAll('#view-planner .drop-active').forEach((n) => n.classList.remove('drop-active'));
     el.catalogPanel.classList.remove('drop-remove-active');
   }
 
@@ -568,20 +568,22 @@
     if (!boardCtrl && window.UITBoard) {
       boardCtrl = window.UITBoard.createBoard({
         boardEl: el.semestersGrid,
-        toolbarActionsEl: document.getElementById('boardToolbarActions'),
+        toolbarActionsEl: document.getElementById('plnBoardToolbarActions'),
         pageKey: 'planner',
         getProgramId: () => state && state.programId,
       });
     } else if (boardCtrl) {
       boardCtrl.setProgram();
     }
-    S.bindImportExport(state, renderAll);
     populateCategorySelect();
     renderAll();
-    if (window.CE21Firebase) {
-      window.CE21Firebase.bindProgramSync(state.programId, state, renderAll);
-    }
   }
 
-  window.UITGate.start(bootWithState, bootWithState);
+  window.UITViews = window.UITViews || {};
+  window.UITViews.planner = {
+    init: bootWithState,
+    onProgramChange: bootWithState,
+    render: renderAll,
+    onShow: renderAll,
+  };
 })();

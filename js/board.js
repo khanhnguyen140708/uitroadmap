@@ -86,7 +86,7 @@
         lockBtn = document.createElement('button');
         lockBtn.type = 'button';
         lockBtn.className = 'btn btn-secondary board-lock-btn';
-        lockBtn.id = 'btnBoardLockToggle';
+        lockBtn.id = `btnBoardLockToggle_${pageKey}`;
         lockBtn.addEventListener('click', () => {
           isLocked = !isLocked;
           saveLockState();
@@ -106,7 +106,7 @@
         resetBtn = document.createElement('button');
         resetBtn.type = 'button';
         resetBtn.className = 'btn btn-secondary board-reset-btn';
-        resetBtn.id = 'btnBoardResetSizes';
+        resetBtn.id = `btnBoardResetSizes_${pageKey}`;
         resetBtn.title = 'Đưa kích thước tất cả học kỳ về mặc định';
         resetBtn.textContent = 'Đặt lại kích thước';
         resetBtn.hidden = true;

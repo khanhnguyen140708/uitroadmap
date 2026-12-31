@@ -48,10 +48,11 @@
       </script>
 
       <nav class="main-nav" aria-label="Điều hướng chính">
-        <a href="index.html" class="nav-tab is-active">Chương trình đào tạo</a>
-        <a href="tracker.html" class="nav-tab">Học phần thực tế</a>
-        <a href="planner.html" class="nav-tab">Dự kiến kỳ sau</a>
-        <a href="tkb.html" class="nav-tab">Xếp TKB</a>
+        <span class="nav-tab-indicator" aria-hidden="true"></span>
+        <a href="#/curriculum" class="nav-tab is-active" data-route="curriculum" aria-current="page">Chương trình đào tạo</a>
+        <a href="#/tracker" class="nav-tab" data-route="tracker">Học phần thực tế</a>
+        <a href="#/planner" class="nav-tab" data-route="planner">Dự kiến kỳ sau</a>
+        <a href="#/tkb" class="nav-tab" data-route="tkb">Xếp TKB</a>
       </nav>
 
       <div class="topbar-actions">
@@ -133,72 +134,403 @@
       </div>
     </header>
 
-    <main class="page-scroll">
-      <div class="container-narrow">
-        <section class="hero-card">
-          <div>
-            <h2 id="heroProgramTitle">Chương trình đào tạo</h2>
-            <p id="heroProgramSub">Tổng số tín chỉ tích lũy tối thiểu toàn khóa: <strong>— TC</strong> (không tính GDTC và GDQP).</p>
-          </div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <a href="tracker.html" class="btn btn-secondary">Xem học phần thực tế →</a>
-            <a href="planner.html" class="btn btn-primary">Xếp dự kiến kỳ sau →</a>
-          </div>
-        </section>
+    <!-- ==================== VIEW 1: CURRICULUM ==================== -->
+    <div class="spa-view" id="view-curriculum" data-route="curriculum">
+      <main class="page-scroll">
+        <div class="container-narrow">
+          <section class="hero-card">
+            <div>
+              <h2 id="heroProgramTitle">Chương trình đào tạo</h2>
+              <p id="heroProgramSub">Tổng số tín chỉ tích lũy tối thiểu toàn khóa: <strong>— TC</strong> (không tính GDTC và GDQP).</p>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <a href="#/tracker" data-route-link="tracker" class="btn btn-secondary">Xem học phần thực tế →</a>
+              <a href="#/planner" data-route-link="planner" class="btn btn-primary">Xếp dự kiến kỳ sau →</a>
+            </div>
+          </section>
 
-        <!-- Knowledge Blocks Grid -->
-        <section class="block-grid" id="blockGrid" aria-label="Khối kiến thức"></section>
+          <!-- Knowledge Blocks Grid -->
+          <section class="block-grid" id="blockGrid" aria-label="Khối kiến thức"></section>
 
-        <!-- Main Curriculum Table / Roadmap Card -->
-        <section class="section-card">
-          <div class="section-card-header">
-            <div class="sub-tabs" role="tablist">
-              <button type="button" class="sub-tab is-active" id="tabList" role="tab">Danh sách học phần</button>
-              <button type="button" class="sub-tab" id="tabRoadmap" role="tab">Lộ trình chuẩn 8 học kỳ</button>
+          <!-- Main Curriculum Table / Roadmap Card -->
+          <section class="section-card">
+            <div class="section-card-header">
+              <div class="sub-tabs" role="tablist">
+                <button type="button" class="sub-tab is-active" id="tabList" role="tab">Danh sách học phần</button>
+                <button type="button" class="sub-tab" id="tabRoadmap" role="tab">Lộ trình chuẩn 8 học kỳ</button>
+              </div>
+
+              <div class="filter-bar" id="tableFilterBar">
+                <input
+                  type="search"
+                  id="searchInput"
+                  placeholder="Tìm mã hoặc tên môn..."
+                  autocomplete="off"
+                />
+                <select id="catSelect" class="select-compact" aria-label="Lọc nhóm kiến thức">
+                  <option value="all">Tất cả nhóm kiến thức</option>
+                </select>
+                <select id="statusSelect" class="select-compact" aria-label="Lọc trạng thái">
+                  <option value="all">Tất cả trạng thái</option>
+                  <option value="done">Đã học</option>
+                  <option value="doing">Đang học</option>
+                  <option value="planned">Đang dự kiến</option>
+                  <option value="none">Chưa xếp</option>
+                </select>
+              </div>
             </div>
 
-            <div class="filter-bar" id="tableFilterBar">
+            <div id="viewList" class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width: 110px;">Mã MH</th>
+                    <th>Tên học phần</th>
+                    <th style="width: 190px;">Khối kiến thức</th>
+                    <th style="width: 120px;">Loại</th>
+                    <th class="num" style="width: 60px;">TC</th>
+                    <th class="num" style="width: 60px;">LT</th>
+                    <th class="num" style="width: 60px;">TH</th>
+                    <th style="width: 140px;">Trạng thái hiện tại</th>
+                  </tr>
+                </thead>
+                <tbody id="courseTableBody"></tbody>
+              </table>
+            </div>
+
+            <div id="viewRoadmap" class="roadmap-grid" hidden></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- ==================== VIEW 2: TRACKER ==================== -->
+    <div class="spa-view" id="view-tracker" data-route="tracker" hidden>
+      <section class="summary-bar" aria-label="Tiến độ thực tế">
+        <div class="kpi-group">
+          <div class="kpi-card">
+            <span class="kpi-label">Đã tích lũy</span>
+            <div class="kpi-value">
+              <strong id="kpiDoneCredits" style="color: var(--done);">0</strong>
+              <span class="kpi-sub" id="kpiDoneSub">/ 128 TC</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Đang học</span>
+            <div class="kpi-value">
+              <strong id="kpiDoingCredits" style="color: var(--doing);">0</strong>
+              <span class="kpi-sub">TC</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Còn thiếu</span>
+            <div class="kpi-value">
+              <strong id="kpiRemainCredits">128</strong>
+              <span class="kpi-sub">TC</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Số môn đã qua</span>
+            <div class="kpi-value">
+              <strong id="kpiDoneCourses">0</strong>
+              <span class="kpi-sub">môn</span>
+            </div>
+          </div>
+          <button type="button" class="kpi-card kpi-toggle-card" id="btnToggleEnglish" aria-pressed="false" title="Nhấn để đánh dấu đã hoàn thành chuẩn đầu ra Tiếng Anh">
+            <span class="kpi-label">Chuẩn Tiếng Anh</span>
+            <div class="kpi-value">
+              <strong id="kpiEnglishStatus">Chưa đạt</strong>
+            </div>
+          </button>
+        </div>
+
+        <div class="progress-wrapper">
+          <div class="progress-meta">
+            <span id="trkProgressText">Tiến độ thực tế: 0%</span>
+            <span class="muted">Chỉ tính các học phần đã hoàn thành &amp; đang học</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill done" id="trkProgressBarDone" style="width: 0%"></div>
+            <div class="progress-fill doing" id="trkProgressBarDoing" style="width: 0%"></div>
+          </div>
+          <div class="category-pills" id="categoryProgressPills"></div>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <aside class="catalog-panel" id="trkCatalogPanel" aria-label="Danh mục học phần">
+          <div class="catalog-header">
+            <div class="catalog-title-row">
+              <h2>Thêm học phần đã/đang học</h2>
+              <span class="badge-count" id="trkCatalogCount">0</span>
+            </div>
+            <div class="search-box">
+              <span class="search-icon">⌕</span>
+              <input type="search" id="trkCourseSearch" placeholder="Tìm mã hoặc tên môn..." autocomplete="off" />
+            </div>
+            <div class="catalog-controls">
+              <select id="trkCategoryFilter" class="select-compact" aria-label="Lọc nhóm kiến thức"></select>
+              <label class="toggle-chip" title="Ẩn các môn đã có trong học phần thực tế">
+                <input type="checkbox" id="hideAssignedToggle" />
+                <span>Chưa học</span>
+              </label>
+            </div>
+            <div class="quick-target-row">
+              <label for="trkQuickTargetSelect">Thêm nhanh vào:</label>
+              <select id="trkQuickTargetSelect" class="select-compact"></select>
+            </div>
+          </div>
+          <div class="catalog-body" id="trkCatalogList"></div>
+        </aside>
+
+        <main class="board-panel" aria-label="Các học kỳ thực tế">
+          <div class="board-toolbar">
+            <div class="legend">
+              <span class="legend-item"><i class="dot status-done"></i>Đã học</span>
+              <span class="legend-item"><i class="dot status-doing"></i>Đang học</span>
+              <span class="legend-tip">• Kéo thả môn học giữa các kỳ • Nhấn trạng thái trên thẻ để chuyển</span>
+            </div>
+            <div class="board-toolbar-actions" id="trkBoardToolbarActions">
+              <button type="button" class="btn btn-secondary" id="btnAddSemester" title="Thêm học kỳ thực tế mới" style="height: 28px; font-size: 12px;">＋ Thêm học kỳ</button>
+              <a href="#/planner" data-route-link="planner" class="btn btn-secondary" style="height: 28px; font-size: 12px;">Sang trang Dự kiến →</a>
+            </div>
+          </div>
+          <div class="semesters-grid" id="trkSemestersGrid"></div>
+        </main>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 3: PLANNER ==================== -->
+    <div class="spa-view" id="view-planner" data-route="planner" hidden>
+      <section class="summary-bar" aria-label="Tổng quan dự kiến">
+        <div class="kpi-group">
+          <div class="kpi-card">
+            <span class="kpi-label">Tổng TC dự kiến</span>
+            <div class="kpi-value">
+              <strong id="kpiPlannedCredits" style="color: var(--planned);">0</strong>
+              <span class="kpi-sub">TC</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Số môn dự kiến</span>
+            <div class="kpi-value">
+              <strong id="kpiPlannedCourses">0</strong>
+              <span class="kpi-sub">môn</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Đã tích lũy (thực tế)</span>
+            <div class="kpi-value">
+              <strong id="kpiActualDone">0</strong>
+              <span class="kpi-sub" id="kpiActualSub">/ 128 TC</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Sau khi xong dự kiến</span>
+            <div class="kpi-value">
+              <strong id="kpiProjectedTotal">0</strong>
+              <span class="kpi-sub" id="kpiProjectedSub">/ 128 TC</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-wrapper">
+          <div class="progress-meta">
+            <span id="plnProgressText">Tổng kết hợp (Thực tế + Dự kiến): 0 / 128 TC</span>
+            <span class="muted">Kéo thả học phần từ menu bên trái để xếp kỳ sau</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill done" id="plnProgressBarDone" style="width: 0%"></div>
+            <div class="progress-fill doing" id="plnProgressBarDoing" style="width: 0%"></div>
+            <div class="progress-fill planned" id="progressBarPlanned" style="width: 0%"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <aside class="catalog-panel" id="plnCatalogPanel" aria-label="Danh mục học phần kéo thả">
+          <div class="catalog-header">
+            <div class="catalog-title-row">
+              <h2>Menu học phần (kéo thả)</h2>
+              <span class="badge-count" id="plnCatalogCount">0</span>
+            </div>
+            <div class="search-box">
+              <span class="search-icon">⌕</span>
+              <input type="search" id="plnCourseSearch" placeholder="Tìm mã hoặc tên môn (VD: CE103, giải tích)..." autocomplete="off" />
+            </div>
+            <div class="catalog-controls">
+              <select id="plnCategoryFilter" class="select-compact" aria-label="Lọc nhóm kiến thức"></select>
+              <label class="toggle-chip" title="Ẩn các môn đã học, đang học hoặc đã xếp dự kiến">
+                <input type="checkbox" id="hideTakenToggle" checked />
+                <span>Chưa học</span>
+              </label>
+            </div>
+            <div class="quick-target-row">
+              <label for="plnQuickTargetSelect">Thêm nhanh vào:</label>
+              <select id="plnQuickTargetSelect" class="select-compact"></select>
+            </div>
+          </div>
+          <div class="catalog-body" id="plnCatalogList"></div>
+          <div class="catalog-footer">
+            <button class="btn btn-primary btn-full" id="btnOpenCustomModal">＋ Thêm môn tự chọn tự do</button>
+          </div>
+        </aside>
+
+        <main class="board-panel planner-board" aria-label="Bảng học kỳ dự kiến">
+          <div class="board-toolbar">
+            <div class="legend">
+              <span class="legend-item"><i class="dot status-planned"></i>Học phần dự kiến</span>
+              <span class="legend-tip">• Kéo thả giữa các kỳ dự kiến • Nhấn "Chốt sang thực tế" khi đã đăng ký học phần</span>
+            </div>
+            <div class="board-toolbar-actions" id="plnBoardToolbarActions">
+              <button type="button" class="btn btn-secondary" id="btnAddPlannedSem" title="Thêm học kỳ dự kiến mới" style="height: 28px; font-size: 12px;">＋ Thêm kỳ dự kiến</button>
+              <div class="board-credit-check" id="creditWarningGlobal"></div>
+            </div>
+          </div>
+          <div class="semesters-grid" id="plnSemestersGrid"></div>
+        </main>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 4: TKB ==================== -->
+    <div class="spa-view" id="view-tkb" data-route="tkb" hidden>
+      <section class="summary-bar tkb-summary-bar" aria-label="Tổng quan thời khóa biểu">
+        <div class="kpi-group">
+          <div class="kpi-card">
+            <span class="kpi-label">Tổng tín chỉ</span>
+            <div class="kpi-value">
+              <strong id="tkbKpiCredits">0</strong>
+              <span class="kpi-sub" id="tkbKpiCreditNote">14–24 TC</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Lớp đã chọn</span>
+            <div class="kpi-value">
+              <strong id="tkbKpiClasses" style="color: var(--primary);">0</strong>
+              <span class="kpi-sub">lớp</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Trùng lịch</span>
+            <div class="kpi-value">
+              <strong id="tkbKpiConflicts">0</strong>
+              <span class="kpi-sub">cặp</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tkb-summary-meta">
+          <div class="tkb-data-status" id="tkbDataStatus">Đang tải dữ liệu thời khóa biểu...</div>
+          <div class="tkb-summary-actions">
+            <button type="button" class="btn btn-secondary" id="btnCopyClassCodes" title="Sao chép danh sách mã lớp đã chọn">Sao chép mã lớp</button>
+            <button type="button" class="btn btn-secondary" id="btnClearTkb" title="Bỏ chọn tất cả các lớp">Xóa đã chọn</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="workspace tkb-workspace">
+        <aside class="catalog-panel tkb-catalog-panel" aria-label="Danh sách lớp học phần">
+          <div class="catalog-header">
+            <div class="catalog-title-row">
+              <h2>Chọn lớp &amp; giảng viên</h2>
+              <span class="badge-count" id="tkbCourseCount">0</span>
+            </div>
+            <div class="search-box tkb-search-box">
+              <span class="search-icon">⌕</span>
               <input
                 type="search"
-                id="searchInput"
-                placeholder="Tìm mã hoặc tên môn..."
+                id="tkbSearchInput"
+                placeholder="Tìm mã môn, mã lớp, tên môn, giảng viên..."
                 autocomplete="off"
               />
-              <select id="catSelect" class="select-compact" aria-label="Lọc nhóm kiến thức">
-                <option value="all">Tất cả nhóm kiến thức</option>
+              <button
+                type="button"
+                class="tkb-search-clear"
+                id="tkbSearchClear"
+                title="Xóa từ khóa tìm kiếm"
+                aria-label="Xóa từ khóa tìm kiếm"
+                hidden
+              >×</button>
+            </div>
+            <div class="tkb-filters-grid">
+              <select id="tkbFacultyFilter" class="select-compact" aria-label="Lọc khoa quản lý">
+                <option value="all">Tất cả khoa</option>
               </select>
-              <select id="statusSelect" class="select-compact" aria-label="Lọc trạng thái">
-                <option value="all">Tất cả trạng thái</option>
-                <option value="done">Đã học</option>
-                <option value="doing">Đang học</option>
-                <option value="planned">Đang dự kiến</option>
-                <option value="none">Chưa xếp</option>
+              <select id="tkbDayFilter" class="select-compact" aria-label="Lọc thứ">
+                <option value="all">Tất cả thứ</option>
+                <option value="2">Thứ 2</option>
+                <option value="3">Thứ 3</option>
+                <option value="4">Thứ 4</option>
+                <option value="5">Thứ 5</option>
+                <option value="6">Thứ 6</option>
+                <option value="7">Thứ 7</option>
+                <option value="*">Online / Chưa xếp</option>
+              </select>
+              <select id="tkbSessionFilter" class="select-compact" aria-label="Lọc buổi học">
+                <option value="all">Tất cả buổi</option>
+                <option value="sang">Sáng (1–5)</option>
+                <option value="chieu">Chiều (6–10)</option>
+                <option value="toi">Tối (11–13)</option>
+                <option value="online">Online (*)</option>
+              </select>
+              <select id="tkbHtgdFilter" class="select-compact" aria-label="Lọc hình thức giảng dạy">
+                <option value="all">Tất cả HTGD</option>
               </select>
             </div>
+            <div class="tkb-toggle-row">
+              <label class="toggle-chip" title="Chỉ hiện các môn đang có trong trang Dự kiến kỳ sau">
+                <input type="checkbox" id="tkbOnlyPlanned" />
+                <span>Môn dự kiến</span>
+              </label>
+              <label class="toggle-chip" title="Chỉ hiện các lớp đã chọn">
+                <input type="checkbox" id="tkbOnlySelected" />
+                <span>Đã chọn</span>
+              </label>
+              <label class="toggle-chip" title="Ẩn các lớp bị trùng lịch với lớp đã chọn">
+                <input type="checkbox" id="tkbHideConflict" />
+                <span>Ẩn trùng</span>
+              </label>
+            </div>
+          </div>
+          <div class="catalog-body tkb-catalog-body" id="tkbCatalogList"></div>
+        </aside>
+
+        <main class="board-panel tkb-board-panel" aria-label="Lưới thời khóa biểu tuần">
+          <div class="board-toolbar tkb-toolbar">
+            <div class="legend">
+              <span class="legend-item"><i class="dot" style="background: var(--primary);"></i>Lớp đã chọn</span>
+              <span class="legend-item"><i class="dot tkb-dot-preview"></i>Xem trước (di chuột)</span>
+              <span class="legend-item"><i class="dot" style="background: var(--danger);"></i>Trùng lịch</span>
+              <span class="legend-tip">• Di chuột vào lớp bên trái để xem thử buổi học • Nhấn ô trên TKB để bỏ chọn</span>
+            </div>
+            <div class="tkb-toolbar-right" id="tkbConflictBanner" hidden></div>
           </div>
 
-          <div id="viewList" class="table-wrap">
-            <table class="data-table">
+          <div class="tkb-selected-strip" id="tkbSelectedStrip" hidden></div>
+
+          <div class="tkb-grid-scroll">
+            <table class="tkb-table" id="tkbTable" aria-label="Thời khóa biểu theo tuần">
               <thead>
                 <tr>
-                  <th style="width: 110px;">Mã MH</th>
-                  <th>Tên học phần</th>
-                  <th style="width: 190px;">Khối kiến thức</th>
-                  <th style="width: 120px;">Loại</th>
-                  <th class="num" style="width: 60px;">TC</th>
-                  <th class="num" style="width: 60px;">LT</th>
-                  <th class="num" style="width: 60px;">TH</th>
-                  <th style="width: 140px;">Trạng thái hiện tại</th>
+                  <th class="tkb-col-tiet">Tiết / Giờ</th>
+                  <th>Thứ 2</th>
+                  <th>Thứ 3</th>
+                  <th>Thứ 4</th>
+                  <th>Thứ 5</th>
+                  <th>Thứ 6</th>
+                  <th>Thứ 7</th>
                 </tr>
               </thead>
-              <tbody id="courseTableBody"></tbody>
+              <tbody id="tkbTableBody"></tbody>
             </table>
+            <div id="tkbUnscheduledWrap" class="tkb-unscheduled-wrap" hidden>
+              <h3 class="tkb-unscheduled-title">Học phần Online / Chưa xếp lịch cố định</h3>
+              <div class="tkb-unscheduled-list" id="tkbUnscheduledList"></div>
+            </div>
           </div>
-
-          <div id="viewRoadmap" class="roadmap-grid" hidden></div>
-        </section>
+        </main>
       </div>
-    </main>
+    </div>
 
     <footer class="app-footer">
       <span>UIT Roadmap • Dữ liệu tham khảo từ Portal UIT</span>
@@ -231,6 +563,57 @@
     </footer>
   </div>
 
+  <!-- Modal: Add Custom Free Elective Course (Planner) -->
+  <div class="modal-backdrop" id="customCourseModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="customModalTitle">
+      <div class="modal-header">
+        <h3 id="customModalTitle">Thêm môn tự chọn tự do</h3>
+        <button class="btn-icon-only" id="btnCloseCustomModal" aria-label="Đóng">✕</button>
+      </div>
+      <form id="customCourseForm" class="modal-body">
+        <div class="form-row">
+          <label for="customCode">Mã học phần</label>
+          <input type="text" id="customCode" placeholder="VD: SE104, AI201" required maxlength="20" />
+        </div>
+        <div class="form-row">
+          <label for="customNameVi">Tên học phần</label>
+          <input type="text" id="customNameVi" placeholder="VD: Nhập môn Công nghệ phần mềm" required />
+        </div>
+        <div class="form-grid-3">
+          <div class="form-row">
+            <label for="customCredits">Tổng TC</label>
+            <input type="number" id="customCredits" value="3" min="0" max="15" required />
+          </div>
+          <div class="form-row">
+            <label for="customLt">TC LT</label>
+            <input type="number" id="customLt" value="3" min="0" max="15" />
+          </div>
+          <div class="form-row">
+            <label for="customTh">TC TH</label>
+            <input type="number" id="customTh" value="0" min="0" max="15" />
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="customCategory">Phân loại</label>
+          <select id="customCategory">
+            <option value="khac">Môn học khác (Tự chọn tự do)</option>
+            <option value="tccn_iot">Tự chọn CN: Nhúng &amp; IoT</option>
+            <option value="tccn_ai">Tự chọn CN: Robotics &amp; AI</option>
+            <option value="tccn_chung">Tự chọn CN chung</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="customTargetSem">Xếp thẳng vào kỳ dự kiến</label>
+          <select id="customTargetSem"></select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="btnCancelCustomModal">Hủy</button>
+          <button type="submit" class="btn btn-primary">Thêm học phần</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <script src="js/programs-index.js"></script>
@@ -242,6 +625,11 @@
   <script src="js/firebase-config.js?v=20261229b"></script>
   <script src="js/firebase-sync.js?v=20261229b"></script>
   <script src="js/app-gate.js?v=20261229c"></script>
+  <script src="js/board.js"></script>
   <script src="js/curriculum.js"></script>
+  <script src="js/tracker.js"></script>
+  <script src="js/planner.js"></script>
+  <script src="js/tkb.js"></script>
+  <script src="js/spa-router.js"></script>
 </body>
 </html>

@@ -603,8 +603,9 @@ body {
   background: var(--text-muted);
 }
 
-/* Main Navigation Tabs (Multi-page) */
+/* Main Navigation Tabs (SPA sliding indicator) */
 .main-nav {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 4px;
@@ -614,7 +615,36 @@ body {
   border: 1px solid var(--border);
 }
 
+.nav-tab-indicator {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  height: calc(100% - 8px);
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transform: translateX(0);
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.15s ease;
+  will-change: transform, width;
+}
+
+.nav-tab-indicator.is-ready {
+  opacity: 1;
+}
+
+.nav-tab-indicator.is-instant {
+  transition: none !important;
+}
+
 .nav-tab {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -626,7 +656,7 @@ body {
   font-size: 12.5px;
   font-weight: 600;
   white-space: nowrap;
-  transition: background 0.15s, color 0.15s;
+  transition: color 0.18s ease, background 0.15s ease;
 }
 
 .nav-tab:hover {
@@ -635,9 +665,25 @@ body {
 }
 
 .nav-tab.is-active {
-  background: var(--primary);
   color: #fff;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+  background: transparent;
+}
+
+.nav-tab.is-active:hover {
+  color: #fff;
+  background: transparent;
+}
+
+/* SPA View Containers */
+.spa-view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.spa-view[hidden] {
+  display: none !important;
 }
 
 .nav-tab-soon {
@@ -2975,6 +3021,11 @@ body.is-gated {
   .main-nav {
     padding: 3px;
     gap: 3px;
+  }
+
+  .nav-tab-indicator {
+    top: 3px;
+    height: calc(100% - 6px);
   }
 
   .nav-tab {

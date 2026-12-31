@@ -271,17 +271,19 @@
 
   function bootWithState(nextState) {
     state = nextState;
-    S.bindImportExport(state, renderAllCurriculum);
     populateCategories();
     el.searchInput.value = '';
     el.catSelect.value = 'all';
     el.statusSelect.value = 'all';
     showListTab(true);
     renderAllCurriculum();
-    if (window.CE21Firebase) {
-      window.CE21Firebase.bindProgramSync(state.programId, state, renderAllCurriculum);
-    }
   }
 
-  window.UITGate.start(bootWithState, bootWithState);
+  window.UITViews = window.UITViews || {};
+  window.UITViews.curriculum = {
+    init: bootWithState,
+    onProgramChange: bootWithState,
+    render: renderAllCurriculum,
+    onShow: renderAllCurriculum,
+  };
 })();

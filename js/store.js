@@ -483,14 +483,19 @@
     showToast('Đã xuất dữ liệu ra file JSON.', 'success');
   }
 
+  let boundIoState = null;
+  let boundIoCallback = null;
+
   function bindImportExport(state, onImported) {
+    boundIoState = state;
+    boundIoCallback = onImported;
     const btnExport = document.getElementById('btnExport');
     const btnImport = document.getElementById('btnImport');
     const input = document.getElementById('importFileInput');
 
     if (btnExport && btnExport.dataset.bound !== '1') {
       btnExport.dataset.bound = '1';
-      btnExport.addEventListener('click', () => exportJson(state));
+      btnExport.addEventListener('click', () => exportJson(boundIoState));
     }
     if (btnImport && input && btnImport.dataset.bound !== '1') {
       btnImport.dataset.bound = '1';
@@ -500,28 +505,28 @@
       });
       input.addEventListener('change', () => {
         const file = input.files && input.files[0];
-        if (!file) return;
+        if (!file || !boundIoState) return;
         const reader = new FileReader();
         reader.onload = () => {
           try {
             const data = JSON.parse(String(reader.result));
             if (Array.isArray(data.actualSemesters) && Array.isArray(data.plannedSemesters)) {
-              state.actualSemesters = data.actualSemesters;
-              state.plannedSemesters = data.plannedSemesters;
-              if (Array.isArray(data.customCourses)) state.customCourses = data.customCourses;
-              if (typeof data.englishCompleted === 'boolean') state.englishCompleted = data.englishCompleted;
+              boundIoState.actualSemesters = data.actualSemesters;
+              boundIoState.plannedSemesters = data.plannedSemesters;
+              if (Array.isArray(data.customCourses)) boundIoState.customCourses = data.customCourses;
+              if (typeof data.englishCompleted === 'boolean') boundIoState.englishCompleted = data.englishCompleted;
             } else if (Array.isArray(data.semesters)) {
               const migrated = migrateFromV1(String(reader.result));
               if (!migrated) throw new Error('Invalid format');
-              state.actualSemesters = migrated.actualSemesters;
-              state.plannedSemesters = migrated.plannedSemesters;
-              state.customCourses = migrated.customCourses;
+              boundIoState.actualSemesters = migrated.actualSemesters;
+              boundIoState.plannedSemesters = migrated.plannedSemesters;
+              boundIoState.customCourses = migrated.customCourses;
             } else {
               throw new Error('Invalid format');
             }
-            saveState(state);
+            saveState(boundIoState);
             showToast('Đã nhập dữ liệu thành công.', 'success');
-            if (typeof onImported === 'function') onImported();
+            if (typeof boundIoCallback === 'function') boundIoCallback();
           } catch (_) {
             showToast('File JSON không hợp lệ.', 'danger');
           }
