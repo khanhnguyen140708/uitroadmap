@@ -324,32 +324,33 @@
   }
 
   function ensureSwitchProgramButton() {
-    const actions = document.querySelector('.topbar-actions');
-    if (!actions) return;
-    let btn = document.getElementById('btnSwitchProgram');
-    if (!btn) {
-      btn = document.createElement('button');
-      btn.type = 'button';
-      btn.id = 'btnSwitchProgram';
-      btn.className = 'btn btn-secondary btn-switch-program';
-      btn.title = 'Chọn hoặc đổi chương trình đào tạo';
-      const firstBtn = actions.firstElementChild;
-      if (firstBtn) actions.insertBefore(btn, firstBtn);
-      else actions.appendChild(btn);
+    const btn = document.getElementById('btnSwitchProgram');
+    if (!btn) return;
+    if (btn.dataset.bound !== '1') {
+      btn.dataset.bound = '1';
       btn.addEventListener('click', () => {
         renderProgramSelector({ allowClose: true });
       });
     }
     const meta = global.CURRICULUM_META;
     const S = global.CE21Store;
-    const esc = S && typeof S.escapeHtml === 'function' ? S.escapeHtml : (v) => String(v || '');
-    if (meta && S && typeof S.getFacultyLogo === 'function') {
+    const logoEl = document.getElementById('profileProgramLogo');
+    const labelEl = document.getElementById('profileProgramLabel');
+    if (meta && logoEl && S && typeof S.getFacultyLogo === 'function') {
       const logo = S.getFacultyLogo(meta);
-      btn.innerHTML = `<img class="btn-switch-logo" src="${esc(logo.src)}" alt="${esc(logo.alt)}" /><span>${esc(meta.shortCode)}</span>`;
-    } else if (meta) {
-      btn.textContent = meta.shortCode;
-    } else {
-      btn.innerHTML = `<img class="btn-switch-logo" src="assets/logos/uit.svg.png" alt="UIT" /><span>Đổi CTĐT</span>`;
+      logoEl.src = logo.src;
+      logoEl.alt = logo.alt;
+    } else if (logoEl) {
+      logoEl.src = 'assets/logos/uit.svg.png';
+      logoEl.alt = 'UIT';
+    }
+    if (labelEl) {
+      if (meta) {
+        const cohort = meta.cohort ? ` • ${meta.cohort}` : '';
+        labelEl.textContent = `${meta.shortCode}${cohort}`;
+      } else {
+        labelEl.textContent = 'Chọn CTĐT';
+      }
     }
   }
 

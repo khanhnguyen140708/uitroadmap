@@ -358,15 +358,70 @@
     };
   }
 
+  const MOON_SVG =
+    '<svg viewBox="0 0 20 20" fill="none"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  const SUN_SVG =
+    '<svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5v1.8M10 15.7v1.8M2.5 10h1.8M15.7 10h1.8M4.7 4.7l1.3 1.3M14 14l1.3 1.3M15.3 4.7 14 6M6 14l-1.3 1.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+
   function applyTheme(state) {
     const theme = (state && state.theme) || getSavedTheme();
     const normalized = theme === 'dark' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', normalized);
+    const label = document.getElementById('profileThemeLabel');
+    const badge = document.getElementById('profileThemeBadge');
+    const icon = document.getElementById('profileThemeIcon');
     const btn = document.getElementById('btnThemeToggle');
-    if (btn) btn.textContent = normalized === 'light' ? '☾' : '☀';
+    if (label || badge || icon) {
+      if (label) label.textContent = normalized === 'light' ? 'Giao diện tối' : 'Giao diện sáng';
+      if (badge) badge.textContent = normalized === 'light' ? 'Sáng' : 'Tối';
+      if (icon) icon.innerHTML = normalized === 'light' ? MOON_SVG : SUN_SVG;
+    } else if (btn) {
+      btn.textContent = normalized === 'light' ? '☾' : '☀';
+    }
+  }
+
+  function closeProfileMenu() {
+    const trigger = document.getElementById('profileMenuTrigger');
+    const card = document.getElementById('profileMenuCard');
+    if (card) card.hidden = true;
+    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+  }
+
+  function bindProfileMenu() {
+    const menu = document.getElementById('profileMenu');
+    const trigger = document.getElementById('profileMenuTrigger');
+    const card = document.getElementById('profileMenuCard');
+    if (!menu || !trigger || !card || menu.dataset.bound === '1') return;
+    menu.dataset.bound = '1';
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = card.hidden;
+      card.hidden = !willOpen;
+      trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+
+    card.addEventListener('click', (e) => {
+      const action = e.target.closest('#btnExport, #btnImport, #btnSwitchProgram, #btnGoogleSignOut, #btnGoogleSignIn');
+      if (action) closeProfileMenu();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!card.hidden && !menu.contains(e.target)) {
+        closeProfileMenu();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !card.hidden) {
+        closeProfileMenu();
+        trigger.focus();
+      }
+    });
   }
 
   function bindThemeToggle(state) {
+    bindProfileMenu();
     const btn = document.getElementById('btnThemeToggle');
     if (!btn || btn.dataset.bound === '1') return;
     btn.dataset.bound = '1';

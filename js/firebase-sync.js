@@ -117,17 +117,56 @@
     }
   }
 
+  function getSyncLabel() {
+    switch (syncState) {
+      case 'synced':
+        return 'Đã đồng bộ';
+      case 'syncing':
+        return 'Đang đồng bộ...';
+      case 'error':
+        return 'Lỗi đồng bộ';
+      case 'unconfigured':
+        return 'Lưu cục bộ';
+      default:
+        return 'Chưa đăng nhập';
+    }
+  }
+
+  function setDotClass(el, dotClass) {
+    if (!el) return;
+    el.classList.remove('is-synced', 'is-syncing', 'is-error', 'is-offline');
+    el.classList.add(dotClass);
+  }
+
   function renderAuthUI() {
     const slot = ensureAuthSlot();
     if (!slot) return;
     const S = global.CE21Store;
     const esc = S ? S.escapeHtml : (x) => String(x || '');
 
+    const triggerAvatar = document.getElementById('profileTriggerAvatar');
+    const triggerDot = document.getElementById('profileTriggerDot');
+    const triggerName = document.getElementById('profileTriggerName');
+    const cardAvatar = document.getElementById('profileCardAvatar');
+    const cardName = document.getElementById('profileCardName');
+    const cardDot = document.getElementById('profileCardDot');
+    const cardStatusText = document.getElementById('profileCardStatusText');
+
+    const SIGN_IN_ICON =
+      '<svg viewBox="0 0 20 20" fill="none"><path d="M11.5 3.5H15a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-3.5M8.5 13.5 12 10m0 0L8.5 6.5M12 10H3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const SIGN_OUT_ICON =
+      '<svg viewBox="0 0 20 20" fill="none"><path d="M8.5 3.5H5A1.5 1.5 0 0 0 3.5 5v10A1.5 1.5 0 0 0 5 16.5h3.5M13 13.5l3.5-3.5m0 0L13 6.5m3.5 3.5H8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
     if (!isConfigured()) {
+      setDotClass(triggerDot, 'is-offline');
+      setDotClass(cardDot, 'is-offline');
+      if (triggerName) triggerName.textContent = 'Local';
+      if (cardName) cardName.textContent = 'Chế độ Local';
+      if (cardStatusText) cardStatusText.textContent = getSyncLabel();
       slot.innerHTML = `
-        <button type="button" class="btn btn-secondary auth-btn" id="btnFirebaseSetupInfo" title="${esc(getSyncTitle())}">
-          <span class="sync-dot is-offline"></span>
-          <span>Local</span>
+        <button type="button" class="profile-menu-item" id="btnFirebaseSetupInfo" role="menuitem" title="${esc(getSyncTitle())}">
+          <span class="profile-menu-icon" aria-hidden="true">${SIGN_IN_ICON}</span>
+          <span class="profile-menu-label">Cấu hình đồng bộ</span>
         </button>
       `;
       slot.querySelector('#btnFirebaseSetupInfo').addEventListener('click', () => {
@@ -140,9 +179,19 @@
 
     const displayUser = currentUser || (syncState !== 'signed_out' ? getCachedAuthHint() : null);
     if (!displayUser) {
+      const guestHtml = '<img src="assets/logos/uit.svg.png" alt="UIT" />';
+      if (triggerAvatar) triggerAvatar.innerHTML = guestHtml;
+      if (cardAvatar) cardAvatar.innerHTML = guestHtml;
+      if (triggerName) triggerName.textContent = 'Khách';
+      if (cardName) cardName.textContent = 'Chế độ khách';
+      setDotClass(triggerDot, 'is-offline');
+      setDotClass(cardDot, 'is-offline');
+      if (cardStatusText) cardStatusText.textContent = 'Lưu trên trình duyệt';
+
       slot.innerHTML = `
-        <button type="button" class="btn btn-secondary auth-btn" id="btnGoogleSignIn" title="${esc(getSyncTitle())}">
-          <span>Đăng nhập Google</span>
+        <button type="button" class="profile-menu-item is-primary" id="btnGoogleSignIn" role="menuitem" title="${esc(getSyncTitle())}">
+          <span class="profile-menu-icon" aria-hidden="true">${SIGN_IN_ICON}</span>
+          <span class="profile-menu-label">Đăng nhập Google</span>
         </button>
       `;
       slot.querySelector('#btnGoogleSignIn').addEventListener('click', signInWithGoogle);
@@ -151,9 +200,10 @@
 
     const displayName = displayUser.displayName || displayUser.email || 'Tài khoản';
     const firstName = displayName.trim().split(/\s+/).slice(-1)[0];
-    const photo = displayUser.photoURL
-      ? `<img class="auth-avatar" src="${esc(displayUser.photoURL)}" alt="" referrerpolicy="no-referrer" />`
-      : `<span class="auth-avatar auth-avatar-fallback">${esc(firstName.charAt(0).toUpperCase())}</span>`;
+    const initial = esc(firstName.charAt(0).toUpperCase());
+    const avatarHtml = displayUser.photoURL
+      ? `<img src="${esc(displayUser.photoURL)}" alt="" referrerpolicy="no-referrer" />`
+      : `<span class="profile-avatar-fallback">${initial}</span>`;
 
     const dotClass =
       syncState === 'synced'
@@ -164,13 +214,19 @@
         ? 'is-error'
         : 'is-offline';
 
+    if (triggerAvatar) triggerAvatar.innerHTML = avatarHtml;
+    if (cardAvatar) cardAvatar.innerHTML = avatarHtml;
+    if (triggerName) triggerName.textContent = firstName;
+    if (cardName) cardName.textContent = displayName;
+    setDotClass(triggerDot, dotClass);
+    setDotClass(cardDot, dotClass);
+    if (cardStatusText) cardStatusText.textContent = getSyncLabel();
+
     slot.innerHTML = `
-      <div class="auth-chip" title="${esc(displayName + ' • ' + getSyncTitle())}">
-        <span class="sync-dot ${dotClass}"></span>
-        ${photo}
-        <span class="auth-name">${esc(firstName)}</span>
-        <button type="button" class="auth-signout-btn" id="btnGoogleSignOut" title="Đăng xuất">Thoát</button>
-      </div>
+      <button type="button" class="profile-menu-item is-danger" id="btnGoogleSignOut" role="menuitem" title="Đăng xuất">
+        <span class="profile-menu-icon" aria-hidden="true">${SIGN_OUT_ICON}</span>
+        <span class="profile-menu-label">Đăng xuất</span>
+      </button>
     `;
     slot.querySelector('#btnGoogleSignOut').addEventListener('click', signOut);
   }
