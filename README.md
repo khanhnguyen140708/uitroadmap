@@ -229,17 +229,6 @@ Mọi đóng góp về dữ liệu CTĐT, sửa lỗi giao diện hoặc đề x
   <img src="https://contrib.rocks/image?repo=khanhnguyen140708/uitroadmap" alt="Contributors" />
 </a>
 
-<table>
-  <tr>
-    <td align="center" width="110">
-      <a href="https://github.com/khanhnguyen1407" target="_blank">
-        <img src="https://github.com/khanhnguyen1407.png?size=120" width="60" height="60" alt="khanhnguyen1407" /><br />
-        <sub><b>@khanhnguyen1407</b></sub>
-      </a>
-    </td>
-  </tr>
-</table>
-
 ---
 
 ## Ghi nhận & Tham khảo (Credits)
