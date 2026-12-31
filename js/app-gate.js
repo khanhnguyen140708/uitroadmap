@@ -31,7 +31,23 @@
       <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
     </svg>
   `;
+  const GUEST_MODE_KEY = 'uit_guest_mode_v1';
   let gateEl = null;
+
+  function isGuestMode() {
+    try {
+      return localStorage.getItem(GUEST_MODE_KEY) === '1';
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function setGuestMode(enabled) {
+    try {
+      if (enabled) localStorage.setItem(GUEST_MODE_KEY, '1');
+      else localStorage.removeItem(GUEST_MODE_KEY);
+    } catch (_) {}
+  }
   let readyCallback = null;
   let programChangedCallback = null;
   let hasBooted = false;
@@ -102,6 +118,15 @@
           <span>Đăng nhập / Đăng ký bằng Google</span>
         </button>
 
+        <div class="gate-skip-box">
+          <button type="button" class="btn-gate-skip" id="btnGateSkipLogin">
+            Bỏ qua đăng nhập (xem thử)
+          </button>
+          <p class="gate-skip-warning">
+            ⚠ Nếu bỏ qua đăng nhập, lộ trình học của bạn sẽ <strong>không được lưu và đồng bộ</strong> lên tài khoản.
+          </p>
+        </div>
+
         <div class="gate-auth-error" id="gateAuthError" hidden></div>
 
         <ul class="gate-features">
@@ -140,6 +165,25 @@
         btn.disabled = false;
       }
     });
+
+    const skipBtn = el.querySelector('#btnGateSkipLogin');
+    if (skipBtn) {
+      skipBtn.addEventListener('click', () => {
+        const ok = global.confirm(
+          'Bạn đang chọn bỏ qua đăng nhập.\n\nLưu ý: Lộ trình học sẽ KHÔNG được lưu và đồng bộ lên tài khoản của bạn. Bạn vẫn muốn tiếp tục?'
+        );
+        if (!ok) return;
+        setGuestMode(true);
+        const S = global.CE21Store;
+        const savedPid = global.UITPrograms.getSelectedProgramId();
+        if (savedPid) {
+          selectAndBootProgram(savedPid, false);
+          if (S) S.showToast('Đang xem ở chế độ khách — lộ trình học sẽ không được lưu lên tài khoản.', 'warn');
+        } else {
+          renderProgramSelector({ allowClose: false });
+        }
+      });
+    }
   }
 
   function renderProgramSelector(options) {
@@ -367,10 +411,11 @@
       typeof global.CE21Firebase.getCachedAuthHint === 'function'
         ? global.CE21Firebase.getCachedAuthHint()
         : null;
-    const optimisticBoot = Boolean(cachedAuth && savedPid);
+    const guest = isGuestMode();
+    const optimisticBoot = Boolean((cachedAuth || guest) && savedPid);
 
     if (optimisticBoot) {
-      // Boot immediately from cached auth + local program so tab switches don't stall.
+      // Boot immediately from cached auth/guest + local program so tab switches don't stall.
       selectAndBootProgram(savedPid, false, { silent: true });
     } else {
       renderLoading('Đang kiểm tra trạng thái đăng nhập...');
@@ -378,9 +423,18 @@
 
     global.CE21Firebase.initAuth((user, userDoc) => {
       if (!user) {
+        if (isGuestMode()) {
+          if (!optimisticBoot) {
+            if (savedPid) selectAndBootProgram(savedPid, false);
+            else renderProgramSelector({ allowClose: false });
+          }
+          return;
+        }
         renderLoginScreen();
         return;
       }
+
+      setGuestMode(false);
 
       const cloudPid = userDoc && userDoc.selectedProgramId && global.UITPrograms.getProgramMeta(userDoc.selectedProgramId)
         ? userDoc.selectedProgramId

@@ -98,7 +98,7 @@
     document.querySelectorAll('a[href]').forEach((a) => {
       const raw = a.getAttribute('href') || '';
       const base = raw.split('?')[0].split('#')[0];
-      if (!/^(index|tracker|planner)\.html$/.test(base)) return;
+      if (!/^(index|tracker|planner|tkb)\.html$/.test(base)) return;
       const p = new URLSearchParams();
       if (pid) p.set('prog', pid);
       if (theme) p.set('theme', theme);

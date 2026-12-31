@@ -2819,3 +2819,660 @@ body.is-gated {
     gap: 6px;
   }
 }
+
+/* =========================================================
+   Xếp TKB (Weekly Schedule Builder)
+   ========================================================= */
+.tkb-summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.tkb-summary-meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+
+.tkb-data-status {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.tkb-summary-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tkb-workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.tkb-catalog-panel {
+  width: 390px;
+  min-width: 320px;
+  max-width: 440px;
+}
+
+.tkb-filters-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.tkb-search-box {
+  position: relative;
+}
+
+.tkb-search-box input[type='search'] {
+  padding-right: 30px;
+}
+
+.tkb-search-box input[type='search']::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+.tkb-search-clear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+
+.tkb-search-clear[hidden] {
+  display: none;
+}
+
+.tkb-search-clear:hover {
+  background: var(--bg-card-hover);
+  color: var(--text);
+}
+
+.tkb-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.tkb-catalog-body {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tkb-course-group {
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  overflow: hidden;
+}
+
+.tkb-course-group.has-selected {
+  border-color: var(--course-color, var(--primary));
+}
+
+.tkb-course-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 10px;
+  border: none;
+  background: var(--bg-panel);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.tkb-course-header:hover {
+  background: var(--bg-card-hover);
+}
+
+.tkb-course-header-main {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.tkb-course-header .chevron {
+  font-size: 10px;
+  color: var(--text-muted);
+  transition: transform 0.15s;
+  flex-shrink: 0;
+}
+
+.tkb-course-group.is-collapsed .chevron {
+  transform: rotate(-90deg);
+}
+
+.tkb-course-group.is-collapsed .tkb-section-list {
+  display: none;
+}
+
+.tkb-course-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--course-color, var(--primary));
+  flex-shrink: 0;
+}
+
+.tkb-course-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.tkb-course-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tkb-planned-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--planned-soft);
+  color: var(--planned);
+  border: 1px solid color-mix(in srgb, var(--planned) 35%, transparent);
+  flex-shrink: 0;
+}
+
+.tkb-section-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+}
+
+.tkb-section-card {
+  flex-shrink: 0;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--course-color, var(--primary));
+  background: var(--bg-elevated);
+  cursor: pointer;
+  transition: background 0.14s, border-color 0.14s, transform 0.12s;
+}
+
+.tkb-section-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-strong);
+}
+
+.tkb-section-card.is-selected {
+  background: color-mix(in srgb, var(--course-color, var(--primary)) 12%, var(--bg-elevated));
+  border-color: var(--course-color, var(--primary));
+}
+
+.tkb-section-card.is-conflict {
+  border-color: color-mix(in srgb, var(--danger) 55%, var(--border));
+}
+
+.tkb-sec-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tkb-sec-code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.tkb-sec-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tkb-sec-meta {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  background: var(--bg-input);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.tkb-sec-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--bg-input);
+  color: var(--text-secondary);
+}
+
+.tkb-section-card.is-selected .tkb-sec-check {
+  background: var(--course-color, var(--primary));
+  color: #fff;
+}
+
+.tkb-sec-gv {
+  margin-top: 4px;
+  font-size: 12.5px;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.tkb-gv-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.tkb-gv-name {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.tkb-sec-schedules {
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tkb-sec-schedule {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.tkb-ct-tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--doing);
+  background: var(--doing-soft);
+  padding: 0 5px;
+  border-radius: 4px;
+}
+
+.tkb-sec-note {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.tkb-sec-conflict {
+  margin-top: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--danger);
+}
+
+/* Right Board / Weekly Grid */
+.tkb-board-panel {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.tkb-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tkb-dot-preview {
+  background: transparent;
+  border: 2px dashed var(--primary);
+}
+
+.tkb-toolbar-right {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--danger);
+  background: var(--danger-soft);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+}
+
+.tkb-selected-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-panel);
+}
+
+.tkb-selected-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px 3px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  background: var(--bg-card);
+  border: 1px solid var(--course-color, var(--border));
+  color: var(--text);
+}
+
+.tkb-selected-chip.is-conflict {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.tkb-chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--course-color, var(--primary));
+}
+
+.tkb-chip-gv {
+  color: var(--text-secondary);
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tkb-chip-remove {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0 2px;
+}
+
+.tkb-chip-remove:hover {
+  color: var(--danger);
+}
+
+.tkb-grid-scroll {
+  flex: 1;
+  overflow: auto;
+  padding: 14px 16px 24px;
+}
+
+.tkb-table {
+  width: 100%;
+  min-width: 820px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.tkb-table thead th {
+  padding: 9px 6px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  color: var(--text);
+}
+
+.tkb-table thead th.tkb-col-tiet {
+  width: 108px;
+}
+
+.tkb-table td {
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.tkb-cell-tiet {
+  padding: 8px 6px;
+  text-align: center;
+  background: var(--bg-panel);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.tkb-cell-tiet strong {
+  display: block;
+  font-size: 12px;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.tkb-cell {
+  height: 60px;
+  padding: 3px;
+  vertical-align: top;
+}
+
+.tkb-cell.tkb-cell-filled {
+  position: relative;
+  padding: 0;
+}
+
+.tkb-cell.tkb-cell-filled > .tkb-block {
+  position: absolute;
+  inset: 3px;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  justify-content: center;
+}
+
+.tkb-cell.is-conflict-cell {
+  background: var(--danger-soft);
+}
+
+.tkb-cell.is-preview-conflict {
+  background: color-mix(in srgb, var(--doing) 16%, transparent);
+}
+
+.tkb-block {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 52px;
+  padding: 6px 7px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--course-color, var(--primary)) 45%, transparent);
+  border-left: 3.5px solid var(--course-color, var(--primary));
+  background: color-mix(in srgb, var(--course-color, var(--primary)) 14%, var(--bg-elevated));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 2px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s;
+  margin-bottom: 0;
+}
+
+.tkb-cell.is-conflict-cell .tkb-block,
+.tkb-cell.is-preview-conflict .tkb-block,
+.tkb-unscheduled-list .tkb-block {
+  height: auto;
+  margin-bottom: 3px;
+}
+
+.tkb-cell.is-conflict-cell .tkb-block:last-child,
+.tkb-cell.is-preview-conflict .tkb-block:last-child,
+.tkb-unscheduled-list .tkb-block:last-child {
+  margin-bottom: 0;
+}
+
+.tkb-block:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.tkb-block.is-preview {
+  border-style: dashed;
+  opacity: 0.9;
+  cursor: default;
+  background: color-mix(in srgb, var(--course-color, var(--primary)) 10%, var(--bg-elevated));
+}
+
+.tkb-block.is-conflict {
+  border-color: var(--danger);
+  border-left-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 16%, var(--bg-elevated));
+}
+
+.tkb-block-code {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.tkb-block-name {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.tkb-block-gv {
+  font-size: 10px;
+  line-height: 1.25;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.tkb-block-meta {
+  font-size: 10px;
+  line-height: 1.2;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.tkb-unscheduled-wrap {
+  margin-top: 16px;
+}
+
+.tkb-unscheduled-title {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.tkb-unscheduled-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}
+
+.gate-skip-box {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-gate-skip {
+  width: 100%;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.btn-gate-skip:hover {
+  background: var(--bg-card-hover);
+  color: var(--text);
+  border-color: var(--text-muted);
+}
+
+.gate-skip-warning {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--warn);
+}
+
+@media (max-width: 980px) {
+  .tkb-workspace {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .tkb-catalog-panel {
+    width: 100%;
+    max-width: none;
+    max-height: 420px;
+  }
+
+  .tkb-board-panel {
+    overflow: visible;
+  }
+
+  .tkb-grid-scroll {
+    overflow-x: auto;
+  }
+}

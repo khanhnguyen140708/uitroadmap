@@ -194,6 +194,27 @@
     }
   }
 
+  function clearLocalUserData() {
+    try {
+      const toRemove = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (!key) continue;
+        if (
+          key === 'uit_ce21_planner_v1' ||
+          key === 'uit_ce21_planner_v2' ||
+          key.startsWith('uit_planner_prog_') ||
+          key === 'uit_selected_program_v1' ||
+          key === 'uit_tkb_selected_v1' ||
+          key === 'uit_guest_mode_v1'
+        ) {
+          toRemove.push(key);
+        }
+      }
+      toRemove.forEach((k) => localStorage.removeItem(k));
+    } catch (_) {}
+  }
+
   async function signOut() {
     const S = global.CE21Store;
     if (!auth) return;
@@ -201,9 +222,11 @@
       detachDocListener();
       clearTimeout(syncTimer);
       cachedUserDoc = null;
+      lastSavedPayloadHash = '';
       saveAuthCache(null);
+      clearLocalUserData();
       await auth.signOut();
-      if (S) S.showToast('Đã đăng xuất.', 'info');
+      if (S) S.showToast('Đã đăng xuất và xóa dữ liệu tạm trên trình duyệt.', 'info');
     } catch (err) {
       console.error('[UITFirebase] Sign-out failed:', err);
       if (S) S.showToast('Không thể đăng xuất.', 'danger');

@@ -55,6 +55,7 @@ Hỗ trợ **116 chương trình đào tạo** (K17–K21, năm 2022–2026) •
 - [Chạy local & tự triển khai (Self-host)](#chạy-local--tự-triển-khai-self-host)
 - [Bảo mật & đồng bộ dữ liệu](#bảo-mật--đồng-bộ-dữ-liệu)
 - [Đóng góp](#đóng-góp)
+- [Ghi nhận & Tham khảo (Credits)](#ghi-nhận--tham-khảo-credits)
 - [Thống kê repository](#thống-kê-repository)
 - [Giấy phép](#giấy-phép)
 
@@ -63,10 +64,11 @@ Hỗ trợ **116 chương trình đào tạo** (K17–K21, năm 2022–2026) •
 ## Tính năng nổi bật
 
 - **Đa chương trình đào tạo**: Tích hợp sẵn **116 CTĐT** của UIT từ K17 (2022) đến K21 (2026), nạp động theo chương trình người dùng chọn.
-- **3 không gian làm việc liên kết chặt chẽ**:
+- **4 không gian làm việc liên kết chặt chẽ**:
   1. **Chương trình đào tạo (`index.html`)**: Tổng quan các khối kiến thức, bảng tra cứu toàn bộ học phần (tìm kiếm, lọc theo nhóm kiến thức & trạng thái), và chế độ **Lộ trình chuẩn 8 học kỳ**.
   2. **Học phần thực tế (`tracker.html`)**: Theo dõi các kỳ *Đã học* / *Đang học*, tự động tính tín chỉ tích lũy, tín chỉ còn thiếu, thanh tiến độ theo từng khối kiến thức, hỗ trợ kéo thả môn giữa các kỳ.
   3. **Dự kiến kỳ sau (`planner.html`)**: Kéo thả môn học từ danh mục có tìm kiếm không dấu, tự tính tổng TC (LT/TH), cảnh báo khi vượt giới hạn **24 TC/kỳ**, hỗ trợ thêm **môn tự chọn tự do**, và nút **Chốt sang thực tế →** khi hoàn tất đăng ký học phần.
+  4. **Xếp TKB (`tkb.html`)**: Chọn lớp học phần theo giảng viên ưng ý, xem trước buổi học trong tuần khi di chuột, phát hiện trùng lịch, lọc theo khoa/thứ/buổi/HTGD/môn dự kiến, tìm kiếm tiếng Việt phân biệt dấu thông minh, sao chép nhanh danh sách mã lớp.
 - **Đăng nhập Google & đồng bộ Cloud**: Dữ liệu được lưu riêng cho từng tài khoản trên **Cloud Firestore**, kết hợp `localStorage` để phản hồi nhanh.
 - **Sao lưu & khôi phục**: Hỗ trợ **Xuất / Nhập JSON** mọi lúc ngay trên thanh công cụ.
 - **Giao diện hiện đại**: Chế độ **Sáng / Tối** (Dark/Light mode), responsive, không phụ thuộc build tool hay framework nặng.
@@ -129,6 +131,9 @@ uitroadmap/
 ├── index.html               # Trang 1: Chương trình đào tạo & lộ trình chuẩn
 ├── tracker.html             # Trang 2: Học phần thực tế (Đã học / Đang học)
 ├── planner.html             # Trang 3: Dự kiến kỳ sau (kéo thả + chốt sang thực tế)
+├── tkb.html                 # Trang 4: Xếp thời khóa biểu dự kiến theo giảng viên
+├── data/
+│   └── tkb-data.json        # Dữ liệu thời khóa biểu dùng chung (chuẩn ĐKHP UIT)
 ├── css/
 │   └── styles.css           # Hệ thống giao diện Sáng / Tối, responsive, modal & gate
 ├── js/
@@ -142,7 +147,8 @@ uitroadmap/
 │   ├── app-gate.js          # Màn hình đăng nhập Google & chọn CTĐT dùng chung
 │   ├── curriculum.js        # Logic trang Chương trình đào tạo
 │   ├── tracker.js           # Logic trang Học phần thực tế
-│   └── planner.js           # Logic trang Dự kiến kỳ sau
+│   ├── planner.js           # Logic trang Dự kiến kỳ sau
+│   └── tkb.js               # Logic trang Xếp TKB (xem trước, lọc GV, kiểm tra trùng)
 ├── firebase.json            # Cấu hình Firebase Hosting & headers
 ├── firestore.rules          # Quy tắc bảo mật Firestore theo UID người dùng
 ├── firestore.indexes.json   # Index cho Firestore
@@ -222,6 +228,12 @@ Mọi đóng góp về dữ liệu CTĐT, sửa lỗi giao diện hoặc đề x
 <a href="https://github.com/khanhnguyen140708/uitroadmap/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=khanhnguyen140708/uitroadmap" alt="Contributors" />
 </a>
+
+---
+
+## Ghi nhận & Tham khảo (Credits)
+
+- Tính năng **Xếp TKB (`tkb.html`)** lấy ý tưởng, cấu trúc dữ liệu lớp học và logic kiểm tra trùng lịch từ dự án [Tool Đăng Ký Học Phần UIT (`Dang-Ky-Hoc-Phan-UIT`)](https://github.com/loia5tqd001/Dang-Ky-Hoc-Phan-UIT) ([dkhp-uit.vercel.app](https://dkhp-uit.vercel.app)) của [@loia5tqd001](https://github.com/loia5tqd001) (cựu sinh viên UIT).
 
 ---
 
