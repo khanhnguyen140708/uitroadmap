@@ -26,12 +26,26 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-badge"><img class="brand-badge-img" src="assets/logos/ce.png" alt="Khoa KTMT" /></div>
+        <div class="brand-badge"><img class="brand-badge-img" src="assets/logos/uit.svg.png" alt="UIT" /></div>
         <div class="brand-text">
           <h1>UIT Roadmap</h1>
-          <p>Theo dõi học phần thực tế • KTMT K21</p>
+          <p>Theo dõi học phần thực tế</p>
         </div>
       </div>
+      <script>
+        (function () {
+          try {
+            var c = JSON.parse(localStorage.getItem('uit_brand_cache_v1') || 'null');
+            if (!c) return;
+            var img = document.querySelector('.brand-badge-img');
+            var badge = document.querySelector('.brand-badge');
+            var sub = document.querySelector('.brand-text p');
+            if (img && c.logoSrc) { img.src = c.logoSrc; img.alt = c.logoAlt || 'UIT'; }
+            if (badge && c.badgeTitle) badge.title = c.badgeTitle;
+            if (sub && c.subHtml) sub.innerHTML = c.subHtml;
+          } catch (_) {}
+        })();
+      </script>
 
       <nav class="main-nav" aria-label="Điều hướng chính">
         <a href="index.html" class="nav-tab">Chương trình đào tạo</a>

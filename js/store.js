@@ -555,24 +555,40 @@
     return DEFAULT_UIT_LOGO;
   }
 
+  const BRAND_CACHE_KEY = 'uit_brand_cache_v1';
+
   function updateBrandUI() {
     const meta = global.CURRICULUM_META;
     if (!meta) return;
+    const logo = getFacultyLogo(meta);
+    const badgeTitle = `${meta.shortCode || meta.id.toUpperCase()} — ${logo.alt}`;
+    const linkHtml = meta.sourceUrl
+      ? ` <a class="source-link" href="${escapeHtml(meta.sourceUrl)}" target="_blank" rel="noopener noreferrer">Portal UIT ↗</a>`
+      : '';
+    const subHtml = `${escapeHtml(meta.programName.replace(/^Cử nhân ngành\s*/i, '').replace(/^Chương trình\s*/i, 'CT '))} • ${escapeHtml(meta.cohort || '')}${linkHtml}`;
+
     const badge = document.querySelector('.brand-badge');
     if (badge) {
-      const logo = getFacultyLogo(meta);
       badge.innerHTML = `<img class="brand-badge-img" src="${escapeHtml(logo.src)}" alt="${escapeHtml(logo.alt)}" />`;
-      badge.title = `${meta.shortCode || meta.id.toUpperCase()} — ${logo.alt}`;
+      badge.title = badgeTitle;
     }
     const titleEl = document.querySelector('.brand-text h1');
     if (titleEl) titleEl.textContent = 'UIT Roadmap';
     const subEl = document.querySelector('.brand-text p');
-    if (subEl) {
-      const linkHtml = meta.sourceUrl
-        ? ` <a class="source-link" href="${escapeHtml(meta.sourceUrl)}" target="_blank" rel="noopener noreferrer">Portal UIT ↗</a>`
-        : '';
-      subEl.innerHTML = `${escapeHtml(meta.programName.replace(/^Cử nhân ngành\s*/i, '').replace(/^Chương trình\s*/i, 'CT '))} • ${escapeHtml(meta.cohort || '')}${linkHtml}`;
-    }
+    if (subEl) subEl.innerHTML = subHtml;
+
+    try {
+      localStorage.setItem(
+        BRAND_CACHE_KEY,
+        JSON.stringify({
+          logoSrc: logo.src,
+          logoAlt: logo.alt,
+          badgeTitle,
+          subHtml,
+        })
+      );
+    } catch (_) {}
+
     const pageTitle = document.title.split('—')[0].split('|')[0].trim();
     document.title = `${pageTitle} — ${meta.shortCode} | UIT Roadmap`;
   }

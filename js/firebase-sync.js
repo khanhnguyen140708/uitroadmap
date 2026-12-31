@@ -421,7 +421,8 @@
           key.startsWith('uit_planner_prog_') ||
           key === 'uit_selected_program_v1' ||
           key === 'uit_tkb_selected_v1' ||
-          key === 'uit_guest_mode_v1'
+          key === 'uit_guest_mode_v1' ||
+          key === 'uit_brand_cache_v1'
         ) {
           toRemove.push(key);
         }
