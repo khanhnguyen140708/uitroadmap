@@ -434,7 +434,7 @@
       return;
     }
     if (classSections.length === 0) {
-      el.dataStatus.textContent = 'Chưa có dữ liệu TKB (sẽ đồng bộ vào ngày 06/01)';
+      el.dataStatus.textContent = 'Chưa có dữ liệu TKB — dự kiến cập nhật 6/1/2027';
       return;
     }
     const parts = [];
@@ -606,7 +606,7 @@
       el.catalogList.innerHTML = `
         <div class="catalog-empty">
           <strong>Chưa có danh sách lớp</strong><br />
-          Dữ liệu TKB từ file Excel sẽ được cập nhật thành JSON và đồng bộ vào ngày <strong>06/01</strong>.
+          Dữ liệu TKB dự kiến cập nhật vào ngày <strong>6/1/2027</strong>.
         </div>
       `;
       return;
