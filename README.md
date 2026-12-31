@@ -233,7 +233,21 @@ Mọi đóng góp về dữ liệu CTĐT, sửa lỗi giao diện hoặc đề x
 
 ## Ghi nhận & Tham khảo (Credits)
 
-- Tính năng **Xếp TKB (`tkb.html`)** lấy ý tưởng, cấu trúc dữ liệu lớp học và logic kiểm tra trùng lịch từ dự án [Tool Đăng Ký Học Phần UIT (`Dang-Ky-Hoc-Phan-UIT`)](https://github.com/loia5tqd001/Dang-Ky-Hoc-Phan-UIT) ([dkhp-uit.vercel.app](https://dkhp-uit.vercel.app)) của [@loia5tqd001](https://github.com/loia5tqd001) (cựu sinh viên UIT).
+<table>
+  <tr>
+    <td align="center" width="90">
+      <a href="https://github.com/loia5tqd001" target="_blank">
+        <img src="https://github.com/loia5tqd001.png?size=120" width="60" height="60" alt="loia5tqd001" /><br />
+        <sub><b>@loia5tqd001</b></sub>
+      </a>
+    </td>
+    <td>
+      Tính năng <strong>Xếp TKB (<code>tkb.html</code>)</strong> lấy ý tưởng, cấu trúc dữ liệu lớp học và logic kiểm tra trùng lịch từ dự án
+      <a href="https://github.com/loia5tqd001/Dang-Ky-Hoc-Phan-UIT"><strong>Tool Đăng Ký Học Phần UIT (<code>Dang-Ky-Hoc-Phan-UIT</code>)</strong></a>
+      (<a href="https://dkhp-uit.vercel.app">dkhp-uit.vercel.app</a>) của cựu sinh viên UIT.
+    </td>
+  </tr>
+</table>
 
 ---
 
