@@ -95,7 +95,8 @@ window.UIT_REGISTER_PROGRAM("cs21", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 6
     },
     {
       "code": "SS006",
@@ -104,7 +105,8 @@ window.UIT_REGISTER_PROGRAM("cs21", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 1
     },
     {
       "code": "SS007",
@@ -113,7 +115,8 @@ window.UIT_REGISTER_PROGRAM("cs21", {
       "credits": 3,
       "lt": 3,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 3
     },
     {
       "code": "SS008",
@@ -122,7 +125,8 @@ window.UIT_REGISTER_PROGRAM("cs21", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 4
     },
     {
       "code": "SS009",
@@ -131,7 +135,8 @@ window.UIT_REGISTER_PROGRAM("cs21", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 5
     },
     {
       "code": "SS010",
@@ -140,7 +145,8 @@ window.UIT_REGISTER_PROGRAM("cs21", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 5
     },
     {
       "code": "MA003",
@@ -149,7 +155,30 @@ window.UIT_REGISTER_PROGRAM("cs21", {
       "credits": 3,
       "lt": 3,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 1
+    },
+    {
+      "code": "PET01/IEL01",
+      "nameVi": "B1 Preliminary 1 / IELTS 1",
+      "nameEn": "B1 Preliminary 1 / IELTS 1",
+      "category": "ngoai_ngu",
+      "credits": 6,
+      "lt": 6,
+      "th": 0,
+      "type": "Bắt buộc",
+      "recommendedSem": 1
+    },
+    {
+      "code": "PET02/IEL02",
+      "nameVi": "B1 Preliminary 2 / IELTS 2",
+      "nameEn": "B1 Preliminary 2 / IELTS 2",
+      "category": "ngoai_ngu",
+      "credits": 6,
+      "lt": 6,
+      "th": 0,
+      "type": "Bắt buộc",
+      "recommendedSem": 2
     },
     {
       "code": "MA004",
@@ -158,7 +187,8 @@ window.UIT_REGISTER_PROGRAM("cs21", {
       "credits": 4,
       "lt": 4,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 2
     },
     {
       "code": "MA005",
@@ -167,7 +197,8 @@ window.UIT_REGISTER_PROGRAM("cs21", {
       "credits": 3,
       "lt": 3,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 2
     },
     {
       "code": "MA006",
@@ -176,7 +207,8 @@ window.UIT_REGISTER_PROGRAM("cs21", {
       "credits": 4,
       "lt": 4,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 1
     },
     {
       "code": "IT001",
@@ -189,33 +221,6 @@ window.UIT_REGISTER_PROGRAM("cs21", {
       "recommendedSem": 1
     },
     {
-      "code": "PET01",
-      "nameVi": "B1 Preliminary 1",
-      "category": "ngoai_ngu",
-      "credits": 6,
-      "lt": 6,
-      "th": 0,
-      "type": "Bắt buộc"
-    },
-    {
-      "code": "IEL01",
-      "nameVi": "IELTS 1",
-      "category": "ngoai_ngu",
-      "credits": 6,
-      "lt": 0,
-      "th": 0,
-      "type": "Thay thế KLTN"
-    },
-    {
-      "code": "PET02",
-      "nameVi": "B1 Preliminary 2",
-      "category": "ngoai_ngu",
-      "credits": 6,
-      "lt": 6,
-      "th": 0,
-      "type": "Bắt buộc"
-    },
-    {
       "code": "PE231",
       "nameVi": "Giáo dục thể chất 1",
       "category": "gdtc_gdqp",
@@ -223,7 +228,8 @@ window.UIT_REGISTER_PROGRAM("cs21", {
       "lt": 0,
       "th": 0,
       "type": "Bắt buộc",
-      "separateCredits": true
+      "separateCredits": true,
+      "recommendedSem": 4
     },
     {
       "code": "PE232",
@@ -233,7 +239,8 @@ window.UIT_REGISTER_PROGRAM("cs21", {
       "lt": 0,
       "th": 0,
       "type": "Bắt buộc",
-      "separateCredits": true
+      "separateCredits": true,
+      "recommendedSem": 5
     },
     {
       "code": "ME001",
@@ -243,7 +250,8 @@ window.UIT_REGISTER_PROGRAM("cs21", {
       "lt": 0,
       "th": 0,
       "type": "Bắt buộc",
-      "separateCredits": true
+      "separateCredits": true,
+      "recommendedSem": 1
     },
     {
       "code": "SS004",
@@ -252,7 +260,8 @@ window.UIT_REGISTER_PROGRAM("cs21", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 4
     },
     {
       "code": "CS115",
@@ -261,7 +270,8 @@ window.UIT_REGISTER_PROGRAM("cs21", {
       "credits": 4,
       "lt": 4,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 3
     },
     {
       "code": "IT002",
@@ -270,7 +280,8 @@ window.UIT_REGISTER_PROGRAM("cs21", {
       "credits": 4,
       "lt": 3,
       "th": 1,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 3
     },
     {
       "code": "SE104",
@@ -371,7 +382,8 @@ window.UIT_REGISTER_PROGRAM("cs21", {
       "credits": 4,
       "lt": 3,
       "th": 1,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 2
     },
     {
       "code": "IT007",
@@ -380,7 +392,8 @@ window.UIT_REGISTER_PROGRAM("cs21", {
       "credits": 4,
       "lt": 3,
       "th": 1,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 3
     },
     {
       "code": "IT005",
@@ -389,7 +402,8 @@ window.UIT_REGISTER_PROGRAM("cs21", {
       "credits": 4,
       "lt": 3,
       "th": 1,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 3
     },
     {
       "code": "IT004",
@@ -408,7 +422,8 @@ window.UIT_REGISTER_PROGRAM("cs21", {
       "credits": 1,
       "lt": 1,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 1
     },
     {
       "code": "CS114",
@@ -705,7 +720,8 @@ window.UIT_REGISTER_PROGRAM("cs21", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 6
     },
     {
       "code": "CS519",
@@ -759,7 +775,8 @@ window.UIT_REGISTER_PROGRAM("cs21", {
       "credits": 10,
       "lt": 0,
       "th": 0,
-      "type": "Thay thế KLTN"
+      "type": "Thay thế KLTN",
+      "recommendedSem": 7
     },
     {
       "code": "CS554",
@@ -768,7 +785,8 @@ window.UIT_REGISTER_PROGRAM("cs21", {
       "credits": 10,
       "lt": 0,
       "th": 0,
-      "type": "Thay thế KLTN"
+      "type": "Thay thế KLTN",
+      "recommendedSem": 7
     },
     {
       "code": "CS553",
@@ -777,7 +795,8 @@ window.UIT_REGISTER_PROGRAM("cs21", {
       "credits": 6,
       "lt": 0,
       "th": 0,
-      "type": "Thay thế KLTN"
+      "type": "Thay thế KLTN",
+      "recommendedSem": 7
     },
     {
       "code": "CS406",
@@ -885,7 +904,13 @@ window.UIT_REGISTER_PROGRAM("cs21", {
       "name": "Học kỳ 1",
       "tag": "planned",
       "courses": [
-        "IT001"
+        "IT001",
+        "MA006",
+        "MA003",
+        "CS005",
+        "PET01/IEL01",
+        "SS006",
+        "ME001"
       ]
     },
     {
@@ -893,7 +918,11 @@ window.UIT_REGISTER_PROGRAM("cs21", {
       "name": "Học kỳ 2",
       "tag": "planned",
       "courses": [
-        "IT003"
+        "IT003",
+        "IT012",
+        "MA004",
+        "MA005",
+        "PET02/IEL02"
       ]
     },
     {
@@ -901,7 +930,12 @@ window.UIT_REGISTER_PROGRAM("cs21", {
       "name": "Học kỳ 3",
       "tag": "planned",
       "courses": [
-        "IT004"
+        "IT004",
+        "IT005",
+        "IT007",
+        "IT002",
+        "CS115",
+        "SS007"
       ]
     },
     {
@@ -909,26 +943,40 @@ window.UIT_REGISTER_PROGRAM("cs21", {
       "name": "Học kỳ 4",
       "tag": "planned",
       "courses": [
-        "CS112"
+        "CS112",
+        "SS004",
+        "SS008",
+        "PE231"
       ]
     },
     {
       "id": "hk5",
       "name": "Học kỳ 5",
       "tag": "planned",
-      "courses": []
+      "courses": [
+        "SS009",
+        "SS010",
+        "PE232"
+      ]
     },
     {
       "id": "hk6",
       "name": "Học kỳ 6",
       "tag": "planned",
-      "courses": []
+      "courses": [
+        "SS003",
+        "CS551"
+      ]
     },
     {
       "id": "hk7",
       "name": "Học kỳ 7",
       "tag": "planned",
-      "courses": []
+      "courses": [
+        "CS505",
+        "CS554",
+        "CS553"
+      ]
     }
   ],
   "summaryBuckets": [

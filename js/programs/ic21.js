@@ -79,7 +79,8 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 5
     },
     {
       "code": "SS006",
@@ -88,7 +89,8 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 6
     },
     {
       "code": "SS007",
@@ -97,7 +99,8 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "credits": 3,
       "lt": 3,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 1
     },
     {
       "code": "SS008",
@@ -106,7 +109,8 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 4
     },
     {
       "code": "SS009",
@@ -115,7 +119,8 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 4
     },
     {
       "code": "SS010",
@@ -124,7 +129,8 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 5
     },
     {
       "code": "MA006",
@@ -133,7 +139,8 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "credits": 4,
       "lt": 4,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 1
     },
     {
       "code": "MA003",
@@ -142,7 +149,8 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "credits": 3,
       "lt": 3,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 1
     },
     {
       "code": "MA004",
@@ -151,7 +159,8 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "credits": 4,
       "lt": 4,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 2
     },
     {
       "code": "MA005",
@@ -160,7 +169,8 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "credits": 3,
       "lt": 3,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 3
     },
     {
       "code": "PH002",
@@ -169,7 +179,8 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "credits": 4,
       "lt": 4,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 2
     },
     {
       "code": "IT001",
@@ -198,7 +209,8 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "credits": 3,
       "lt": 3,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 3
     },
     {
       "code": "CE126",
@@ -207,7 +219,8 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "credits": 4,
       "lt": 4,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 2
     },
     {
       "code": "PET01/IEL01",
@@ -216,7 +229,8 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "credits": 6,
       "lt": 6,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 1
     },
     {
       "code": "PET02/IEL02",
@@ -225,7 +239,8 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "credits": 6,
       "lt": 6,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 2
     },
     {
       "code": "ME001",
@@ -235,7 +250,8 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "lt": 0,
       "th": 0,
       "type": "Bắt buộc",
-      "separateCredits": true
+      "separateCredits": true,
+      "recommendedSem": 1
     },
     {
       "code": "PE231",
@@ -245,7 +261,8 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "lt": 0,
       "th": 0,
       "type": "Bắt buộc",
-      "separateCredits": true
+      "separateCredits": true,
+      "recommendedSem": 3
     },
     {
       "code": "PE232",
@@ -264,7 +281,8 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "credits": 1,
       "lt": 1,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 1
     },
     {
       "code": "CE103",
@@ -273,7 +291,8 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "credits": 4,
       "lt": 4,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 4
     },
     {
       "code": "CE119",
@@ -282,7 +301,8 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "credits": 1,
       "lt": 1,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 3
     },
     {
       "code": "CE125",
@@ -291,7 +311,8 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "credits": 4,
       "lt": 4,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 3
     },
     {
       "code": "CE124",
@@ -300,7 +321,8 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "credits": 4,
       "lt": 4,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 4
     },
     {
       "code": "CE214",
@@ -309,7 +331,8 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "credits": 4,
       "lt": 4,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 3
     },
     {
       "code": "IT007",
@@ -358,7 +381,8 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "credits": 4,
       "lt": 4,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 5
     },
     {
       "code": "CE436",
@@ -367,7 +391,8 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "credits": 4,
       "lt": 4,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 5
     },
     {
       "code": "CE207",
@@ -376,7 +401,8 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 6
     },
     {
       "code": "CE208",
@@ -512,7 +538,8 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 6
     },
     {
       "code": "CE502",
@@ -521,7 +548,8 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 7
     },
     {
       "code": "CE505",
@@ -567,7 +595,13 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "name": "Học kỳ 1",
       "tag": "planned",
       "courses": [
-        "IT001"
+        "IT001",
+        "CE006",
+        "SS007",
+        "MA003",
+        "MA006",
+        "PET01/IEL01",
+        "ME001"
       ]
     },
     {
@@ -575,7 +609,11 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "name": "Học kỳ 2",
       "tag": "planned",
       "courses": [
-        "IT003"
+        "IT003",
+        "PH002",
+        "CE126",
+        "MA004",
+        "PET02/IEL02"
       ]
     },
     {
@@ -583,7 +621,13 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "name": "Học kỳ 3",
       "tag": "planned",
       "courses": [
-        "CE127"
+        "CE127",
+        "IT006",
+        "CE119",
+        "CE214",
+        "CE125",
+        "MA005",
+        "PE231"
       ]
     },
     {
@@ -591,7 +635,11 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "name": "Học kỳ 4",
       "tag": "planned",
       "courses": [
-        "IT007"
+        "IT007",
+        "CE103",
+        "CE124",
+        "SS008",
+        "SS009"
       ]
     },
     {
@@ -599,7 +647,11 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "name": "Học kỳ 5",
       "tag": "planned",
       "courses": [
-        "CE226"
+        "CE226",
+        "CE433",
+        "CE436",
+        "SS010",
+        "SS003"
       ]
     },
     {
@@ -607,7 +659,10 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "name": "Học kỳ 6",
       "tag": "planned",
       "courses": [
-        "CE409"
+        "CE409",
+        "CE207",
+        "SS004",
+        "SS006"
       ]
     },
     {
@@ -615,7 +670,8 @@ window.UIT_REGISTER_PROGRAM("ic21", {
       "name": "Học kỳ 7",
       "tag": "planned",
       "courses": [
-        "CE208"
+        "CE208",
+        "CE502"
       ]
     },
     {

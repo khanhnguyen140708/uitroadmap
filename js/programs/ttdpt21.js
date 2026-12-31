@@ -14,6 +14,14 @@ window.UIT_REGISTER_PROGRAM("ttdpt21", {
   },
   "categories": [
     {
+      "id": "llct",
+      "label": "Lý luận chính trị & Pháp luật",
+      "shortLabel": "LLCT & PL",
+      "group": "Đại cương",
+      "color": "#6366f1",
+      "requiredCredits": 13
+    },
+    {
       "id": "toan_tin",
       "label": "Toán – Tin học – KHTN",
       "shortLabel": "Toán - Tin - KHTN",
@@ -27,7 +35,7 @@ window.UIT_REGISTER_PROGRAM("ttdpt21", {
       "shortLabel": "Ngoại ngữ",
       "group": "Đại cương",
       "color": "#14b8a6",
-      "requiredCredits": 13
+      "requiredCredits": 12
     },
     {
       "id": "gdtc_gdqp",
@@ -75,56 +83,62 @@ window.UIT_REGISTER_PROGRAM("ttdpt21", {
     {
       "code": "SS003",
       "nameVi": "Tư tưởng Hồ Chí Minh Ho Chi Minh's Ideology",
-      "category": "ngoai_ngu",
+      "category": "llct",
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 3
     },
     {
       "code": "SS006",
       "nameVi": "Pháp luật đại cương Introduction to Law",
-      "category": "ngoai_ngu",
+      "category": "llct",
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 4
     },
     {
       "code": "SS007",
       "nameVi": "Triết học Mác – Lênin Philosophy Marx-Lenin",
-      "category": "ngoai_ngu",
+      "category": "llct",
       "credits": 3,
       "lt": 3,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 3
     },
     {
       "code": "SS008",
       "nameVi": "Kinh tế chính trị Mác – Lênin Marxist Leninist Political Economy",
-      "category": "ngoai_ngu",
+      "category": "llct",
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 4
     },
     {
       "code": "SS009",
       "nameVi": "Chủ nghĩa xã hội khoa học Scientific Socialism",
-      "category": "ngoai_ngu",
+      "category": "llct",
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 5
     },
     {
       "code": "SS010",
       "nameVi": "Lịch sử Đảng Cộng sản Việt Nam History of Vietnamese Communist Party",
-      "category": "ngoai_ngu",
+      "category": "llct",
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 5
     },
     {
       "code": "PE231",
@@ -134,7 +148,8 @@ window.UIT_REGISTER_PROGRAM("ttdpt21", {
       "lt": 0,
       "th": 0,
       "type": "Bắt buộc",
-      "separateCredits": true
+      "separateCredits": true,
+      "recommendedSem": 5
     },
     {
       "code": "PE232",
@@ -144,7 +159,8 @@ window.UIT_REGISTER_PROGRAM("ttdpt21", {
       "lt": 0,
       "th": 0,
       "type": "Bắt buộc",
-      "separateCredits": true
+      "separateCredits": true,
+      "recommendedSem": 6
     },
     {
       "code": "ME001",
@@ -154,7 +170,8 @@ window.UIT_REGISTER_PROGRAM("ttdpt21", {
       "lt": 0,
       "th": 0,
       "type": "Bắt buộc",
-      "separateCredits": true
+      "separateCredits": true,
+      "recommendedSem": 1
     },
     {
       "code": "MM010",
@@ -163,7 +180,30 @@ window.UIT_REGISTER_PROGRAM("ttdpt21", {
       "credits": 3,
       "lt": 3,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 1
+    },
+    {
+      "code": "PET01/IEL01",
+      "nameVi": "B1 Preliminary 1 / IELTS 1",
+      "nameEn": "B1 Preliminary 1 / IELTS 1",
+      "category": "ngoai_ngu",
+      "credits": 6,
+      "lt": 6,
+      "th": 0,
+      "type": "Bắt buộc",
+      "recommendedSem": 1
+    },
+    {
+      "code": "PET02/IEL02",
+      "nameVi": "B1 Preliminary 2 / IELTS 2",
+      "nameEn": "B1 Preliminary 2 / IELTS 2",
+      "category": "ngoai_ngu",
+      "credits": 6,
+      "lt": 6,
+      "th": 0,
+      "type": "Bắt buộc",
+      "recommendedSem": 2
     },
     {
       "code": "MM011",
@@ -172,7 +212,8 @@ window.UIT_REGISTER_PROGRAM("ttdpt21", {
       "credits": 3,
       "lt": 3,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 3
     },
     {
       "code": "MM012",
@@ -181,7 +222,8 @@ window.UIT_REGISTER_PROGRAM("ttdpt21", {
       "credits": 4,
       "lt": 4,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 1
     },
     {
       "code": "MM005",
@@ -190,7 +232,8 @@ window.UIT_REGISTER_PROGRAM("ttdpt21", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 2
     },
     {
       "code": "MM006",
@@ -199,7 +242,8 @@ window.UIT_REGISTER_PROGRAM("ttdpt21", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 1
     },
     {
       "code": "MM007",
@@ -208,7 +252,8 @@ window.UIT_REGISTER_PROGRAM("ttdpt21", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 2
     },
     {
       "code": "MM008",
@@ -217,7 +262,8 @@ window.UIT_REGISTER_PROGRAM("ttdpt21", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 2
     },
     {
       "code": "MM101",
@@ -226,7 +272,8 @@ window.UIT_REGISTER_PROGRAM("ttdpt21", {
       "credits": 1,
       "lt": 1,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 1
     },
     {
       "code": "MM102",
@@ -235,7 +282,8 @@ window.UIT_REGISTER_PROGRAM("ttdpt21", {
       "credits": 3,
       "lt": 3,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 3
     },
     {
       "code": "MM103",
@@ -244,7 +292,8 @@ window.UIT_REGISTER_PROGRAM("ttdpt21", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 4
     },
     {
       "code": "MM110",
@@ -253,7 +302,8 @@ window.UIT_REGISTER_PROGRAM("ttdpt21", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 3
     },
     {
       "code": "MM104",
@@ -262,7 +312,8 @@ window.UIT_REGISTER_PROGRAM("ttdpt21", {
       "credits": 3,
       "lt": 3,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 2
     },
     {
       "code": "MM105",
@@ -271,7 +322,8 @@ window.UIT_REGISTER_PROGRAM("ttdpt21", {
       "credits": 3,
       "lt": 3,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 4
     },
     {
       "code": "MM106",
@@ -280,7 +332,8 @@ window.UIT_REGISTER_PROGRAM("ttdpt21", {
       "credits": 3,
       "lt": 3,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 4
     },
     {
       "code": "MM107",
@@ -289,7 +342,8 @@ window.UIT_REGISTER_PROGRAM("ttdpt21", {
       "credits": 3,
       "lt": 3,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 3
     },
     {
       "code": "MM108",
@@ -298,7 +352,8 @@ window.UIT_REGISTER_PROGRAM("ttdpt21", {
       "credits": 3,
       "lt": 3,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 5
     },
     {
       "code": "IT002",
@@ -307,7 +362,8 @@ window.UIT_REGISTER_PROGRAM("ttdpt21", {
       "credits": 4,
       "lt": 4,
       "th": 0,
-      "type": "Tự chọn"
+      "type": "Tự chọn",
+      "recommendedSem": 4
     },
     {
       "code": "MM109",
@@ -316,7 +372,8 @@ window.UIT_REGISTER_PROGRAM("ttdpt21", {
       "credits": 4,
       "lt": 4,
       "th": 0,
-      "type": "Tự chọn"
+      "type": "Tự chọn",
+      "recommendedSem": 4
     },
     {
       "code": "MM201",
@@ -613,7 +670,8 @@ window.UIT_REGISTER_PROGRAM("ttdpt21", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Tự chọn"
+      "type": "Tự chọn",
+      "recommendedSem": 8
     },
     {
       "code": "MM302",
@@ -622,7 +680,8 @@ window.UIT_REGISTER_PROGRAM("ttdpt21", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 7
     },
     {
       "code": "MM504",
@@ -652,8 +711,103 @@ window.UIT_REGISTER_PROGRAM("ttdpt21", {
       "type": "Tự chọn"
     }
   ],
-  "defaultSemesterPlan": [],
+  "defaultSemesterPlan": [
+    {
+      "id": "hk1",
+      "name": "Học kỳ 1",
+      "tag": "planned",
+      "courses": [
+        "MM012",
+        "MM101",
+        "MM006",
+        "MM010",
+        "PET01/IEL01",
+        "ME001"
+      ]
+    },
+    {
+      "id": "hk2",
+      "name": "Học kỳ 2",
+      "tag": "planned",
+      "courses": [
+        "MM005",
+        "MM008",
+        "MM007",
+        "MM104",
+        "PET02/IEL02"
+      ]
+    },
+    {
+      "id": "hk3",
+      "name": "Học kỳ 3",
+      "tag": "planned",
+      "courses": [
+        "MM102",
+        "MM107",
+        "MM110",
+        "MM011",
+        "SS003",
+        "SS007"
+      ]
+    },
+    {
+      "id": "hk4",
+      "name": "Học kỳ 4",
+      "tag": "planned",
+      "courses": [
+        "MM103",
+        "MM105",
+        "MM106",
+        "MM109",
+        "IT002",
+        "SS006",
+        "SS008"
+      ]
+    },
+    {
+      "id": "hk5",
+      "name": "Học kỳ 5",
+      "tag": "planned",
+      "courses": [
+        "MM108",
+        "SS009",
+        "SS010",
+        "PE231"
+      ]
+    },
+    {
+      "id": "hk6",
+      "name": "Học kỳ 6",
+      "tag": "planned",
+      "courses": [
+        "PE232"
+      ]
+    },
+    {
+      "id": "hk7",
+      "name": "Học kỳ 7",
+      "tag": "planned",
+      "courses": [
+        "MM302"
+      ]
+    },
+    {
+      "id": "hk8",
+      "name": "Học kỳ 8",
+      "tag": "planned",
+      "courses": [
+        "MM304"
+      ]
+    }
+  ],
   "summaryBuckets": [
+    {
+      "id": "llct",
+      "label": "LLCT & PL",
+      "req": 13,
+      "color": "#6366f1",
+      "filterVal": "llct"
+    },
     {
       "id": "toan_tin",
       "label": "Toán - Tin - KHTN",
@@ -664,7 +818,7 @@ window.UIT_REGISTER_PROGRAM("ttdpt21", {
     {
       "id": "ngoai_ngu",
       "label": "Ngoại ngữ",
-      "req": 13,
+      "req": 12,
       "color": "#14b8a6",
       "filterVal": "ngoai_ngu"
     },

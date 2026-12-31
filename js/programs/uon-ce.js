@@ -71,7 +71,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "credits": 0,
       "lt": 0,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 4
     },
     {
       "code": "SS006",
@@ -80,7 +81,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "credits": 0,
       "lt": 0,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 1
     },
     {
       "code": "SS007",
@@ -89,7 +91,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "credits": 0,
       "lt": 0,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 1
     },
     {
       "code": "SS008",
@@ -98,7 +101,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "credits": 0,
       "lt": 0,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 2
     },
     {
       "code": "SS009",
@@ -107,7 +111,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "credits": 0,
       "lt": 0,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 2
     },
     {
       "code": "SS010",
@@ -116,7 +121,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "credits": 0,
       "lt": 0,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 4
     },
     {
       "code": "MA006",
@@ -125,7 +131,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "credits": 4,
       "lt": 4,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 1
     },
     {
       "code": "MA003",
@@ -134,7 +141,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "credits": 3,
       "lt": 3,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 1
     },
     {
       "code": "MA004",
@@ -143,7 +151,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "credits": 4,
       "lt": 4,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 2
     },
     {
       "code": "MA005",
@@ -152,7 +161,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "credits": 3,
       "lt": 3,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 3
     },
     {
       "code": "PH002",
@@ -161,7 +171,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "credits": 4,
       "lt": 4,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 2
     },
     {
       "code": "IT001",
@@ -170,7 +181,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "credits": 4,
       "lt": 4,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 1
     },
     {
       "code": "ME001",
@@ -180,7 +192,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "lt": 0,
       "th": 0,
       "type": "Bắt buộc",
-      "separateCredits": true
+      "separateCredits": true,
+      "recommendedSem": 1
     },
     {
       "code": "PE231",
@@ -190,7 +203,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "lt": 0,
       "th": 0,
       "type": "Bắt buộc",
-      "separateCredits": true
+      "separateCredits": true,
+      "recommendedSem": 3
     },
     {
       "code": "PE232",
@@ -200,7 +214,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "lt": 0,
       "th": 0,
       "type": "Bắt buộc",
-      "separateCredits": true
+      "separateCredits": true,
+      "recommendedSem": 4
     },
     {
       "code": "IT002",
@@ -219,7 +234,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "credits": 4,
       "lt": 4,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 2
     },
     {
       "code": "IT004",
@@ -228,7 +244,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "credits": 4,
       "lt": 4,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 3
     },
     {
       "code": "IT006",
@@ -237,7 +254,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "credits": 3,
       "lt": 3,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 3
     },
     {
       "code": "IT007",
@@ -246,7 +264,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "credits": 4,
       "lt": 4,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 4
     },
     {
       "code": "CE005",
@@ -275,7 +294,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "credits": 4,
       "lt": 4,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 3
     },
     {
       "code": "CE119",
@@ -284,7 +304,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "credits": 1,
       "lt": 1,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 3
     },
     {
       "code": "CE121",
@@ -303,7 +324,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "credits": 4,
       "lt": 4,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 4
     },
     {
       "code": "ENGG3500",
@@ -322,7 +344,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "credits": 0,
       "lt": 0,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 5
     },
     {
       "code": "PHYS1220",
@@ -341,7 +364,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "credits": 0,
       "lt": 0,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 6
     },
     {
       "code": "ELEC2430",
@@ -350,7 +374,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "credits": 0,
       "lt": 0,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 6
     },
     {
       "code": "ELEC3500",
@@ -359,7 +384,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "credits": 0,
       "lt": 0,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 6
     },
     {
       "code": "COMP3500",
@@ -368,7 +394,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "credits": 0,
       "lt": 0,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 7
     },
     {
       "code": "ENGG3000",
@@ -377,7 +404,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "credits": 0,
       "lt": 0,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 7
     },
     {
       "code": "ELEC3240",
@@ -386,7 +414,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "credits": 0,
       "lt": 0,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 8
     },
     {
       "code": "ELEC3540",
@@ -395,7 +424,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "credits": 0,
       "lt": 0,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 8
     },
     {
       "code": "SS004",
@@ -404,7 +434,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 4
     }
   ],
   "defaultSemesterPlan": [
@@ -413,7 +444,13 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "name": "Học kỳ 1",
       "tag": "planned",
       "courses": [
-        "CE005"
+        "CE005",
+        "IT001",
+        "MA006",
+        "MA003",
+        "SS007",
+        "SS006",
+        "ME001"
       ]
     },
     {
@@ -421,7 +458,12 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "name": "Học kỳ 2",
       "tag": "planned",
       "courses": [
-        "IT002"
+        "IT002",
+        "PH002",
+        "MA004",
+        "IT003",
+        "SS008",
+        "SS009"
       ]
     },
     {
@@ -429,7 +471,13 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "name": "Học kỳ 3",
       "tag": "planned",
       "courses": [
-        "CE121"
+        "CE121",
+        "CE118",
+        "IT004",
+        "IT006",
+        "CE119",
+        "MA005",
+        "PE231"
       ]
     },
     {
@@ -437,7 +485,13 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "name": "Học kỳ 4",
       "tag": "planned",
       "courses": [
-        "CE103"
+        "CE103",
+        "IT007",
+        "CE124",
+        "SS003",
+        "SS004",
+        "SS010",
+        "PE232"
       ]
     },
     {
@@ -445,7 +499,8 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "name": "Học kỳ 5",
       "tag": "planned",
       "courses": [
-        "ENGG3500"
+        "ENGG3500",
+        "ELEC3730"
       ]
     },
     {
@@ -453,7 +508,28 @@ window.UIT_REGISTER_PROGRAM("uon-ce", {
       "name": "Học kỳ 6",
       "tag": "planned",
       "courses": [
-        "PHYS1220"
+        "PHYS1220",
+        "SENG2250",
+        "ELEC2430",
+        "ELEC3500"
+      ]
+    },
+    {
+      "id": "hk7",
+      "name": "Học kỳ 7",
+      "tag": "planned",
+      "courses": [
+        "COMP3500",
+        "ENGG3000"
+      ]
+    },
+    {
+      "id": "hk8",
+      "name": "Học kỳ 8",
+      "tag": "planned",
+      "courses": [
+        "ELEC3240",
+        "ELEC3540"
       ]
     }
   ],

@@ -1,8 +1,8 @@
 # Firebase local cache
 .firebase/
 
-# Local scratch notes
-note.txt
+# Local-only files (not committed or deployed)
+local/
 
 # Environment & secrets
 .env

@@ -88,7 +88,8 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "lt": 2,
       "th": 0,
       "type": "Bắt buộc",
-      "nameEn": "Ho Chi Minh Thought"
+      "nameEn": "Ho Chi Minh Thought",
+      "recommendedSem": 7
     },
     {
       "code": "SS007",
@@ -142,7 +143,8 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "lt": 2,
       "th": 0,
       "type": "Bắt buộc",
-      "nameEn": "Introduction to Law"
+      "nameEn": "Introduction to Law",
+      "recommendedSem": 1
     },
     {
       "code": "MA006",
@@ -152,7 +154,8 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "lt": 4,
       "th": 0,
       "type": "Bắt buộc",
-      "nameEn": "Calculus"
+      "nameEn": "Calculus",
+      "recommendedSem": 1
     },
     {
       "code": "MA003",
@@ -162,7 +165,8 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "lt": 3,
       "th": 0,
       "type": "Bắt buộc",
-      "nameEn": "Linear Algebra"
+      "nameEn": "Linear Algebra",
+      "recommendedSem": 1
     },
     {
       "code": "MA004",
@@ -172,7 +176,8 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "lt": 4,
       "th": 0,
       "type": "Bắt buộc",
-      "nameEn": "Discrete Structures"
+      "nameEn": "Discrete Structures",
+      "recommendedSem": 2
     },
     {
       "code": "MA005",
@@ -182,7 +187,8 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "lt": 3,
       "th": 0,
       "type": "Bắt buộc",
-      "nameEn": "Probability and Statistics"
+      "nameEn": "Probability and Statistics",
+      "recommendedSem": 2
     },
     {
       "code": "IT001",
@@ -202,7 +208,8 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "credits": 6,
       "lt": 6,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 1
     },
     {
       "code": "IEL05",
@@ -211,7 +218,8 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "credits": 6,
       "lt": 6,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 2
     },
     {
       "code": "PE231",
@@ -222,7 +230,8 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "th": 0,
       "type": "Bắt buộc",
       "nameEn": "Physical Education 1",
-      "separateCredits": true
+      "separateCredits": true,
+      "recommendedSem": 5
     },
     {
       "code": "PE232",
@@ -233,7 +242,8 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "th": 0,
       "type": "Bắt buộc",
       "nameEn": "Physical Education 2",
-      "separateCredits": true
+      "separateCredits": true,
+      "recommendedSem": 6
     },
     {
       "code": "ME001",
@@ -244,7 +254,8 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "th": 0,
       "type": "Bắt buộc",
       "nameEn": "Military Education",
-      "separateCredits": true
+      "separateCredits": true,
+      "recommendedSem": 1
     },
     {
       "code": "SS004",
@@ -254,7 +265,8 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "lt": 2,
       "th": 0,
       "type": "Bắt buộc",
-      "nameEn": "Professional Skills"
+      "nameEn": "Professional Skills",
+      "recommendedSem": 2
     },
     {
       "code": "DS005",
@@ -264,7 +276,8 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "lt": 1,
       "th": 0,
       "type": "Bắt buộc",
-      "nameEn": "Introduction to Data Science"
+      "nameEn": "Introduction to Data Science",
+      "recommendedSem": 1
     },
     {
       "code": "IT002",
@@ -274,7 +287,8 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "lt": 3,
       "th": 1,
       "type": "Bắt buộc",
-      "nameEn": "Object-Oriented Programming"
+      "nameEn": "Object-Oriented Programming",
+      "recommendedSem": 3
     },
     {
       "code": "IT003",
@@ -284,7 +298,8 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "lt": 3,
       "th": 1,
       "type": "Bắt buộc",
-      "nameEn": "Data Structures and Algorithms"
+      "nameEn": "Data Structures and Algorithms",
+      "recommendedSem": 2
     },
     {
       "code": "IT004",
@@ -305,7 +320,8 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "lt": 3,
       "th": 1,
       "type": "Bắt buộc",
-      "nameEn": "Introduction to Computer Networks"
+      "nameEn": "Introduction to Computer Networks",
+      "recommendedSem": 3
     },
     {
       "code": "IT010",
@@ -326,7 +342,8 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "lt": 3,
       "th": 1,
       "type": "Bắt buộc",
-      "nameEn": "Operating Systems"
+      "nameEn": "Operating Systems",
+      "recommendedSem": 4
     },
     {
       "code": "DS107",
@@ -336,7 +353,8 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "lt": 3,
       "th": 1,
       "type": "Bắt buộc",
-      "nameEn": "Computational Thinking for Data Science"
+      "nameEn": "Computational Thinking for Data Science",
+      "recommendedSem": 4
     },
     {
       "code": "DS101",
@@ -346,7 +364,8 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "lt": 2,
       "th": 1,
       "type": "Bắt buộc",
-      "nameEn": "Advanced Statistics and Probability"
+      "nameEn": "Advanced Statistics and Probability",
+      "recommendedSem": 3
     },
     {
       "code": "DS111",
@@ -356,7 +375,8 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "lt": 3,
       "th": 1,
       "type": "Bắt buộc",
-      "nameEn": "Data Analysis"
+      "nameEn": "Data Analysis",
+      "recommendedSem": 5
     },
     {
       "code": "DS102",
@@ -366,7 +386,8 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "lt": 3,
       "th": 1,
       "type": "Bắt buộc",
-      "nameEn": "Statistical Machine Learning"
+      "nameEn": "Statistical Machine Learning",
+      "recommendedSem": 5
     },
     {
       "code": "DS108",
@@ -376,7 +397,8 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "lt": 3,
       "th": 1,
       "type": "Bắt buộc",
-      "nameEn": "Preprocessing and Constructing Datasets"
+      "nameEn": "Preprocessing and Constructing Datasets",
+      "recommendedSem": 4
     },
     {
       "code": "SS011",
@@ -386,7 +408,8 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "lt": 3,
       "th": 0,
       "type": "Bắt buộc",
-      "nameEn": "Innovation and Entrepreneurship"
+      "nameEn": "Innovation and Entrepreneurship",
+      "recommendedSem": 3
     },
     {
       "code": "DS304",
@@ -936,17 +959,19 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "lt": 2,
       "th": 0,
       "type": "Thay thế KLTN",
-      "nameEn": "Internship"
+      "nameEn": "Internship",
+      "recommendedSem": 7
     },
     {
       "code": "DS505",
       "nameVi": "Khoá luận tốt nghiệp",
-      "category": "ngoai_ngu",
+      "category": "tot_nghiep",
       "credits": 10,
       "lt": 10,
       "th": 0,
       "type": "Thay thế KLTN",
-      "nameEn": "Thesis"
+      "nameEn": "Thesis",
+      "recommendedSem": 8
     },
     {
       "code": "DS400",
@@ -956,7 +981,8 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "lt": 4,
       "th": 0,
       "type": "Thay thế KLTN",
-      "nameEn": "Data Science Graduate Seminars"
+      "nameEn": "Data Science Graduate Seminars",
+      "recommendedSem": 7
     },
     {
       "code": "DS501",
@@ -966,7 +992,8 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "lt": 6,
       "th": 0,
       "type": "Thay thế KLTN",
-      "nameEn": "Capstone Project"
+      "nameEn": "Capstone Project",
+      "recommendedSem": 8
     },
     {
       "code": "DS502",
@@ -976,7 +1003,8 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "lt": 10,
       "th": 0,
       "type": "Thay thế KLTN",
-      "nameEn": "Industry Capstone Project"
+      "nameEn": "Industry Capstone Project",
+      "recommendedSem": 8
     }
   ],
   "defaultSemesterPlan": [
@@ -985,7 +1013,13 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "name": "Học kỳ 1",
       "tag": "planned",
       "courses": [
-        "IT001"
+        "IT001",
+        "MA006",
+        "MA003",
+        "SS006",
+        "DS005",
+        "IEL04",
+        "ME001"
       ]
     },
     {
@@ -993,7 +1027,12 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "name": "Học kỳ 2",
       "tag": "planned",
       "courses": [
-        "IT010"
+        "IT010",
+        "SS004",
+        "IT003",
+        "MA004",
+        "MA005",
+        "IEL05"
       ]
     },
     {
@@ -1001,7 +1040,11 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "name": "Học kỳ 3",
       "tag": "planned",
       "courses": [
-        "IT004"
+        "IT004",
+        "IT005",
+        "IT002",
+        "DS101",
+        "SS011"
       ]
     },
     {
@@ -1009,7 +1052,10 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "name": "Học kỳ 4",
       "tag": "planned",
       "courses": [
-        "SS007"
+        "SS007",
+        "IT007",
+        "DS108",
+        "DS107"
       ]
     },
     {
@@ -1017,7 +1063,10 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "name": "Học kỳ 5",
       "tag": "planned",
       "courses": [
-        "SS008"
+        "SS008",
+        "DS111",
+        "DS102",
+        "PE231"
       ]
     },
     {
@@ -1025,7 +1074,8 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "name": "Học kỳ 6",
       "tag": "planned",
       "courses": [
-        "SS009"
+        "SS009",
+        "PE232"
       ]
     },
     {
@@ -1033,7 +1083,20 @@ window.UIT_REGISTER_PROGRAM("ds21-en", {
       "name": "Học kỳ 7",
       "tag": "planned",
       "courses": [
-        "SS010"
+        "SS010",
+        "SS003",
+        "DS309",
+        "DS400"
+      ]
+    },
+    {
+      "id": "hk8",
+      "name": "Học kỳ 8",
+      "tag": "planned",
+      "courses": [
+        "DS505",
+        "DS501",
+        "DS502"
       ]
     }
   ],

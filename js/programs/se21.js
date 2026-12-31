@@ -30,6 +30,14 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "requiredCredits": 18
     },
     {
+      "id": "ngoai_ngu",
+      "label": "Ngoại ngữ",
+      "shortLabel": "Ngoại ngữ",
+      "group": "Đại cương",
+      "color": "#14b8a6",
+      "requiredCredits": 12
+    },
+    {
       "id": "gdtc_gdqp",
       "label": "GDTC – Giáo dục Quốc phòng",
       "shortLabel": "GDTC / GDQP",
@@ -79,7 +87,8 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 6
     },
     {
       "code": "SS007",
@@ -88,7 +97,8 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "credits": 3,
       "lt": 3,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 4
     },
     {
       "code": "SS008",
@@ -97,7 +107,8 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 4
     },
     {
       "code": "SS009",
@@ -116,7 +127,8 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 5
     },
     {
       "code": "SS006",
@@ -135,7 +147,30 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "credits": 4,
       "lt": 4,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 1
+    },
+    {
+      "code": "PET01/IEL01",
+      "nameVi": "B1 Preliminary 1 / IELTS 1",
+      "nameEn": "B1 Preliminary 1 / IELTS 1",
+      "category": "ngoai_ngu",
+      "credits": 6,
+      "lt": 6,
+      "th": 0,
+      "type": "Bắt buộc",
+      "recommendedSem": 1
+    },
+    {
+      "code": "PET02/IEL02",
+      "nameVi": "B1 Preliminary 2 / IELTS 2",
+      "nameEn": "B1 Preliminary 2 / IELTS 2",
+      "category": "ngoai_ngu",
+      "credits": 6,
+      "lt": 6,
+      "th": 0,
+      "type": "Bắt buộc",
+      "recommendedSem": 2
     },
     {
       "code": "MA003",
@@ -154,7 +189,8 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "credits": 4,
       "lt": 4,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 2
     },
     {
       "code": "MA005",
@@ -163,7 +199,8 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "credits": 3,
       "lt": 3,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 2
     },
     {
       "code": "IT001",
@@ -172,7 +209,8 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "credits": 4,
       "lt": 3,
       "th": 1,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 1
     },
     {
       "code": "ME001",
@@ -182,7 +220,8 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "lt": 0,
       "th": 0,
       "type": "Bắt buộc",
-      "separateCredits": true
+      "separateCredits": true,
+      "recommendedSem": 1
     },
     {
       "code": "PE231",
@@ -192,7 +231,8 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "lt": 0,
       "th": 0,
       "type": "Bắt buộc",
-      "separateCredits": true
+      "separateCredits": true,
+      "recommendedSem": 5
     },
     {
       "code": "PE232",
@@ -202,7 +242,8 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "lt": 0,
       "th": 0,
       "type": "Bắt buộc",
-      "separateCredits": true
+      "separateCredits": true,
+      "recommendedSem": 6
     },
     {
       "code": "SE005",
@@ -211,7 +252,8 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "credits": 1,
       "lt": 1,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 1
     },
     {
       "code": "IT002",
@@ -230,7 +272,8 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "credits": 4,
       "lt": 3,
       "th": 1,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 2
     },
     {
       "code": "IT004",
@@ -249,7 +292,8 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "credits": 4,
       "lt": 3,
       "th": 1,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 1
     },
     {
       "code": "IT005",
@@ -258,7 +302,8 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "credits": 4,
       "lt": 3,
       "th": 1,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 3
     },
     {
       "code": "IT007",
@@ -267,7 +312,8 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "credits": 4,
       "lt": 3,
       "th": 1,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 3
     },
     {
       "code": "IT008",
@@ -276,7 +322,8 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "credits": 4,
       "lt": 3,
       "th": 1,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 3
     },
     {
       "code": "SE100",
@@ -285,7 +332,8 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "credits": 4,
       "lt": 3,
       "th": 1,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 5
     },
     {
       "code": "SE104",
@@ -304,7 +352,8 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "credits": 4,
       "lt": 3,
       "th": 1,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 3
     },
     {
       "code": "SE113",
@@ -700,7 +749,8 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Tự chọn"
+      "type": "Tự chọn",
+      "recommendedSem": 4
     },
     {
       "code": "SE502",
@@ -719,7 +769,8 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Tự chọn"
+      "type": "Tự chọn",
+      "recommendedSem": 6
     },
     {
       "code": "SE505",
@@ -728,7 +779,8 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "credits": 10,
       "lt": 10,
       "th": 0,
-      "type": "Thay thế KLTN"
+      "type": "Thay thế KLTN",
+      "recommendedSem": 8
     },
     {
       "code": "SE506",
@@ -737,7 +789,8 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "credits": 10,
       "lt": 10,
       "th": 0,
-      "type": "Thay thế KLTN"
+      "type": "Thay thế KLTN",
+      "recommendedSem": 8
     },
     {
       "code": "SE507",
@@ -800,7 +853,13 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "name": "Học kỳ 1",
       "tag": "planned",
       "courses": [
-        "MA003"
+        "MA003",
+        "MA006",
+        "SE005",
+        "IT001",
+        "IT012",
+        "PET01/IEL01",
+        "ME001"
       ]
     },
     {
@@ -808,7 +867,11 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "name": "Học kỳ 2",
       "tag": "planned",
       "courses": [
-        "IT002"
+        "IT002",
+        "IT003",
+        "MA004",
+        "MA005",
+        "PET02/IEL02"
       ]
     },
     {
@@ -816,7 +879,11 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "name": "Học kỳ 3",
       "tag": "planned",
       "courses": [
-        "IT004"
+        "IT004",
+        "IT005",
+        "SE118",
+        "IT007",
+        "IT008"
       ]
     },
     {
@@ -824,7 +891,10 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "name": "Học kỳ 4",
       "tag": "planned",
       "courses": [
-        "SE104"
+        "SE104",
+        "SS007",
+        "SS008",
+        "SS004"
       ]
     },
     {
@@ -832,7 +902,10 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "name": "Học kỳ 5",
       "tag": "planned",
       "courses": [
-        "SS009"
+        "SS009",
+        "SS010",
+        "SE100",
+        "PE231"
       ]
     },
     {
@@ -840,7 +913,10 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "name": "Học kỳ 6",
       "tag": "planned",
       "courses": [
-        "SS006"
+        "SS006",
+        "SS003",
+        "SE503",
+        "PE232"
       ]
     },
     {
@@ -855,7 +931,10 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "id": "hk8",
       "name": "Học kỳ 8",
       "tag": "planned",
-      "courses": []
+      "courses": [
+        "SE505",
+        "SE506"
+      ]
     }
   ],
   "summaryBuckets": [
@@ -872,6 +951,13 @@ window.UIT_REGISTER_PROGRAM("se21", {
       "req": 18,
       "color": "#0ea5e9",
       "filterVal": "toan_tin"
+    },
+    {
+      "id": "ngoai_ngu",
+      "label": "Ngoại ngữ",
+      "req": 12,
+      "color": "#14b8a6",
+      "filterVal": "ngoai_ngu"
     },
     {
       "id": "csn",

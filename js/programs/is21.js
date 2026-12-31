@@ -30,6 +30,14 @@ window.UIT_REGISTER_PROGRAM("is21", {
       "requiredCredits": 18
     },
     {
+      "id": "ngoai_ngu",
+      "label": "Ngoại ngữ",
+      "shortLabel": "Ngoại ngữ",
+      "group": "Đại cương",
+      "color": "#14b8a6",
+      "requiredCredits": 12
+    },
+    {
       "id": "gdtc_gdqp",
       "label": "GDTC – Giáo dục Quốc phòng",
       "shortLabel": "GDTC / GDQP",
@@ -109,6 +117,28 @@ window.UIT_REGISTER_PROGRAM("is21", {
       "lt": 4,
       "th": 0,
       "type": "Bắt buộc"
+    },
+    {
+      "code": "PET01/IEL01",
+      "nameVi": "B1 Preliminary 1 / IELTS 1",
+      "nameEn": "B1 Preliminary 1 / IELTS 1",
+      "category": "ngoai_ngu",
+      "credits": 6,
+      "lt": 6,
+      "th": 0,
+      "type": "Bắt buộc",
+      "recommendedSem": 1
+    },
+    {
+      "code": "PET02/IEL02",
+      "nameVi": "B1 Preliminary 2 / IELTS 2",
+      "nameEn": "B1 Preliminary 2 / IELTS 2",
+      "category": "ngoai_ngu",
+      "credits": 6,
+      "lt": 6,
+      "th": 0,
+      "type": "Bắt buộc",
+      "recommendedSem": 2
     },
     {
       "code": "MA003",
@@ -674,7 +704,8 @@ window.UIT_REGISTER_PROGRAM("is21", {
         "MA003",
         "IT010",
         "IS005",
-        "ME001"
+        "ME001",
+        "PET01/IEL01"
       ]
     },
     {
@@ -685,7 +716,8 @@ window.UIT_REGISTER_PROGRAM("is21", {
         "IT002",
         "IT003",
         "MA004",
-        "MA005"
+        "MA005",
+        "PET02/IEL02"
       ]
     },
     {
@@ -781,6 +813,13 @@ window.UIT_REGISTER_PROGRAM("is21", {
       "req": 18,
       "color": "#0ea5e9",
       "filterVal": "toan_tin"
+    },
+    {
+      "id": "ngoai_ngu",
+      "label": "Ngoại ngữ",
+      "req": 12,
+      "color": "#14b8a6",
+      "filterVal": "ngoai_ngu"
     },
     {
       "id": "chuyen_nganh",

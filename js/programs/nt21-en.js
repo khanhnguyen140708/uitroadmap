@@ -87,7 +87,8 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Thay thế KLTN"
+      "type": "Thay thế KLTN",
+      "recommendedSem": 6
     },
     {
       "code": "SS006",
@@ -96,7 +97,8 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Thay thế KLTN"
+      "type": "Thay thế KLTN",
+      "recommendedSem": 2
     },
     {
       "code": "SS007",
@@ -105,7 +107,8 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "credits": 3,
       "lt": 3,
       "th": 0,
-      "type": "Thay thế KLTN"
+      "type": "Thay thế KLTN",
+      "recommendedSem": 4
     },
     {
       "code": "SS008",
@@ -124,7 +127,8 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Thay thế KLTN"
+      "type": "Thay thế KLTN",
+      "recommendedSem": 5
     },
     {
       "code": "SS010",
@@ -133,7 +137,8 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Thay thế KLTN"
+      "type": "Thay thế KLTN",
+      "recommendedSem": 4
     },
     {
       "code": "MA006",
@@ -142,7 +147,8 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "credits": 4,
       "lt": 4,
       "th": 0,
-      "type": "Thay thế KLTN"
+      "type": "Thay thế KLTN",
+      "recommendedSem": 1
     },
     {
       "code": "MA003",
@@ -151,7 +157,8 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "credits": 3,
       "lt": 3,
       "th": 0,
-      "type": "Thay thế KLTN"
+      "type": "Thay thế KLTN",
+      "recommendedSem": 1
     },
     {
       "code": "MA004",
@@ -160,7 +167,8 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "credits": 4,
       "lt": 4,
       "th": 0,
-      "type": "Thay thế KLTN"
+      "type": "Thay thế KLTN",
+      "recommendedSem": 2
     },
     {
       "code": "MA005",
@@ -169,7 +177,8 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "credits": 3,
       "lt": 3,
       "th": 0,
-      "type": "Thay thế KLTN"
+      "type": "Thay thế KLTN",
+      "recommendedSem": 3
     },
     {
       "code": "PH002",
@@ -178,7 +187,8 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "credits": 4,
       "lt": 3,
       "th": 1,
-      "type": "Thay thế KLTN"
+      "type": "Thay thế KLTN",
+      "recommendedSem": 1
     },
     {
       "code": "IT001",
@@ -197,7 +207,8 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "credits": 6,
       "lt": 6,
       "th": 0,
-      "type": "Thay thế KLTN"
+      "type": "Thay thế KLTN",
+      "recommendedSem": 1
     },
     {
       "code": "IEL05",
@@ -206,7 +217,8 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "credits": 6,
       "lt": 6,
       "th": 0,
-      "type": "Thay thế KLTN"
+      "type": "Thay thế KLTN",
+      "recommendedSem": 2
     },
     {
       "code": "ME001",
@@ -216,7 +228,8 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "lt": 0,
       "th": 0,
       "type": "Thay thế KLTN",
-      "separateCredits": true
+      "separateCredits": true,
+      "recommendedSem": 1
     },
     {
       "code": "PE231",
@@ -226,7 +239,8 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "lt": 0,
       "th": 0,
       "type": "Thay thế KLTN",
-      "separateCredits": true
+      "separateCredits": true,
+      "recommendedSem": 3
     },
     {
       "code": "PE232",
@@ -236,7 +250,8 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "lt": 0,
       "th": 0,
       "type": "Thay thế KLTN",
-      "separateCredits": true
+      "separateCredits": true,
+      "recommendedSem": 5
     },
     {
       "code": "IT002",
@@ -255,7 +270,8 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "credits": 4,
       "lt": 3,
       "th": 1,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 3
     },
     {
       "code": "IT004",
@@ -274,7 +290,8 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "credits": 4,
       "lt": 3,
       "th": 1,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 2
     },
     {
       "code": "IT006",
@@ -283,7 +300,8 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "credits": 3,
       "lt": 3,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 2
     },
     {
       "code": "IT007",
@@ -302,7 +320,8 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "credits": 1,
       "lt": 1,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 1
     },
     {
       "code": "NT106",
@@ -311,7 +330,8 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "credits": 3,
       "lt": 2,
       "th": 1,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 4
     },
     {
       "code": "NT140",
@@ -320,7 +340,8 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "credits": 4,
       "lt": 3,
       "th": 1,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 5
     },
     {
       "code": "NT230",
@@ -339,7 +360,8 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "credits": 4,
       "lt": 3,
       "th": 1,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 5
     },
     {
       "code": "NT219",
@@ -348,7 +370,8 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "credits": 3,
       "lt": 2,
       "th": 1,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 4
     },
     {
       "code": "NT209",
@@ -357,7 +380,8 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "credits": 3,
       "lt": 2,
       "th": 1,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 3
     },
     {
       "code": "NT208",
@@ -366,7 +390,8 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "credits": 3,
       "lt": 2,
       "th": 1,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 4
     },
     {
       "code": "NT521",
@@ -375,7 +400,8 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "credits": 4,
       "lt": 3,
       "th": 1,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 5
     },
     {
       "code": "NT204",
@@ -528,16 +554,18 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "credits": 2,
       "lt": 2,
       "th": 0,
-      "type": "Tự chọn"
+      "type": "Tự chọn",
+      "recommendedSem": 3
     },
     {
       "code": "SS011",
       "nameVi": "Đổi mới sáng tạo và khởi nghiệp",
-      "category": "ngoai_ngu",
+      "category": "khac",
       "credits": 3,
       "lt": 3,
       "th": 0,
-      "type": "Tự chọn"
+      "type": "Tự chọn",
+      "recommendedSem": 3
     },
     {
       "code": "NT114",
@@ -546,7 +574,8 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "credits": 2,
       "lt": 0,
       "th": 2,
-      "type": "Tự chọn"
+      "type": "Tự chọn",
+      "recommendedSem": 6
     },
     {
       "code": "NT215",
@@ -565,7 +594,8 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "credits": 10,
       "lt": 10,
       "th": 0,
-      "type": "Thay thế KLTN"
+      "type": "Thay thế KLTN",
+      "recommendedSem": 7
     },
     {
       "code": "NT506",
@@ -574,7 +604,8 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "credits": 10,
       "lt": 10,
       "th": 0,
-      "type": "Thay thế KLTN"
+      "type": "Thay thế KLTN",
+      "recommendedSem": 7
     },
     {
       "code": "NT508",
@@ -583,7 +614,8 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "credits": 6,
       "lt": 6,
       "th": 0,
-      "type": "Thay thế KLTN"
+      "type": "Thay thế KLTN",
+      "recommendedSem": 7
     },
     {
       "code": "NT541",
@@ -619,7 +651,13 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "name": "Học kỳ 1",
       "tag": "planned",
       "courses": [
-        "IT001"
+        "IT001",
+        "MA006",
+        "MA003",
+        "PH002",
+        "NT015",
+        "IEL04",
+        "ME001"
       ]
     },
     {
@@ -627,7 +665,12 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "name": "Học kỳ 2",
       "tag": "planned",
       "courses": [
-        "IT002"
+        "IT002",
+        "IT005",
+        "MA004",
+        "IT006",
+        "SS006",
+        "IEL05"
       ]
     },
     {
@@ -635,7 +678,13 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "name": "Học kỳ 3",
       "tag": "planned",
       "courses": [
-        "IT004"
+        "IT004",
+        "NT209",
+        "IT003",
+        "SS004",
+        "MA005",
+        "SS011",
+        "PE231"
       ]
     },
     {
@@ -643,7 +692,12 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "name": "Học kỳ 4",
       "tag": "planned",
       "courses": [
-        "IT007"
+        "IT007",
+        "NT106",
+        "NT219",
+        "NT208",
+        "SS010",
+        "SS007"
       ]
     },
     {
@@ -651,7 +705,12 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "name": "Học kỳ 5",
       "tag": "planned",
       "courses": [
-        "SS008"
+        "SS008",
+        "SS009",
+        "NT132",
+        "NT140",
+        "NT521",
+        "PE232"
       ]
     },
     {
@@ -659,7 +718,9 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "name": "Học kỳ 6",
       "tag": "planned",
       "courses": [
-        "NT230"
+        "NT230",
+        "SS003",
+        "NT114"
       ]
     },
     {
@@ -667,7 +728,10 @@ window.UIT_REGISTER_PROGRAM("nt21-en", {
       "name": "Học kỳ 7",
       "tag": "planned",
       "courses": [
-        "NT215"
+        "NT215",
+        "NT505",
+        "NT506",
+        "NT508"
       ]
     }
   ],

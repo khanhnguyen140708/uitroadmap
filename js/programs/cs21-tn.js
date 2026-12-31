@@ -152,6 +152,28 @@ window.UIT_REGISTER_PROGRAM("cs21-tn", {
       "type": "Bắt buộc"
     },
     {
+      "code": "PET01/IEL01",
+      "nameVi": "B1 Preliminary 1 / IELTS 1",
+      "nameEn": "B1 Preliminary 1 / IELTS 1",
+      "category": "ngoai_ngu",
+      "credits": 6,
+      "lt": 6,
+      "th": 0,
+      "type": "Bắt buộc",
+      "recommendedSem": 1
+    },
+    {
+      "code": "PET02/IEL02",
+      "nameVi": "B1 Preliminary 2 / IELTS 2",
+      "nameEn": "B1 Preliminary 2 / IELTS 2",
+      "category": "ngoai_ngu",
+      "credits": 6,
+      "lt": 6,
+      "th": 0,
+      "type": "Bắt buộc",
+      "recommendedSem": 2
+    },
+    {
       "code": "MA004",
       "nameVi": "Cấu trúc rời rạc",
       "category": "toan_tin",
@@ -187,33 +209,6 @@ window.UIT_REGISTER_PROGRAM("cs21-tn", {
       "th": 1,
       "type": "Bắt buộc",
       "recommendedSem": 1
-    },
-    {
-      "code": "PET01",
-      "nameVi": "B1 Preliminary 1",
-      "category": "ngoai_ngu",
-      "credits": 6,
-      "lt": 6,
-      "th": 0,
-      "type": "Bắt buộc"
-    },
-    {
-      "code": "IEL01",
-      "nameVi": "IELTS 1",
-      "category": "ngoai_ngu",
-      "credits": 6,
-      "lt": 0,
-      "th": 0,
-      "type": "Thay thế KLTN"
-    },
-    {
-      "code": "PET02",
-      "nameVi": "B1 Preliminary 2",
-      "category": "ngoai_ngu",
-      "credits": 6,
-      "lt": 6,
-      "th": 0,
-      "type": "Bắt buộc"
     },
     {
       "code": "PE231",

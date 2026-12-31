@@ -88,7 +88,8 @@ window.UIT_REGISTER_PROGRAM("cs21-en", {
       "lt": 2,
       "th": 0,
       "type": "Bắt buộc",
-      "nameEn": "Ho Chi Minh Thought"
+      "nameEn": "Ho Chi Minh Thought",
+      "recommendedSem": 6
     },
     {
       "code": "SS006",
@@ -98,7 +99,8 @@ window.UIT_REGISTER_PROGRAM("cs21-en", {
       "lt": 2,
       "th": 0,
       "type": "Bắt buộc",
-      "nameEn": "Introduction to Law"
+      "nameEn": "Introduction to Law",
+      "recommendedSem": 1
     },
     {
       "code": "SS007",
@@ -108,7 +110,8 @@ window.UIT_REGISTER_PROGRAM("cs21-en", {
       "lt": 3,
       "th": 0,
       "type": "Bắt buộc",
-      "nameEn": "Philosophy of Marxism and Leninism"
+      "nameEn": "Philosophy of Marxism and Leninism",
+      "recommendedSem": 3
     },
     {
       "code": "SS008",
@@ -118,7 +121,8 @@ window.UIT_REGISTER_PROGRAM("cs21-en", {
       "lt": 2,
       "th": 0,
       "type": "Bắt buộc",
-      "nameEn": "Political Economics of Marxism and Leninism"
+      "nameEn": "Political Economics of Marxism and Leninism",
+      "recommendedSem": 4
     },
     {
       "code": "SS009",
@@ -128,7 +132,8 @@ window.UIT_REGISTER_PROGRAM("cs21-en", {
       "lt": 2,
       "th": 0,
       "type": "Bắt buộc",
-      "nameEn": "Scientific Socialism"
+      "nameEn": "Scientific Socialism",
+      "recommendedSem": 5
     },
     {
       "code": "SS010",
@@ -138,7 +143,8 @@ window.UIT_REGISTER_PROGRAM("cs21-en", {
       "lt": 2,
       "th": 0,
       "type": "Bắt buộc",
-      "nameEn": "History of Vietnamese Communist Party"
+      "nameEn": "History of Vietnamese Communist Party",
+      "recommendedSem": 5
     },
     {
       "code": "MA003",
@@ -148,7 +154,8 @@ window.UIT_REGISTER_PROGRAM("cs21-en", {
       "lt": 3,
       "th": 0,
       "type": "Bắt buộc",
-      "nameEn": "Linear Algebra"
+      "nameEn": "Linear Algebra",
+      "recommendedSem": 1
     },
     {
       "code": "MA004",
@@ -158,7 +165,8 @@ window.UIT_REGISTER_PROGRAM("cs21-en", {
       "lt": 4,
       "th": 0,
       "type": "Bắt buộc",
-      "nameEn": "Discrete Structure"
+      "nameEn": "Discrete Structure",
+      "recommendedSem": 2
     },
     {
       "code": "MA005",
@@ -168,7 +176,8 @@ window.UIT_REGISTER_PROGRAM("cs21-en", {
       "lt": 3,
       "th": 0,
       "type": "Bắt buộc",
-      "nameEn": "Probability and Statistics"
+      "nameEn": "Probability and Statistics",
+      "recommendedSem": 2
     },
     {
       "code": "MA006",
@@ -178,7 +187,8 @@ window.UIT_REGISTER_PROGRAM("cs21-en", {
       "lt": 4,
       "th": 0,
       "type": "Bắt buộc",
-      "nameEn": "Calculus"
+      "nameEn": "Calculus",
+      "recommendedSem": 1
     },
     {
       "code": "IT001",
@@ -198,7 +208,8 @@ window.UIT_REGISTER_PROGRAM("cs21-en", {
       "credits": 6,
       "lt": 6,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 1
     },
     {
       "code": "IEL05",
@@ -207,7 +218,8 @@ window.UIT_REGISTER_PROGRAM("cs21-en", {
       "credits": 6,
       "lt": 6,
       "th": 0,
-      "type": "Bắt buộc"
+      "type": "Bắt buộc",
+      "recommendedSem": 2
     },
     {
       "code": "PE231",
@@ -218,7 +230,8 @@ window.UIT_REGISTER_PROGRAM("cs21-en", {
       "th": 0,
       "type": "Bắt buộc",
       "nameEn": "Physical Education 1",
-      "separateCredits": true
+      "separateCredits": true,
+      "recommendedSem": 4
     },
     {
       "code": "PE232",
@@ -229,7 +242,8 @@ window.UIT_REGISTER_PROGRAM("cs21-en", {
       "th": 0,
       "type": "Bắt buộc",
       "nameEn": "Physical Education 2",
-      "separateCredits": true
+      "separateCredits": true,
+      "recommendedSem": 5
     },
     {
       "code": "ME001",
@@ -240,7 +254,8 @@ window.UIT_REGISTER_PROGRAM("cs21-en", {
       "th": 0,
       "type": "Bắt buộc",
       "nameEn": "Military Education",
-      "separateCredits": true
+      "separateCredits": true,
+      "recommendedSem": 1
     },
     {
       "code": "SS004",
@@ -250,7 +265,8 @@ window.UIT_REGISTER_PROGRAM("cs21-en", {
       "lt": 2,
       "th": 0,
       "type": "Bắt buộc",
-      "nameEn": "Professional Skills"
+      "nameEn": "Professional Skills",
+      "recommendedSem": 4
     },
     {
       "code": "SS011",
@@ -260,7 +276,8 @@ window.UIT_REGISTER_PROGRAM("cs21-en", {
       "lt": 3,
       "th": 0,
       "type": "Bắt buộc",
-      "nameEn": "Innovation and Entrepreneurship"
+      "nameEn": "Innovation and Entrepreneurship",
+      "recommendedSem": 6
     },
     {
       "code": "CS115",
@@ -270,7 +287,8 @@ window.UIT_REGISTER_PROGRAM("cs21-en", {
       "lt": 4,
       "th": 0,
       "type": "Bắt buộc",
-      "nameEn": "Mathematics for Computer Science"
+      "nameEn": "Mathematics for Computer Science",
+      "recommendedSem": 3
     },
     {
       "code": "IT002",
@@ -351,7 +369,8 @@ window.UIT_REGISTER_PROGRAM("cs21-en", {
       "lt": 3,
       "th": 1,
       "type": "Bắt buộc",
-      "nameEn": "Data Structure and Algorithms"
+      "nameEn": "Data Structure and Algorithms",
+      "recommendedSem": 2
     },
     {
       "code": "CS112",
@@ -392,7 +411,8 @@ window.UIT_REGISTER_PROGRAM("cs21-en", {
       "lt": 3,
       "th": 1,
       "type": "Bắt buộc",
-      "nameEn": "Computer Structure and Organization 2"
+      "nameEn": "Computer Structure and Organization 2",
+      "recommendedSem": 1
     },
     {
       "code": "IT007",
@@ -402,7 +422,8 @@ window.UIT_REGISTER_PROGRAM("cs21-en", {
       "lt": 3,
       "th": 1,
       "type": "Bắt buộc",
-      "nameEn": "Operating Systems"
+      "nameEn": "Operating Systems",
+      "recommendedSem": 3
     },
     {
       "code": "IT005",
@@ -412,7 +433,8 @@ window.UIT_REGISTER_PROGRAM("cs21-en", {
       "lt": 3,
       "th": 1,
       "type": "Bắt buộc",
-      "nameEn": "Introduction to Computer Networks"
+      "nameEn": "Introduction to Computer Networks",
+      "recommendedSem": 3
     },
     {
       "code": "IT004",
@@ -433,7 +455,8 @@ window.UIT_REGISTER_PROGRAM("cs21-en", {
       "lt": 1,
       "th": 0,
       "type": "Bắt buộc",
-      "nameEn": "Introduction to Computer Science"
+      "nameEn": "Introduction to Computer Science",
+      "recommendedSem": 1
     },
     {
       "code": "CS114",
@@ -743,7 +766,8 @@ window.UIT_REGISTER_PROGRAM("cs21-en", {
       "lt": 2,
       "th": 0,
       "type": "Bắt buộc",
-      "nameEn": "Internship"
+      "nameEn": "Internship",
+      "recommendedSem": 6
     },
     {
       "code": "CS519",
@@ -942,7 +966,14 @@ window.UIT_REGISTER_PROGRAM("cs21-en", {
       "name": "Học kỳ 1",
       "tag": "planned",
       "courses": [
-        "IT001"
+        "IT001",
+        "MA006",
+        "MA003",
+        "CS005",
+        "IT012",
+        "IEL04",
+        "SS006",
+        "ME001"
       ]
     },
     {
@@ -950,7 +981,11 @@ window.UIT_REGISTER_PROGRAM("cs21-en", {
       "name": "Học kỳ 2",
       "tag": "planned",
       "courses": [
-        "IT002"
+        "IT002",
+        "IT003",
+        "MA004",
+        "MA005",
+        "IEL05"
       ]
     },
     {
@@ -958,7 +993,11 @@ window.UIT_REGISTER_PROGRAM("cs21-en", {
       "name": "Học kỳ 3",
       "tag": "planned",
       "courses": [
-        "IT004"
+        "IT004",
+        "IT005",
+        "IT007",
+        "CS115",
+        "SS007"
       ]
     },
     {
@@ -966,20 +1005,31 @@ window.UIT_REGISTER_PROGRAM("cs21-en", {
       "name": "Học kỳ 4",
       "tag": "planned",
       "courses": [
-        "CS112"
+        "CS112",
+        "SS004",
+        "SS008",
+        "PE231"
       ]
     },
     {
       "id": "hk5",
       "name": "Học kỳ 5",
       "tag": "planned",
-      "courses": []
+      "courses": [
+        "SS009",
+        "SS010",
+        "PE232"
+      ]
     },
     {
       "id": "hk6",
       "name": "Học kỳ 6",
       "tag": "planned",
-      "courses": []
+      "courses": [
+        "SS003",
+        "SS011",
+        "CS551"
+      ]
     },
     {
       "id": "hk7",
